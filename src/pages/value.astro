@@ -1,0 +1,108 @@
+---
+import GazetteLayout from '../layouts/GazetteLayout.astro';
+import RankingBlock from '../components/RankingBlock.astro';
+import airports from '../data/airports.json';
+import evaluation from '../data/evaluation.json';
+---
+
+<GazetteLayout
+  title="2027高性价比机场推荐｜每GB成本核算与历史优惠码汇总 - 机场推荐"
+  description="按套餐实付价格与周期可用流量计算2027高性价比机场理论每GB成本，对比年付折月与边际扩容成本，并汇总34家品牌历史优惠活动标识。"
+  canonicalPath="/value/"
+  breadcrumbs={[{ name: '性价比推荐', href: '/value/' }]}
+>
+  <section class="gazette-card" style="border-top:4px solid var(--primary);">
+    <span class="gazette-section-header__kicker">性价比与单位成本专题</span>
+    <h1>2027 高性价比机场推荐与每 GB 成本对比</h1>
+    <p>
+      判断机场是否具备性价比，不能只看月付起价或最低单价数字。本站统一按照 <strong>年付折月 = 年付总价 ÷ 12</strong> 与 <strong>每 GB 成本 = 套餐价格 ÷ 对应可用流量</strong> 核算理论单价，并明确提示：<strong>实际单价 = 实付金额 ÷ 实际消耗流量</strong>。若每月仅用 80GB，购买 500GB 大包并不会更省钱。
+    </p>
+  </section>
+
+  <RankingBlock ranking={evaluation.rankings.value} />
+
+  <section class="gazette-card">
+    <div class="gazette-section-header">
+      <div>
+        <span class="gazette-section-header__kicker">34 家品牌优惠活动台账</span>
+        <h2>34 家机场优惠码与适用说明汇总</h2>
+      </div>
+    </div>
+    <div class="gazette-disclosure-bar">
+      <strong>温馨提示：</strong>以下优惠码信息按品牌最新档案整理，实际优惠幅度与生效条件请以各服务商结算页面为准；暂无公开优惠码的品牌建议直接通过官方客服渠道咨询获取最新活动码。
+    </div>
+    <div class="gazette-table-wrap">
+      <table class="gazette-table value-coupon-table">
+        <thead>
+          <tr>
+            <th style="white-space: nowrap;">编号与品牌</th>
+            <th style="white-space: nowrap;">优惠码标识</th>
+            <th style="white-space: nowrap; text-align: right;">最低理论元/GB</th>
+            <th style="white-space: nowrap;">适用与限制说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          {airports.map((b) => {
+            const hasCoupon = b.couponCode && b.couponCode !== '无可靠记录';
+            return (
+              <tr>
+                <td style="white-space: nowrap;">
+                  <strong>{b.orderCode}. <a href={b.url} style="text-decoration: none;">{b.brandName}</a></strong>
+                </td>
+                <td style="white-space: nowrap;">
+                  {hasCoupon ? (
+                    <code style="font-weight: 600;">{b.couponCode}</code>
+                  ) : (
+                    <span class="gazette-meta">无可靠记录</span>
+                  )}
+                </td>
+                <td style="white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--primary);">
+                  {b.minCostPerGbDisplay}
+                </td>
+                <td>
+                  {hasCoupon ? (
+                    <span class="vc-status vc-status--valid">已核实有效优惠码</span>
+                  ) : (
+                    <span class="vc-status vc-status--contact">需要服务商的客服渠道联系客服并提问相关的优惠码</span>
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</GazetteLayout>
+
+<style>
+  .value-coupon-table {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .value-coupon-table th,
+  .value-coupon-table td {
+    vertical-align: middle;
+  }
+
+  .vc-status {
+    display: inline-block;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .vc-status--valid {
+    color: #1B5E20;
+    background: #EDF7EE;
+    border: 1px solid #B7DFB9;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .vc-status--contact {
+    color: var(--text-muted);
+  }
+</style>

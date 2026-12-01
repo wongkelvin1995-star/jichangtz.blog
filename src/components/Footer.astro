@@ -1,0 +1,48 @@
+---
+import { FOOTER_LINKS, SITE } from '../lib/site';
+---
+
+<footer class="gazette-footer">
+  <div class="gazette-container">
+    <div class="gazette-footer__grid">
+      <div>
+        <div class="gazette-footer__title">{SITE.name} 2027 · 经典推荐报刊旗舰</div>
+        <p class="gazette-meta">
+          本站（https://jichangtz.blog/）是独立运营的 2027 年网络机场品牌档案、横向对比与选购决策门户。全站整理 34 家品牌历史报价与公开资料，严格区分历史参考与实时表现，禁止虚构测速与站群互链。
+        </p>
+      </div>
+
+      <div>
+        <div class="gazette-footer__title">推荐榜单与专题</div>
+        <ul class="gazette-footer__links">
+          {FOOTER_LINKS.columns.map((l) => (
+            <li><a href={l.href}>{l.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <div class="gazette-footer__title">比较工具与场景</div>
+        <ul class="gazette-footer__links">
+          {FOOTER_LINKS.guides.map((l) => (
+            <li><a href={l.href}>{l.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <div class="gazette-footer__title">编辑部与合规披露</div>
+        <ul class="gazette-footer__links">
+          {FOOTER_LINKS.trust.map((l) => (
+            <li><a href={l.href}>{l.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="gazette-footer__bottom">
+      <span>© 2027 {SITE.name}（jichangtz.blog）· 独立内容编辑部 · 资料基准日期 {SITE.archiveDate}</span>
+      <span><a href="/sitemap.xml">Sitemap</a> · <a href="/robots.txt">Robots.txt</a> · <a href="/corrections/">纠错入口</a></span>
+    </div>
+  </div>
+</footer>

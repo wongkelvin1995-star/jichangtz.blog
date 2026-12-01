@@ -1,0 +1,59 @@
+---
+import GazetteLayout from '../layouts/GazetteLayout.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import airports from '../data/airports.json';
+
+const aiCandidates = ['lingdongyun', 'sujie', 'yuzhouyun', 'jilianyun', 'lightspeed', 'xingdaomeng'].map(
+  (id) => airports.find((a) => a.brandId === id)!
+);
+---
+
+<GazetteLayout
+  title="2027 AI工具机场推荐｜ChatGPT/Claude/Gemini连通与风控边界 - 机场推荐"
+  description="说明ChatGPT、Claude、Gemini等AI工具访问对节点地区、出口IP干净度及账号风控的实际要求，并提供34家机场档案中相关资料整理。"
+  canonicalPath="/ai-tools/"
+  breadcrumbs={[{ name: 'AI 场景', href: '/ai-tools/' }]}
+>
+  <section class="gazette-card" style="border-top:4px solid var(--primary);">
+    <span class="gazette-section-header__kicker">场景选型专题 · AI 平台访问边界</span>
+    <h1>2027 AI 工具机场选购标准：连通性不等于账号可用</h1>
+    <p>
+      使用 ChatGPT、Claude 或 Gemini 等海外 AI 服务，首先要求出口节点位于官方支持地区（如美国、日本、新加坡或台湾等，具体以各 AI 平台现行规则为准），其次高频共享出口 IP 容易触发风控验证。<strong>本站各档案中的 AI 记录仅反映历史连通线索，不承诺任何账号注册成功或免除平台风控。</strong>
+    </p>
+  </section>
+
+  <section class="gazette-card">
+    <div class="gazette-section-header">
+      <div>
+        <span class="gazette-section-header__kicker">AI 场景资料核对</span>
+        <h2>具备明确美/日/新节点线索或AI功能研究记录的品牌</h2>
+      </div>
+    </div>
+    <div class="gazette-table-wrap">
+      <table class="gazette-table">
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>节点地区线索</th>
+            <th>AI 资料说明边界</th>
+            <th>入门月付参考</th>
+            <th>入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {aiCandidates.map((b) => (
+            <tr>
+              <td><strong><a href={b.url}>{b.brandName}</a></strong></td>
+              <td>{b.nodeInfo.summary}</td>
+              <td>{b.aiText.slice(0, 82)}…</td>
+              <td>{b.entryMonthlyDisplay}</td>
+              <td>
+                <AffiliateLink href={b.affiliateUrl} brandName={b.brandName} label="推广入口" className="gazette-btn gazette-btn--sm" />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</GazetteLayout>

@@ -1,0 +1,78 @@
+---
+import { SITE, TOP_NAV } from '../lib/site';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+---
+
+<header>
+  <div class="gazette-topbar">
+    <div class="gazette-container gazette-topbar__inner">
+      <span><strong>独立内容声明：</strong>{SITE.announcement}</span>
+      <span><a href="/disclosure/">商业推广披露</a> · <a href="/methodology/">七维评选方法</a></span>
+    </div>
+  </div>
+
+  <div class="gazette-masthead">
+    <div class="gazette-container gazette-masthead__inner">
+      <a href="/" class="gazette-brand">
+        <span class="gazette-brand__kicker">CLASSIC RECOMMENDATION GAZETTE PRO · 经典推荐报刊旗舰</span>
+        <span class="gazette-brand__title">{SITE.name} 2027</span>
+        <span class="gazette-brand__sub">34 家机场品牌资料档案、年度排行榜、套餐对比与选购决策门户</span>
+      </a>
+      <div class="gazette-masthead__meta">
+        <span class="gazette-edition-badge">{SITE.edition}</span>
+        <span>官方域名：https://jichangtz.blog/</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="gazette-nav" aria-label="全站主导航">
+    <div class="gazette-container">
+      <div class="gazette-nav__bar">
+        <button
+          type="button"
+          class="gazette-nav__toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav-list"
+        >
+          <span>栏目导航菜单</span>
+        </button>
+      </div>
+      <ul class="gazette-nav__list" id="primary-nav-list">
+        {TOP_NAV.map((item) => {
+          const isActive =
+            item.href === '/'
+              ? currentPath === '/'
+              : currentPath.startsWith(item.href);
+          return (
+            <li>
+              <a
+                href={item.href}
+                class={`gazette-nav__link ${isActive ? 'is-active' : ''}`}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('nav-toggle');
+  const navList = document.getElementById('primary-nav-list');
+  if (toggleBtn && navList) {
+    toggleBtn.addEventListener('click', () => {
+      const open = navList.classList.toggle('is-open');
+      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+</script>

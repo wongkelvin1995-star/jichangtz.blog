@@ -1,0 +1,105 @@
+---
+import GazetteLayout from '../../layouts/GazetteLayout.astro';
+import AuthorByline from '../../components/AuthorByline.astro';
+import { getAllArticles } from '../../lib/articles';
+import { canonicalUrl, SITE } from '../../lib/site';
+
+export function getStaticPaths() {
+  const all = getAllArticles();
+  return all.map((article) => ({
+    params: { slug: article.slug },
+    props: { article, allArticles: all },
+  }));
+}
+
+const { article, allArticles } = Astro.props;
+const related = allArticles.filter((a) => a.slug !== article.slug).slice(0, 4);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.description,
+  datePublished: article.publishedAt,
+  dateModified: article.updatedAt,
+  inLanguage: 'zh-CN',
+  mainEntityOfPage: canonicalUrl(article.url),
+  author: {
+    '@type': 'Person',
+    name: '凯文 Kevin',
+    jobTitle: '机场推荐2027站长与内容编辑',
+    url: `${SITE.domain}/about/#author-profile`,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: `${SITE.name} 编辑部`,
+    url: `${SITE.domain}/`,
+  },
+};
+---
+
+<GazetteLayout
+  title={article.seoTitle}
+  description={article.description}
+  canonicalPath={article.url}
+  ogType="article"
+  publishedTime={article.publishedAt}
+  modifiedTime={article.updatedAt}
+  breadcrumbs={[
+    { name: '选购指南', href: '/articles/' },
+    { name: article.title, href: article.url },
+  ]}
+  jsonLd={[articleSchema]}
+>
+  <article class="gazette-card" style="border-top:4px solid var(--primary);">
+    <header style="padding-bottom:18px; margin-bottom:20px; border-bottom:1px solid var(--border);">
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <span class="gazette-badge gazette-badge--primary">{article.category}</span>
+        <span class="gazette-badge">第 {String(article.order).padStart(2, '0')} 篇</span>
+        <span class="gazette-badge">发布：{article.publishedAt}</span>
+        <span class="gazette-badge">更新：{article.updatedAt}</span>
+      </div>
+      <h1>{article.title}</h1>
+      <p class="gazette-meta" style="margin-bottom:10px;">
+        <strong>资料与条件说明：</strong>{article.testCondition} · 正文约 {article.charCount} 汉字
+      </p>
+      <div class="gazette-disclosure-bar" style="margin-bottom:0;">
+        <strong>编辑声明：</strong>本文依据 34 家机场 2026-11-28 归档资料撰写，不虚构实时测速或用户口碑。文中提及的推广链接均包含佣金披露且不影响客观分析。
+      </div>
+    </header>
+
+    <AuthorByline publishedAt={article.publishedAt} updatedAt={article.updatedAt} category={article.category} />
+
+    <div class="gazette-prose" set:html={article.html} />
+
+    <footer style="margin-top:28px; padding-top:18px; border-top:2px solid var(--border);">
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;">
+        <a href="/articles/" class="gazette-btn gazette-btn--outline gazette-btn--sm">← 返回全部 15 篇指南</a>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="/compare/" class="gazette-btn gazette-btn--outline gazette-btn--sm">34 家横向比较</a>
+          <a href="/ranking/" class="gazette-btn gazette-btn--sm">查看 2027 排行榜</a>
+        </div>
+      </div>
+    </footer>
+  </article>
+
+  <section class="gazette-card">
+    <div class="gazette-section-header">
+      <div>
+        <span class="gazette-section-header__kicker">延伸阅读</span>
+        <h2>更多选购指南与测评方法</h2>
+      </div>
+    </div>
+    <div class="gazette-grid-2">
+      {related.map((r) => (
+        <div class="gazette-brand-box">
+          <div>
+            <div class="gazette-meta">{r.category} · {r.publishedAt}</div>
+            <h3 style="font-size:18px; margin-top:4px; margin-bottom:6px;"><a href={r.url}>{r.title}</a></h3>
+            <p class="gazette-meta" style="margin-bottom:0;">{r.summary}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</GazetteLayout>

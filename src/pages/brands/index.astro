@@ -1,0 +1,85 @@
+---
+import GazetteLayout from '../../layouts/GazetteLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import airports from '../../data/airports.json';
+import { canonicalUrl } from '../../lib/site';
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '34家机场品牌资料目录（2027）',
+  url: canonicalUrl('/brands/'),
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: airports.length,
+    itemListElement: airports.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: b.brandName,
+      url: canonicalUrl(b.url),
+    })),
+  },
+};
+---
+
+<GazetteLayout
+  title="2027机场品牌目录大全｜34家机场独立资料档案索引 - 机场推荐"
+  description="汇总2027年度34家网络机场品牌独立档案，包含灵动云、暮光加速、微风网络、飞猫云、大佬云、极连云等品牌的套餐历史报价、线路说明、客户端边界与风险提示。"
+  canonicalPath="/brands/"
+  breadcrumbs={[{ name: '品牌目录', href: '/brands/' }]}
+  jsonLd={[itemListSchema]}
+>
+  <section class="gazette-card" style="border-top:4px solid var(--primary);">
+    <span class="gazette-section-header__kicker">完整档案目录 · 共 {airports.length} 家品牌</span>
+    <h1>2027 年 34 家机场品牌独立档案目录</h1>
+    <p>
+      本目录完整收录 34 家机场的独立研究档案。目录序号（01–34）仅沿用资料库管理编号，不代表主观性能排序。所有品牌均提供独立详情页，完整展示历史报价表、流量重置口径、线路节点线索、优缺点与 20 条 FAQ。
+    </p>
+    <div class="gazette-disclosure-bar" style="margin-bottom:0;">
+      <strong>独立站与信息透明声明：</strong>只有经过充分核查并满足准入条件的品牌才会进入分类排行榜；资料较少或存在价格冲突的品牌仍会完整呈现于本目录中供用户核对，绝不强行打分或编造排名。
+    </div>
+  </section>
+
+  <section class="gazette-card">
+    <div class="gazette-grid-2">
+      {airports.map((b) => (
+        <article class="gazette-brand-box">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; margin-bottom:6px;">
+              <span class="gazette-badge gazette-badge--primary">档案 #{b.orderCode}</span>
+              <span class="gazette-badge">{b.reviewStatus}</span>
+            </div>
+            <h2 style="font-size:21px; margin-bottom:6px;">
+              <a href={b.url} style="text-decoration:none; color:var(--text-main);">
+                {b.brandName}（{b.brandNameEn}）
+              </a>
+            </h2>
+            <p class="gazette-meta" style="margin-bottom:8px;">
+              入门参考：{b.entryMonthlyDisplay} · 报价记录：{b.planCount} 条 · 线路：{b.lineInfo.summary}
+            </p>
+            <p style="font-size:14px; line-height:1.7; margin-bottom:10px;">
+              {b.intro.slice(0, 110)}{b.intro.length > 110 ? '…' : ''}
+            </p>
+            {b.brandId === 'lingdongyun' && (
+              <div style="background: rgba(132, 44, 59, 0.05); border: 1px solid rgba(132, 44, 59, 0.2); padding: 8px 12px; margin-bottom: 10px; font-size: 0.85rem; border-radius: 2px;">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
+                  <span>
+                    <strong style="color:var(--primary);">网络性能摘要（2026-11-29 记录）：</strong>
+                    60个历史节点 · 5个地区 · 最低 10ms · 平均 41.8ms
+                  </span>
+                  <a href="/brands/lingdongyun/#network-performance" style="color: var(--primary); font-weight: bold; text-decoration: underline;">
+                    查看完整节点测速报告 →
+                  </a>
+                </div>
+              </div>
+            )}
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <a href={b.url} class="gazette-btn gazette-btn--outline gazette-btn--sm">查看详情档案</a>
+            <AffiliateLink href={b.affiliateUrl} brandName={b.brandName} label="推广入口" className="gazette-btn gazette-btn--sm" />
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</GazetteLayout>

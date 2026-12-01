@@ -1,0 +1,1425 @@
+---
+import GazetteLayout from '../layouts/GazetteLayout.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import airports from '../data/airports.json';
+import evaluation from '../data/evaluation.json';
+import lingdongTests from '../data/lingdongyun-tests.json';
+import { getAllArticles } from '../lib/articles';
+import { canonicalUrl, SITE } from '../lib/site';
+
+const allArticles = getAllArticles();
+const totalBrands = airports.length;
+const featuredBrandsCount = 12;
+const totalPlans = airports.reduce((s, a) => s + a.planCount, 0);
+const totalNodeTests = lingdongTests?.clientTestArchive?.totalNodes || 60;
+const totalArticles = allArticles.length;
+
+// 前12家品牌的核心特色定制文案（依据真实项目档案提炼）
+const TOP12_FEATURES: Record<string, string> = {
+  lingdongyun: '具备官方客户端60节点历史实测与4组宽带测速凭证，全周期多容量梯度，官方专属客户端支持。',
+  twilight: '基础版20元/120GB起步，至尊版达1500GB，配备不限时容量包备选，阶梯规整。',
+  breezenet: '27元/200GB起步，资料转述IPLC专线架构，主流亚太节点覆盖规整。',
+  flycat: '25元/150GB四档常规月付，配备年付学生档，通用客户端分流指引完备。',
+  dalaoyun: '25元/150GB进阶配置，IEPL/IPLC专线资料转述，提供多梯度容量重置机制。',
+  flyv: '25元/150GB多档位预设，主流亚太节点与流媒体解锁资料记录。',
+  wavenet: '30元/150GB高吞吐配置，注重直连与大带宽大流量出海传输场景。',
+  invisible: '24元/144GB折中阶梯，抗封锁协议与多地区节点冗余备份。',
+  laddercloud: '25元/125GB轻便定位，多客户端一键导入指引与新手通用订阅。',
+  worryfree: '19元/100GB亲民门槛，低预算轻度浏览与查阅文献经济之选。',
+  firefly: '25元/150GB规整阶梯，亚太与美西节点覆盖，支持多设备并发。',
+  globalcloud: '20元/120GB实用配置，覆盖5大洲常规出海节点，均衡型备用之选。',
+};
+
+// 构造前12名重点推荐品牌卡片数据
+const top12Brands = evaluation.rankings.overall.items.slice(0, 12).map((item) => {
+  const b = airports.find((a) => a.brandId === item.brandId) || airports[0];
+  const annualPlans = b.plans.filter((p) => p.cycle === '年付');
+  const minAnnualPlan = annualPlans.length > 0
+    ? annualPlans.reduce((min, p) => (p.price < min.price ? p : min), annualPlans[0])
+    : null;
+
+  const lowestAnnualMonthly = minAnnualPlan
+    ? minAnnualPlan.annualMonthlyAvg.replace(/（.*）/, '').trim()
+    : b.entryMonthlyDisplay;
+
+  const annualTotalCost = minAnnualPlan
+    ? minAnnualPlan.priceDisplay
+    : '详见套餐页';
+
+  // 友好展示名称
+  let displayName = b.brandName;
+  if (b.brandId === 'flyv') displayName = 'FLYV (飞V)';
+  if (b.brandId === 'worryfree') displayName = '无忧连接 (无忧)';
+  if (b.brandId === 'firefly') displayName = 'Firefly (飞为)';
+
+  return {
+    rank: item.rank,
+    brandId: b.brandId,
+    brandName: displayName,
+    brandNameEn: b.brandNameEn,
+    url: b.url,
+    affiliateUrl: b.affiliateUrl,
+    lowestAnnualMonthly,
+    annualTotalCost,
+    coreFeature: TOP12_FEATURES[b.brandId] || item.scenarioFit || '详见品牌档案',
+    lineSummary: b.lineInfo?.summary || '公开线路资料',
+  };
+});
+
+// 精简线路摘要，避免全览表出现冗长换行
+function formatShortLine(summary?: string) {
+  if (!summary || summary.includes('未公开')) return '未公开架构';
+  const tags: string[] = [];
+  if (summary.includes('IEPL')) tags.push('IEPL');
+  if (summary.includes('IPLC')) tags.push('IPLC');
+  if (summary.includes('BGP')) tags.push('BGP');
+  if (summary.includes('CN2')) tags.push('CN2');
+  return tags.length > 0 ? tags.join(' / ') : '公开线路资料';
+}
+
+// 构建34家完整机场推荐目录（前12名固定，13名后按项目数据排序）
+const directoryBrands = evaluation.rankings.overall.items.map((item) => {
+  const b = airports.find((a) => a.brandId === item.brandId) || airports[0];
+  const annualPlans = b.plans.filter((p) => p.cycle === '年付');
+  const minAnnualPlan = annualPlans.length > 0
+    ? annualPlans.reduce((min, p) => (p.price < min.price ? p : min), annualPlans[0])
+    : null;
+
+  const lowestAnnualMonthly = minAnnualPlan
+    ? minAnnualPlan.annualMonthlyAvg.replace(/（.*）/, '').trim()
+    : b.entryMonthlyDisplay;
+
+  const annualTotalCost = minAnnualPlan
+    ? `${minAnnualPlan.priceDisplay}/年`
+    : '—';
+
+  let displayName = b.brandName;
+  if (b.brandId === 'flyv') displayName = 'FLYV';
+  if (b.brandId === 'worryfree') displayName = '无忧';
+  if (b.brandId === 'firefly') displayName = 'Firefly';
+
+  return {
+    rank: item.rank,
+    brandName: displayName,
+    brandNameEn: b.brandNameEn,
+    brandId: b.brandId,
+    url: b.url,
+    affiliateUrl: b.affiliateUrl,
+    lowestAnnualMonthly,
+    annualTotalCost,
+    lineSummary: formatShortLine(b.lineInfo?.summary),
+  };
+});
+
+// 精选指南入口
+const featuredArticles = allArticles.slice(0, 6);
+
+// 结构化数据
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: '凯文 Kevin',
+  jobTitle: '机场推荐2027站长与内容编辑',
+  url: `${SITE.domain}/about/#author-profile`,
+  email: 'mailto:wongkelvin1995@gmail.com',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: '广州',
+    addressCountry: '中国',
+  },
+  worksFor: {
+    '@type': 'Organization',
+    name: '机场推荐2027',
+    url: `${SITE.domain}/`,
+  },
+  knowsAbout: [
+    '机场品牌研究',
+    '网络技术分享',
+    '套餐价格分析',
+    '新手使用教程',
+    '节点性能研究',
+    '网络安全知识',
+  ],
+  description:
+    '凯文于2025年开始接触和研究机场、VPN及网络代理服务，热爱不同机场品牌与年度优质机场资源分享，专注于机场套餐价格、节点性能、客户端使用及消费者选购知识。',
+};
+
+const aboutPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: '关于本站｜机场推荐2027品牌资料与推荐标准',
+  description:
+    '了解机场推荐2027（jichangtz.blog）的网站定位、机场品牌资料、套餐价格核验、节点测试方法、推荐标准及消费者选购指南，帮助用户根据预算与网络需求选择合适的机场服务。',
+  url: canonicalUrl('/about/'),
+  mainEntity: personSchema,
+};
+---
+
+<GazetteLayout
+  title="关于本站｜机场推荐2027品牌资料与推荐标准"
+  description="了解机场推荐2027（jichangtz.blog）的网站定位、机场品牌资料、套餐价格核验、节点测试方法、推荐标准及消费者选购指南，帮助用户根据预算与网络需求选择合适的机场服务。"
+  canonicalPath="/about/"
+  breadcrumbs={[{ name: '关于本站', href: '/about/' }]}
+  jsonLd={[aboutPageSchema, personSchema]}
+>
+  <article>
+    <!-- 01 & 02. 首屏标题与正文（品牌推荐标准与消费者信任中心） -->
+    <header class="gazette-card" style="border-top: 4px solid var(--primary); margin-bottom: 24px;">
+      <span class="gazette-section-header__kicker">ABOUT US · AIRPORT RECOMMENDATION 2027</span>
+      <h1 style="font-size: clamp(1.75rem, 3.2vw, 2.35rem); font-weight: 700; margin-top: 6px; margin-bottom: 8px; font-family: var(--font-serif); line-height: 1.35; color: var(--primary);">
+        关于机场推荐2027｜品牌研究、价格对比与选购指南
+      </h1>
+      
+      <div style="font-size: 1.15rem; font-weight: 600; color: #7A5C1E; margin-bottom: 16px; font-family: var(--font-serif);">
+        让机场选购更简单，让套餐价格更透明。
+      </div>
+
+      <div style="font-size: 1.02rem; line-height: 1.85; color: var(--text-main); margin-bottom: 18px;">
+        <p style="margin-bottom: 12px;">
+          机场推荐2027（jichangtz.blog）是一家专注于机场品牌资料整理、网络服务研究、套餐价格对比及消费者选购指南的中文内容门户。
+        </p>
+        <p style="margin-bottom: 12px;">
+          本站围绕机场推荐、梯子选购、VPN网络知识、节点性能、客户端支持及套餐优惠等内容，建立可持续更新的品牌资料体系，帮助用户根据个人预算、流量需求、设备环境与实际使用场景，选择适合自己的网络服务。
+        </p>
+        <p style="margin-bottom: 0;">
+          我们不仅关注机场的价格，也关注套餐容量、付款周期、实际使用成本、网络表现及服务条件，希望为用户提供更加清晰、实用且具有参考价值的选购信息。
+        </p>
+      </div>
+
+      <div style="background: #FDFCF7; border: 1px solid var(--border); border-left: 3px solid #D4AF37; padding: 12px 16px; margin-bottom: 18px; font-size: 0.9rem; line-height: 1.7; color: var(--text-main);">
+        <strong style="color: var(--primary);">关于本站 · 品牌推荐标准与消费者信任中心：</strong>
+        本页旨在帮助访客全面了解本站核心价值、理解机场推荐依据、查询 34 家品牌及套餐资料、掌握价格核验逻辑与真实节点测试标准，并提供内容纠错与反馈通道，助力消费者做出理性、透明的选购决策。
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <a href="#site-stats" class="gazette-btn gazette-btn--sm">数据概览 ↓</a>
+        <a href="#core-values" class="gazette-btn gazette-btn--outline gazette-btn--sm">六大核心价值 ↓</a>
+        <a href="#recommendation-standards" class="gazette-btn gazette-btn--outline gazette-btn--sm">八大评价维度 ↓</a>
+        <a href="#featured-top12" class="gazette-btn gazette-btn--primary gazette-btn--sm">重点推荐机场 ↓</a>
+        <a href="#buying-guide-process" class="gazette-btn gazette-btn--outline gazette-btn--sm">五步选购流程 ↓</a>
+        <a href="#testing-standards" class="gazette-btn gazette-btn--outline gazette-btn--sm">真实网络测试 ↓</a>
+        <a href="#pricing-verification" class="gazette-btn gazette-btn--outline gazette-btn--sm">价格核验机制 ↓</a>
+        <a href="#faq-section" class="gazette-btn gazette-btn--outline gazette-btn--sm">12条FAQ解答 ↓</a>
+        <a href="#contact-trust" class="gazette-btn gazette-btn--outline gazette-btn--sm">联系与纠错 ↓</a>
+      </div>
+    </header>
+
+    <!-- 03. 本站数据概览（动态读取实际数据库） -->
+    <section class="gazette-card" id="site-stats" style="margin-bottom: 24px;">
+      <div class="gazette-section-header">
+        <div>
+          <span class="gazette-section-header__kicker">实测与核验资产 · REAL DATA SUMMARY</span>
+          <h2 style="font-size: 1.35rem; font-weight: 700; margin: 4px 0 6px 0;">本站数据概览</h2>
+        </div>
+        <div style="font-size: 0.82rem; color: var(--text-muted);">
+          动态核验自真实项目库 · 拒绝虚构指标
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 12px;">
+        <div style="border: 1px solid var(--border); padding: 16px 12px; text-align: center; background: #FFF; border-top: 3px solid var(--primary);">
+          <span style="font-size: 0.82rem; color: var(--text-muted); display: block; margin-bottom: 4px;">已收录机场品牌</span>
+          <strong style="font-size: 1.85rem; color: var(--primary); font-family: var(--font-serif);">{totalBrands} 家</strong>
+          <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 4px;">独立全维度建档</span>
+        </div>
+        <div style="border: 1px solid var(--border); padding: 16px 12px; text-align: center; background: #FFF; border-top: 3px solid #D4AF37;">
+          <span style="font-size: 0.82rem; color: var(--text-muted); display: block; margin-bottom: 4px;">重点推荐品牌</span>
+          <strong style="font-size: 1.85rem; color: #7A5C1E; font-family: var(--font-serif);">{featuredBrandsCount} 家</strong>
+          <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 4px;">固定前12席深度严选</span>
+        </div>
+        <div style="border: 1px solid var(--border); padding: 16px 12px; text-align: center; background: #FFF; border-top: 3px solid var(--primary);">
+          <span style="font-size: 0.82rem; color: var(--text-muted); display: block; margin-bottom: 4px;">已整理套餐价格记录</span>
+          <strong style="font-size: 1.85rem; color: var(--text-main); font-family: var(--font-serif);">{totalPlans} 个</strong>
+          <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 4px;">覆盖全周期与容量梯度</span>
+        </div>
+        <div style="border: 1px solid var(--border); padding: 16px 12px; text-align: center; background: #FFF; border-top: 3px solid #2E7D32;">
+          <span style="font-size: 0.82rem; color: var(--text-muted); display: block; margin-bottom: 4px;">真实节点测试记录</span>
+          <strong style="font-size: 1.85rem; color: #2E7D32; font-family: var(--font-serif);">{totalNodeTests} 个</strong>
+          <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 4px;">灵动云官方延迟与宽带实测</span>
+        </div>
+      </div>
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0; line-height: 1.6;">
+        * 数据说明：以上统计数据均来自于项目当前真实的资料档案，禁止虚构网站收录数量、测评次数、访问人数、用户规模或运营年限。
+      </p>
+    </section>
+
+    <!-- 站长个人信息卡片 -->
+    <section class="gazette-card" id="author-profile" style="border-left: 4px solid var(--primary); margin-bottom: 24px;">
+      <div class="gazette-section-header">
+        <div>
+          <span class="gazette-section-header__kicker">站长与主理人档案 · AUTHOR PROFILE</span>
+          <h2 style="font-size: 1.35rem; font-weight: 700; margin: 4px 0 8px 0;">站长个人信息：凯文 Kevin</h2>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; margin-bottom: 16px;">
+        <div style="width: 68px; height: 68px; min-width: 68px; background: linear-gradient(135deg, #842C3B 0%, #4A151E 100%); border: 3px solid #D4AF37; color: #F7F5F0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 2.1rem; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.18);">
+          K
+        </div>
+        <div style="flex: 1; min-width: 240px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 6px;">
+            <span style="font-size: 1.3rem; font-weight: 700; color: var(--text-main);">凯文 Kevin</span>
+            <span class="gazette-badge gazette-badge--primary">机场推荐2027 站长与内容编辑</span>
+            <span class="gazette-badge" style="background:#FFF;">中国广州</span>
+          </div>
+          <p style="font-size: 0.95rem; line-height: 1.85; color: var(--text-main); margin: 0 0 8px 0;">
+            凯文于 <strong>2025 年</strong>开始接触和研究机场、VPN 及网络代理服务，热爱不同机场品牌与年度优质机场资源分享，专注于机场套餐价格、节点性能、客户端使用及消费者选购知识。我们把不同机场的选择方法、设置步骤和安全检测写成新手能够跟着操作的实用教程。
+          </p>
+          <div style="font-size: 0.82rem; color: var(--text-muted);">
+            <span>注：2025 年为接触机场领域之年份，非网站成立年限；个人头像采用 K 字母徽章设计，不虚构人物照片。</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding-top: 12px; border-top: 1px dashed var(--border);">
+        <span style="display: block; font-size: 0.82rem; font-weight: bold; color: var(--text-muted); margin-bottom: 6px;">
+          作者六大研究方向：
+        </span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <span style="background: #FFFDF9; border: 1px solid #D4AF37; color: #7A5C1E; font-size: 0.82rem; padding: 3px 10px; border-radius: 3px; font-weight: 600;">🏷️ 机场品牌研究</span>
+          <span style="background: #FFFDF9; border: 1px solid #D4AF37; color: #7A5C1E; font-size: 0.82rem; padding: 3px 10px; border-radius: 3px; font-weight: 600;">🏷️ 网络技术分享</span>
+          <span style="background: #FFFDF9; border: 1px solid #D4AF37; color: #7A5C1E; font-size: 0.82rem; padding: 3px 10px; border-radius: 3px; font-weight: 600;">🏷️ 套餐价格分析</span>
+          <span style="background: #FFFDF9; border: 1px solid #D4AF37; color: #7A5C1E; font-size: 0.82rem; padding: 3px 10px; border-radius: 3px; font-weight: 600;">🏷️ 新手使用教程</span>
+          <span style="background: #FFFDF9; border: 1px solid #D4AF37; color: #7A5C1E; font-size: 0.82rem; padding: 3px 10px; border-radius: 3px; font-weight: 600;">🏷️ 节点性能研究</span>
+          <span style="background: #FFFDF9; border: 1px solid #D4AF37; color: #7A5C1E; font-size: 0.82rem; padding: 3px 10px; border-radius: 3px; font-weight: 600;">🏷️ 网络安全知识</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. 本站六大核心价值（响应式卡片排版：桌面3列、平板2列、手机1列） -->
+    <section class="gazette-card" id="core-values" style="margin-bottom: 24px;">
+      <div class="gazette-section-header">
+        <div>
+          <span class="gazette-section-header__kicker">消费者权益与站群原则 · CORE PILLARS</span>
+          <h2 style="font-size: 1.35rem; font-weight: 700; margin: 4px 0 8px 0;">本站六大核心价值</h2>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+        <!-- 1. 透明套餐价格 -->
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 16px; border-radius: 2px; border-top: 3px solid var(--primary); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+              <span style="font-size: 1.3rem;">💳</span>
+              <h3 style="font-size: 1.05rem; margin: 0; color: var(--primary);">第一项：透明套餐价格</h3>
+            </div>
+            <p style="font-size: 0.88rem; line-height: 1.75; color: var(--text-main); margin-bottom: 12px;">
+              明确展示机场月付价格、年付总价、年付折月价格、套餐容量及实际支付成本，帮助用户理解不同计费周期之间的区别，识破“虚低折月”套路。
+            </p>
+          </div>
+          <a href="/compare/" class="gazette-btn gazette-btn--outline gazette-btn--sm" style="align-self: flex-start;">
+            查询套餐对比与每GB单价 →
+          </a>
+        </div>
+
+        <!-- 2. 完整品牌资料 -->
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 16px; border-radius: 2px; border-top: 3px solid var(--primary); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+              <span style="font-size: 1.3rem;">📂</span>
+              <h3 style="font-size: 1.05rem; margin: 0; color: var(--primary);">第二项：完整品牌资料</h3>
+            </div>
+            <p style="font-size: 0.88rem; line-height: 1.75; color: var(--text-main); margin-bottom: 12px;">
+              系统整理 34 家各机场品牌的套餐结构、核心定位、线路资料、设备支持、客服渠道及服务条件，建立独立且可核验的详实资料档案。
+            </p>
+          </div>
+          <a href="/brands/" class="gazette-btn gazette-btn--outline gazette-btn--sm" style="align-self: flex-start;">
+            浏览 34 家品牌完整资料库 →
+          </a>
+        </div>
+
+        <!-- 3. 真实网络测试 -->
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 16px; border-radius: 2px; border-top: 3px solid var(--primary); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+              <span style="font-size: 1.3rem;">⚡</span>
+              <h3 style="font-size: 1.05rem; margin: 0; color: var(--primary);">第三项：真实网络测试</h3>
+            </div>
+            <p style="font-size: 0.88rem; line-height: 1.75; color: var(--text-main); margin-bottom: 12px;">
+              展示具有明确来源及测试日期的节点延迟、下载速度、上传速度和历史测试图片，坚决不使用随机生成的虚假测速跑分或全绿图。
+            </p>
+          </div>
+          <a href="/brands/lingdongyun/#network-performance" class="gazette-btn gazette-btn--outline gazette-btn--sm" style="align-self: flex-start;">
+            查看灵动云 60 节点实测凭证 →
+          </a>
+        </div>
+
+        <!-- 4. 智能消费者选购 -->
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 16px; border-radius: 2px; border-top: 3px solid var(--primary); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+              <span style="font-size: 1.3rem;">🎯</span>
+              <h3 style="font-size: 1.05rem; margin: 0; color: var(--primary);">第四项：智能消费者选购</h3>
+            </div>
+            <p style="font-size: 0.88rem; line-height: 1.75; color: var(--text-main); margin-bottom: 12px;">
+              根据个人预算、流量需求、付款周期及设备使用需求，提供套餐查询、价格比较和选购参考，帮助出海用户省去繁复试错成本。
+            </p>
+          </div>
+          <a href="/budget/" class="gazette-btn gazette-btn--outline gazette-btn--sm" style="align-self: flex-start;">
+            按预算与流量匹配合适机场 →
+          </a>
+        </div>
+
+        <!-- 5. 优惠码与折扣信息 -->
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 16px; border-radius: 2px; border-top: 3px solid var(--primary); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+              <span style="font-size: 1.3rem;">🏷️</span>
+              <h3 style="font-size: 1.05rem; margin: 0; color: var(--primary);">第五项：优惠码与折扣信息</h3>
+            </div>
+            <p style="font-size: 0.88rem; line-height: 1.75; color: var(--text-main); margin-bottom: 12px;">
+              整理各机场品牌的优惠码、活动价格及适用套餐，明确标注优惠状态（如“未试券”）和使用条件，杜绝过期特惠虚假误导。
+            </p>
+          </div>
+          <a href="/updates/" class="gazette-btn gazette-btn--outline gazette-btn--sm" style="align-self: flex-start;">
+            查看套餐调整与最新活动记录 →
+          </a>
+        </div>
+
+        <!-- 6. 持续资料维护 -->
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 16px; border-radius: 2px; border-top: 3px solid var(--primary); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+              <span style="font-size: 1.3rem;">🔄</span>
+              <h3 style="font-size: 1.05rem; margin: 0; color: var(--primary);">第六项：持续资料维护</h3>
+            </div>
+            <p style="font-size: 0.88rem; line-height: 1.75; color: var(--text-main); margin-bottom: 12px;">
+              随着品牌套餐、节点线路及服务条件变化，动态维护相关品牌档案，并保留重要历史记录，建立公开透明的勘误与反馈响应机制。
+            </p>
+          </div>
+          <a href="/corrections/" class="gazette-btn gazette-btn--outline gazette-btn--sm" style="align-self: flex-start;">
+            查看内容勘误政策与纠错渠道 →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. 八大推荐评价维度 -->
+    <section class="gazette-card" id="recommendation-standards" style="margin-bottom: 24px;">
+      <div class="gazette-section-header">
+        <div>
+          <span class="gazette-section-header__kicker">公开严选框架 · EVALUATION STANDARDS</span>
+          <h2 style="font-size: 1.35rem; font-weight: 700; margin: 4px 0 8px 0;">本站如何推荐机场？</h2>
+        </div>
+      </div>
+
+      <div style="background: #FDFCF7; border: 1px solid var(--border); border-left: 4px solid var(--primary); padding: 14px 16px; margin-bottom: 18px; font-size: 0.92rem; line-height: 1.8; color: var(--text-main);">
+        <strong style="color: var(--primary);">重要声明与评价依据：</strong>
+        本站品牌推荐顺序属于<strong>编辑推荐顺序</strong>，基于品牌公开资料完备度、套餐性价比阶梯、协议及客户端兼容性、线路架构说明与历史测速凭证综合整理，<strong>不代表全部品牌经过统一环境下的独立性能测试</strong>。对于缺乏充分依据的品牌，本站绝不生成虚构稳定性评分、安全评分或虚假满意度指标。
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;">
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 14px; border-radius: 2px;">
+          <h3 style="font-size: 1.02rem; margin: 0 0 6px 0; color: var(--primary);">01. 套餐价格</h3>
+          <p style="font-size: 0.86rem; line-height: 1.7; color: var(--text); margin: 0 0 6px 0;">
+            <strong>评价方法：</strong>核算实际单月实收门槛、各周期折扣率与真实年付总价。
+          </p>
+          <div style="font-size: 0.8rem; color: #7A5C1E; background: #FFFDF9; padding: 4px 8px; border-radius: 2px;">
+            💡 选购建议：初次选用新品牌务必先选月付小额验证，勿直接大额年付。
+          </div>
+        </div>
+
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 14px; border-radius: 2px;">
+          <h3 style="font-size: 1.02rem; margin: 0 0 6px 0; color: var(--primary);">02. 流量价值</h3>
+          <p style="font-size: 0.86rem; line-height: 1.7; color: var(--text); margin: 0 0 6px 0;">
+            <strong>评价方法：</strong>计算“实付金额 ÷ 周期内可用GB”，区分月度重置与一次性流量包。
+          </p>
+          <div style="font-size: 0.8rem; color: #7A5C1E; background: #FFFDF9; padding: 4px 8px; border-radius: 2px;">
+            💡 选购建议：不限时容量包适合备用，高频视频用户应选择月重置大容量档。
+          </div>
+        </div>
+
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 14px; border-radius: 2px;">
+          <h3 style="font-size: 1.02rem; margin: 0 0 6px 0; color: var(--primary);">03. 网络线路</h3>
+          <p style="font-size: 0.86rem; line-height: 1.7; color: var(--text); margin: 0 0 6px 0;">
+            <strong>评价方法：</strong>梳理服务商公开说明的直连、BGP中转与专线（IEPL/IPLC）技术概念。
+          </p>
+          <div style="font-size: 0.8rem; color: #7A5C1E; background: #FFFDF9; padding: 4px 8px; border-radius: 2px;">
+            💡 选购建议：对标明专线之线路保持理性，未获独立验证前均视为“资料转述”。
+          </div>
+        </div>
+
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 14px; border-radius: 2px;">
+          <h3 style="font-size: 1.02rem; margin: 0 0 6px 0; color: var(--primary);">04. 节点性能</h3>
+          <p style="font-size: 0.86rem; line-height: 1.7; color: var(--text); margin: 0 0 6px 0;">
+            <strong>评价方法：</strong>采集基准延迟（RTT）、下载/上传吞吐量与抖动指标，注明测试环境。
+          </p>
+          <div style="font-size: 0.8rem; color: #7A5C1E; background: #FFFDF9; padding: 4px 8px; border-radius: 2px;">
+            💡 选购建议：单次白天测试延迟低不能代表晚高峰下载吞吐量，需交叉综合考量。
+          </div>
+        </div>
+
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 14px; border-radius: 2px;">
+          <h3 style="font-size: 1.02rem; margin: 0 0 6px 0; color: var(--primary);">05. 网络稳定性</h3>
+          <p style="font-size: 0.86rem; line-height: 1.7; color: var(--text); margin: 0 0 6px 0;">
+            <strong>评价方法：</strong>考察服务商节点调度冗余、备用线路分布、特殊时期抗干扰能力及退款政策。
+          </p>
+          <div style="font-size: 0.8rem; color: #7A5C1E; background: #FFFDF9; padding: 4px 8px; border-radius: 2px;">
+            💡 选购建议：核心出海业务建议同时配置主备双品牌，分散单一服务商宕机风险。
+          </div>
+        </div>
+
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 14px; border-radius: 2px;">
+          <h3 style="font-size: 1.02rem; margin: 0 0 6px 0; color: var(--primary);">06. 客户端支持</h3>
+          <p style="font-size: 0.86rem; line-height: 1.7; color: var(--text); margin: 0 0 6px 0;">
+            <strong>评价方法：</strong>检验是否有官方一键客户端，以及通用核心（Clash/Sing-box/小火箭）适配完备度。
+          </p>
+          <div style="font-size: 0.8rem; color: #7A5C1E; background: #FFFDF9; padding: 4px 8px; border-radius: 2px;">
+            💡 选购建议：新手优先考虑官方定制客户端，进阶玩家侧重通用订阅分流灵活性。
+          </div>
+        </div>
+
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 14px; border-radius: 2px;">
+          <h3 style="font-size: 1.02rem; margin: 0 0 6px 0; color: var(--primary);">07. 服务体验</h3>
+          <p style="font-size: 0.86rem; line-height: 1.7; color: var(--text); margin: 0 0 6px 0;">
+            <strong>评价方法：</strong>记录工单响应渠道、官方 Telegram 群交流氛围与新手教程文档细致度。
+          </p>
+          <div style="font-size: 0.8rem; color: #7A5C1E; background: #FFFDF9; padding: 4px 8px; border-radius: 2px;">
+            💡 选购建议：缺乏客服渠道或工单长期无人应答的品牌应慎重充值大额套餐。
+          </div>
+        </div>
+
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 14px; border-radius: 2px;">
+          <h3 style="font-size: 1.02rem; margin: 0 0 6px 0; color: var(--primary);">08. 品牌资料可信度</h3>
+          <p style="font-size: 0.86rem; line-height: 1.7; color: var(--text); margin: 0 0 6px 0;">
+            <strong>评价方法：</strong>核实条款明晰度、限制细则如实告知程度、是否提供退款途径及历史运营连贯性。
+          </p>
+          <div style="font-size: 0.8rem; color: #7A5C1E; background: #FFFDF9; padding: 4px 8px; border-radius: 2px;">
+            💡 选购建议：如实告知规则限制与技术短板的品牌往往比虚假承诺全天百兆的更可靠。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. 2027本站重点推荐机场（严格前12名卡片展示 + 34家全览表格） -->
+    <section class="gazette-card" id="featured-top12" style="margin-bottom: 24px;">
+      <div class="gazette-section-header">
+        <div>
+          <span class="gazette-section-header__kicker">精选前十二席 · TOP 12 PICKS</span>
+          <h2 style="font-size: 1.35rem; font-weight: 700; margin: 4px 0 8px 0;">2027本站重点推荐机场</h2>
+        </div>
+        <div style="font-size: 0.82rem; color: var(--text-muted);">
+          严格固定前 12 席排序 · 价格动态读取自套餐库
+        </div>
+      </div>
+
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
+        以下为本站编辑部评选出的 2027 年度前 12 家重点推荐品牌。点击「查看品牌档案」可查看完整套餐结构与测试数据；点击「前往品牌注册」可直达指定注册入口（含 <code>rel="sponsored nofollow"</code> 商业披露属性）。
+      </p>
+
+      <!-- 前12名卡片网格 -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 24px;">
+        {top12Brands.map((b) => (
+          <div
+            style={`border: 1px solid ${b.rank === 1 ? '#D4AF37' : 'var(--border)'}; background: ${b.rank === 1 ? '#FFFDF8' : '#FFF'}; padding: 14px; border-radius: 3px; display: flex; flex-direction: column; justify-content: space-between; position: relative; box-shadow: ${b.rank === 1 ? '0 2px 8px rgba(212,175,55,0.18)' : 'none'};`}
+          >
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;">
+                <span class={`gazette-badge ${b.rank <= 3 ? 'gazette-badge--primary' : ''}`} style={b.rank === 1 ? 'background: #842C3B; color: #FFF; border: 1px solid #D4AF37;' : ''}>
+                  #{String(b.rank).padStart(2, '0')} {b.rank === 1 ? '★ 第一推荐' : ''}
+                </span>
+                <span style="font-size: 0.76rem; color: var(--text-muted);">
+                  {b.brandNameEn}
+                </span>
+              </div>
+
+              <h3 style="font-size: 1.15rem; margin: 0 0 6px 0; font-family: var(--font-serif);">
+                <a href={b.url} style="color: var(--text-main); text-decoration: none;">
+                  {b.brandName}
+                </a>
+              </h3>
+
+              <div style="background: rgba(0,0,0,0.02); border: 1px dashed var(--border); padding: 8px 10px; border-radius: 2px; margin-bottom: 10px;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px;">
+                  <span style="color: var(--text-muted);">最低年付折月：</span>
+                  <strong style="color: var(--primary);">{b.lowestAnnualMonthly}</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.82rem;">
+                  <span style="color: var(--text-muted);">实际年付总价：</span>
+                  <strong style="color: var(--text-main);">{b.annualTotalCost}</strong>
+                </div>
+              </div>
+
+              <p style="font-size: 0.82rem; line-height: 1.6; color: var(--text); margin: 0 0 12px 0;">
+                {b.coreFeature}
+              </p>
+            </div>
+
+            <div style="display: flex; gap: 8px; border-top: 1px solid var(--border); padding-top: 10px;">
+              <a href={b.url} class="gazette-btn gazette-btn--outline gazette-btn--sm" style="flex: 1; text-align: center; padding: 4px 6px; font-size: 0.78rem;">
+                查看档案
+              </a>
+              <AffiliateLink
+                href={b.affiliateUrl}
+                brandName={b.brandName}
+                label="前往品牌注册"
+                className={`gazette-btn gazette-btn--sm ${b.rank === 1 ? 'gazette-btn--primary' : ''}`}
+                style="flex: 1; text-align: center; padding: 4px 6px; font-size: 0.78rem;"
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- 34家完整推荐目录表格 -->
+      <div style="margin-top: 8px; margin-bottom: 12px;">
+        <h3 style="font-size: 1.2rem; font-weight: 700; margin: 0 0 6px 0; color: var(--text-main);">
+          34 家机场品牌推荐全览表（前 12 名固定排序）
+        </h3>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0; line-height: 1.7;">
+          前 12 名按本站固定推荐顺序展示，第 13 名起按当前数据库顺序排列。用户可通过价格、线路与入口快速查看重点品牌。
+        </p>
+      </div>
+      <div class="gazette-table-wrap" style="margin-bottom: 10px;">
+        <table class="gazette-table about-dir-table">
+          <thead>
+            <tr>
+              <th class="col-rank center">名次</th>
+              <th class="col-brand">品牌名称</th>
+              <th class="col-line">线路与架构摘要</th>
+              <th class="col-monthly num">最低年付折月</th>
+              <th class="col-annual num">实际年付总价</th>
+              <th class="col-doc center">品牌档案</th>
+              <th class="col-reg center">注册入口</th>
+            </tr>
+          </thead>
+          <tbody>
+            {directoryBrands.map((b) => (
+              <tr class={b.rank === 1 ? 'dir-row--top1' : ''}>
+                <td class="col-rank center">
+                  <span class={`dir-rank-pill ${b.rank <= 3 ? 'dir-rank-pill--top' : ''}`}>
+                    #{String(b.rank).padStart(2, '0')}
+                  </span>
+                </td>
+                <td class="col-brand">
+                  <a href={b.url} class="dir-brand-zh">{b.brandName}</a>
+                  <span class="dir-brand-en">{b.brandNameEn}</span>
+                </td>
+                <td class="col-line">
+                  <span class="dir-line-text">{b.lineSummary}</span>
+                </td>
+                <td class="col-monthly num">
+                  <span class="dir-monthly-val">{b.lowestAnnualMonthly}</span>
+                </td>
+                <td class="col-annual num">
+                  <span class="dir-annual-val">{b.annualTotalCost}</span>
+                </td>
+                <td class="col-doc center">
+                  <a href={b.url} class="dir-action-btn dir-action-btn--outline">
+                    查看档案
+                  </a>
+                </td>
+                <td class="col-reg center">
+                  <AffiliateLink
+                    href={b.affiliateUrl}
+                    brandName={b.brandName}
+                    label="前往注册"
+                    className="dir-action-btn dir-action-btn--primary"
+                  />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div style="font-size: 0.78rem; color: var(--text-muted);">
+        * 声明：所有价格均基于 2026-10/11 历史公开记录整理，实际成交金额与当期活动请以各品牌结算页为准。
+      </div>
+    </section>
+
+    <!-- 07. 新增消费者选购服务说明（五阶段选购流程与快捷入口） -->
+    <section class="gazette-card" id="buying-guide-process" style="margin-bottom: 24px;">
+      <div class="gazette-section-header">
+        <div>
+          <span class="gazette-section-header__kicker">选购指引与决策路径 · BUYER WORKFLOW</span>
+          <h2 style="font-size: 1.35rem; font-weight: 700; margin: 4px 0 8px 0;">如何通过本站找到适合自己的机场？</h2>
+        </div>
+      </div>
+
+      <p style="font-size: 0.95rem; line-height: 1.8; color: var(--text-main); margin-bottom: 16px;">
+        面对市场上琳琅满目的服务商与复杂的计费规则，消费者可按照以下经过验证的五阶段决策路径，高效筛选出契合自身设备、预算与业务场景的高质量服务：
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 20px;">
+        <div style="background: #FFF; border: 1px solid var(--border); padding: 14px; border-left: 3px solid var(--primary); border-radius: 2px;">
+          <strong style="color: var(--primary); font-size: 0.95rem; display: block; margin-bottom: 4px;">第一步：确定个人预算</strong>
+          <span style="font-size: 0.85rem; color: var(--text); line-height: 1.6; display: block;">
+            明确每月心理价位（如入门级15–25元/月，中高端30–50元/月），避免因小额贪便宜或高额大跃进造成资金闲置。
+          </span>
+        </div>
+        <div style="background: #FFF; border: 1px solid var(--border); padding: 14px; border-left: 3px solid var(--primary); border-radius: 2px;">
+          <strong style="color: var(--primary); font-size: 0.95rem; display: block; margin-bottom: 4px;">第二步：了解每月流量需求</strong>
+          <span style="font-size: 0.85rem; color: var(--text); line-height: 1.6; display: block;">
+            轻度浏览与查阅文献选 50–100GB/月；日常 4K 流媒体与跨境办公选 150–300GB/月；团队与多设备重度出海选 500GB+。
+          </span>
+        </div>
+        <div style="background: #FFF; border: 1px solid var(--border); padding: 14px; border-left: 3px solid var(--primary); border-radius: 2px;">
+          <strong style="color: var(--primary); font-size: 0.95rem; display: block; margin-bottom: 4px;">第三步：比较月付、年付与实付</strong>
+          <span style="font-size: 0.85rem; color: var(--text); line-height: 1.6; display: block;">
+            警惕“年付折月仅需几元”的营销话术，核算真实实付总额；初次使用新服务商坚决优先单月实付进行初测。
+          </span>
+        </div>
+        <div style="background: #FFF; border: 1px solid var(--border); padding: 14px; border-left: 3px solid var(--primary); border-radius: 2px;">
+          <strong style="color: var(--primary); font-size: 0.95rem; display: block; margin-bottom: 4px;">第四步：查看客户端与测试资料</strong>
+          <span style="font-size: 0.85rem; color: var(--text); line-height: 1.6; display: block;">
+            查阅官方专属客户端支持情况或通用订阅指引，阅读本站实测节点延迟、丢包率与网络抖动凭证。
+          </span>
+        </div>
+        <div style="background: #FFF; border: 1px solid var(--border); padding: 14px; border-left: 3px solid #2E7D32; border-radius: 2px;">
+          <strong style="color: #2E7D32; font-size: 0.95rem; display: block; margin-bottom: 4px;">第五步：核对优惠后前往注册</strong>
+          <span style="font-size: 0.85rem; color: var(--text); line-height: 1.6; display: block;">
+            在结算页确认可用优惠码、退款条款及限制细则，核实无误后通过安全通道前往品牌完成注册订阅。
+          </span>
+        </div>
+      </div>
+
+      <!-- 快捷入口卡片 -->
+      <h3 style="font-size: 1.1rem; font-weight: 700; margin: 0 0 10px 0; color: var(--text-main);">
+        真实可用的选购工具与决策入口
+      </h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
+        <a href="/ranking/" class="gazette-brand-box" style="text-decoration: none; padding: 12px; display: block;">
+          <strong style="color: var(--primary); font-size: 0.95rem; display: block;">🏆 综合排行榜</strong>
+          <span style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-top: 2px;">查看 34 家品牌编辑严选排名 →</span>
+        </a>
+        <a href="/budget/" class="gazette-brand-box" style="text-decoration: none; padding: 12px; display: block;">
+          <strong style="color: var(--primary); font-size: 0.95rem; display: block;">💰 最低价格查询</strong>
+          <span style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-top: 2px;">按月预算与流量门槛筛选套餐 →</span>
+        </a>
+        <a href="/compare/" class="gazette-brand-box" style="text-decoration: none; padding: 12px; display: block;">
+          <strong style="color: var(--primary); font-size: 0.95rem; display: block;">⚖️ 套餐横向比对</strong>
+          <span style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-top: 2px;">多品牌每GB真实单价多维核算 →</span>
+        </a>
+        <a href="/value/" class="gazette-brand-box" style="text-decoration: none; padding: 12px; display: block;">
+          <strong style="color: var(--primary); font-size: 0.95rem; display: block;">⭐ 性价比梯队推荐</strong>
+          <span style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-top: 2px;">高容量大带宽低单价候选专区 →</span>
+        </a>
+        <a href="/stable/" class="gazette-brand-box" style="text-decoration: none; padding: 12px; display: block;">
+          <strong style="color: var(--primary); font-size: 0.95rem; display: block;">🛡️ 稳定性与高可用</strong>
+          <span style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-top: 2px;">专线背景、多地冗余与企业备选 →</span>
+        </a>
+        <a href="/articles/2027-airport-recommendation/" class="gazette-brand-box" style="text-decoration: none; padding: 12px; display: block;">
+          <strong style="color: var(--primary); font-size: 0.95rem; display: block;">📖 2027选购全指南</strong>
+          <span style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-top: 2px;">阅读新手避坑与全面选购指南 →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 08. 灵动云及其他品牌网络测试说明 -->
+    <section class="gazette-card" id="testing-standards" style="margin-bottom: 24px;">
+      <div class="gazette-section-header">
+        <div>
+          <span class="gazette-section-header__kicker">实测方法与证据体系 · NETWORK PERFORMANCE</span>
+          <h2 style="font-size: 1.35rem; font-weight: 700; margin: 4px 0 8px 0;">真实节点测试与网络性能研究</h2>
+        </div>
+      </div>
+
+      <p style="font-size: 0.95rem; line-height: 1.85; color: var(--text-main); margin-bottom: 14px;">
+        网络代理服务的可用性建立在扎实的数据凭证之上。本站坚决摒弃行业内泛滥的“随机虚构测速代码”与“跨品牌复制跑分图”，严格按照技术指标建立测试档案，并对数据来源进行清晰定性：
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 16px;">
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 12px; border-radius: 2px;">
+          <strong style="color: var(--primary); font-size: 0.9rem; display: block; margin-bottom: 4px;">📡 节点延迟 (Latency / RTT)</strong>
+          <span style="font-size: 0.82rem; color: var(--text); line-height: 1.6; display: block;">
+            记录客户端至落地节点往返时延。如灵动云官方客户端实测涵盖新加坡 (10–18ms)、香港 (26–29ms)、台湾 (34–39ms)、日本 (46–52ms) 及美国 (96–103ms) 共 60 个节点。
+          </span>
+        </div>
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 12px; border-radius: 2px;">
+          <strong style="color: var(--primary); font-size: 0.9rem; display: block; margin-bottom: 4px;">🚀 宽带吞吐 (Download & Upload)</strong>
+          <span style="font-size: 0.82rem; color: var(--text); line-height: 1.6; display: block;">
+            记录在中国联通宽带、电脑浏览器与 Cloudflare 测速环境下获得的实际下载与上传 Mbps 速率，不虚构千兆跑分。
+          </span>
+        </div>
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 12px; border-radius: 2px;">
+          <strong style="color: var(--primary); font-size: 0.9rem; display: block; margin-bottom: 4px;">📊 抖动与丢包率 (Jitter & Loss)</strong>
+          <span style="font-size: 0.82rem; color: var(--text); line-height: 1.6; display: block;">
+            真实评估链路平稳程度。香港实测抖动仅 6.25ms，美国实测抖动 22.5ms；抖动越小，通话与游戏越稳定。
+          </span>
+        </div>
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 12px; border-radius: 2px;">
+          <strong style="color: var(--primary); font-size: 0.9rem; display: block; margin-bottom: 4px;">🖼️ 原始图片证据与遮盖</strong>
+          <span style="font-size: 0.82rem; color: var(--text); line-height: 1.6; display: block;">
+            测试记录保留未修改截图凭证，支持 Lightbox 放大预览；发布前严格脱敏用户账户与节点敏感 IP，保护隐私安全。
+          </span>
+        </div>
+      </div>
+
+      <div style="background: #FDFCF7; border: 1px solid var(--border); border-left: 3px solid #D4AF37; padding: 12px 16px; margin-bottom: 14px; font-size: 0.88rem; line-height: 1.7; color: var(--text-main);">
+        <strong>严格测试类型区分说明：</strong>
+        <ul style="margin: 6px 0 0 18px; padding: 0;">
+          <li><strong>品牌官方客户端测试：</strong>如灵动云 2026-11-29 客户端档案（编号 LDY-LAT-20261129-01），代表官方界面历史显示延迟，非独立第三方长期监测。</li>
+          <li><strong>公开第三方测试：</strong>来自网络社区的公开快照，若发现与其他品牌雷同重合，则坚决废止或标注争议。</li>
+          <li><strong>历史测试 vs 实时检测：</strong>所有测试必须标明日期、宽带运营商与设备环境；<strong>单次低延迟绝不能等同于全天候或晚高峰稳定性证明</strong>。</li>
+          <li><strong>未测品牌处理：</strong>对暂无完整测速记录的品牌，如实标注“暂无独立测速”，绝不使用 AI 伪造跑分。</li>
+        </ul>
+      </div>
+
+      <div style="text-align: right;">
+        <a href="/brands/lingdongyun/#network-performance" class="gazette-btn gazette-btn--outline gazette-btn--sm">
+          前往查阅灵动云 60 节点详细测速图表与档案 →
+        </a>
+      </div>
+    </section>
+
+    <!-- 09. 建立价格与优惠码核验机制 -->
+    <section class="gazette-card" id="pricing-verification" style="margin-bottom: 24px;">
+      <div class="gazette-section-header">
+        <div>
+          <span class="gazette-section-header__kicker">价格透明度与折扣核对 · PRICING AUDIT</span>
+          <h2 style="font-size: 1.35rem; font-weight: 700; margin: 4px 0 8px 0;">本站如何整理机场套餐与优惠码？</h2>
+        </div>
+      </div>
+
+      <div style="font-size: 0.98rem; line-height: 1.85; color: var(--text-main); margin-bottom: 16px;">
+        <p style="margin-bottom: 10px;">
+          本站通过品牌公开资料、套餐价格记录及具有明确来源的信息整理机场价格。不同付款周期、流量容量及优惠活动分别记录，避免将年付折月价格误认为真实月付价格。
+        </p>
+        <p style="margin-bottom: 0;">
+          优惠码根据实际资料区分当前已核实、尚未复核及历史活动。所有最终购买金额和服务权益以品牌实际结算页面及当期条款为准。
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 12px;">
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 14px; border-radius: 2px; border-top: 2px solid var(--primary);">
+          <strong style="color: var(--primary); font-size: 0.95rem; display: block; margin-bottom: 4px;">1. 价格来源</strong>
+          <span style="font-size: 0.85rem; color: var(--text); line-height: 1.6; display: block;">
+            采集自各品牌官方网站前台公开订购列表、客户端订阅面板或官方服务通告，杜绝道听途说。
+          </span>
+        </div>
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 14px; border-radius: 2px; border-top: 2px solid var(--primary);">
+          <strong style="color: var(--primary); font-size: 0.95rem; display: block; margin-bottom: 4px;">2. 最近核验日期</strong>
+          <span style="font-size: 0.85rem; color: var(--text); line-height: 1.6; display: block;">
+            所有套餐统一标注数据采集时间（如 2026-10/11），并结合定期巡检复核，避免陈旧失效信息留存。
+          </span>
+        </div>
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 14px; border-radius: 2px; border-top: 2px solid var(--primary);">
+          <strong style="color: var(--primary); font-size: 0.95rem; display: block; margin-bottom: 4px;">3. 优惠码适用条件</strong>
+          <span style="font-size: 0.85rem; color: var(--text); line-height: 1.6; display: block;">
+            明确标注优惠券适用的周期（如仅限季付/年付或全周期通用），未完成实付核销的明确标为“未试券”。
+          </span>
+        </div>
+        <div style="border: 1px solid var(--border); background: #FFF; padding: 14px; border-radius: 2px; border-top: 2px solid var(--primary);">
+          <strong style="color: var(--primary); font-size: 0.95rem; display: block; margin-bottom: 4px;">4. 历史价格记录</strong>
+          <span style="font-size: 0.85rem; color: var(--text); line-height: 1.6; display: block;">
+            妥善归档过往变动记录作为参考；不得将未经结算验证的历史促销价格标记为当前官方已确认售价。
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. 内容编辑原则与纠错机制 -->
+    <section class="gazette-card" style="margin-bottom: 24px;">
+      <div class="gazette-section-header">
+        <div>
+          <span class="gazette-section-header__kicker">编辑准则与纠错机制 · EDITORIAL INTEGRITY</span>
+          <h2 style="font-size: 1.35rem; font-weight: 700; margin: 4px 0 8px 0;">本站的内容编辑原则</h2>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 16px;">
+        <div style="background: #FFF; border: 1px solid var(--border); padding: 10px 12px; font-size: 0.86rem; color: var(--text-main);">
+          ❌ <strong>不虚构机场套餐：</strong>仅记录服务商公开或可追溯方案。
+        </div>
+        <div style="background: #FFF; border: 1px solid var(--border); padding: 10px 12px; font-size: 0.86rem; color: var(--text-main);">
+          ❌ <strong>不虚构测速数据：</strong>无测试则如实标注暂无测试。
+        </div>
+        <div style="background: #FFF; border: 1px solid var(--border); padding: 10px 12px; font-size: 0.86rem; color: var(--text-main);">
+          ❌ <strong>不虚构用户评价：</strong>杜绝伪造刷量好评与虚假点赞。
+        </div>
+        <div style="background: #FFF; border: 1px solid var(--border); padding: 10px 12px; font-size: 0.86rem; color: var(--text-main);">
+          ❌ <strong>不伪造品牌认证：</strong>不捏造官方唯一授权与安全背书。
+        </div>
+        <div style="background: #FFF; border: 1px solid var(--border); padding: 10px 12px; font-size: 0.86rem; color: var(--text-main);">
+          ❌ <strong>不混淆付款周期：</strong>区分单月实收与年付折月单价。
+        </div>
+        <div style="background: #FFF; border: 1px solid var(--border); padding: 10px 12px; font-size: 0.86rem; color: var(--text-main);">
+          ❌ <strong>不包装历史活动：</strong>过期活动不充当现行特惠误导。
+        </div>
+        <div style="background: #FFF; border: 1px solid var(--border); padding: 10px 12px; font-size: 0.86rem; color: var(--text-main);">
+          ❌ <strong>不以宣传代替事实：</strong>品牌宣传词明确标为“资料转述”。
+        </div>
+        <div style="background: #FFF; border: 1px solid var(--border); padding: 10px 12px; font-size: 0.86rem; color: var(--text-main);">
+          ✅ <strong>保留来源与限制说明：</strong>如实披露退款难度与使用限制。
+        </div>
+      </div>
+
+      <div style="background: #FDFCF7; border: 1px solid var(--border); padding: 14px; border-radius: 2px;">
+        <h3 style="font-size: 1.05rem; margin: 0 0 6px 0; color: var(--primary);">动态内容更新与用户纠错机制</h3>
+        <p style="font-size: 0.88rem; line-height: 1.75; color: var(--text-main); margin-bottom: 8px;">
+          网络代理服务环境瞬息万变，我们真诚欢迎广大读者、行业从业人员与用户监督本站内容。若您发现以下任何情况，请及时向我们反馈：
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.82rem; margin-bottom: 12px;">
+          <span style="background: #FFF; border: 1px solid var(--border); padding: 3px 8px; border-radius: 2px;">• 套餐价格错误</span>
+          <span style="background: #FFF; border: 1px solid var(--border); padding: 3px 8px; border-radius: 2px;">• 优惠码失效</span>
+          <span style="background: #FFF; border: 1px solid var(--border); padding: 3px 8px; border-radius: 2px;">• 注册链接异常</span>
+          <span style="background: #FFF; border: 1px solid var(--border); padding: 3px 8px; border-radius: 2px;">• 品牌资料错误</span>
+          <span style="background: #FFF; border: 1px solid var(--border); padding: 3px 8px; border-radius: 2px;">• 客户端兼容问题</span>
+          <span style="background: #FFF; border: 1px solid var(--border); padding: 3px 8px; border-radius: 2px;">• 测试数据错误</span>
+        </div>
+        <p style="font-size: 0.84rem; color: var(--text-muted); margin: 0;">
+          我们收到反馈并完成技术核实后，将在 48 小时内完成档案修正，并于更新日志中公开修订记录。
+        </p>
+      </div>
+    </section>
+
+    <!-- 11. 网站运营与推广关系说明 -->
+    <section class="gazette-card" style="margin-bottom: 24px; border-left: 4px solid #7A5C1E;">
+      <div class="gazette-section-header">
+        <div>
+          <span class="gazette-section-header__kicker">商业道德与利益声明 · AFFILIATE DISCLOSURE</span>
+          <h2 style="font-size: 1.35rem; font-weight: 700; margin: 4px 0 8px 0;">网站运营与推广关系披露</h2>
+        </div>
+      </div>
+
+      <div style="font-size: 0.95rem; line-height: 1.85; color: var(--text-main);">
+        <p style="margin-bottom: 10px;">
+          本站提供机场品牌资料整理、套餐比较及选购参考。部分品牌入口包含推广链接，本站可能从相关购买行为中获得推广收益。品牌推荐顺序属于本站编辑选择，用户应结合实际需求、价格、服务条件及测试资料作出购买决定。
+        </p>
+        <p style="margin-bottom: 10px;">
+          <strong>透明收益用途：</strong>所获得的推广佣金将专项用于补贴本站高防服务器托管费、测试宽带与流量卡支出、节点测试域名续费及持续的数据建档工时，确保网站能够不依赖付费软文、不受单项赞助左右，长期维持客观严谨的资料库更新。
+        </p>
+        <p style="margin-bottom: 0;">
+          <strong>不影响用户实付价格：</strong>通过本站提供的推广链接前往品牌官网购买，您的套餐付款金额与服务提供商官方页面公示金额完全一致，绝不会产生任何隐形加价或额外收费。
+        </p>
+      </div>
+    </section>
+
+    <!-- 13. 12条常见问题解答 (FAQ 可展开式布局) -->
+    <section class="gazette-card" id="faq-section" style="margin-bottom: 24px;">
+      <div class="gazette-section-header">
+        <div>
+          <span class="gazette-section-header__kicker">读者疑问解答 · FREQUENTLY ASKED QUESTIONS</span>
+          <h2 style="font-size: 1.35rem; font-weight: 700; margin: 4px 0 8px 0;">常见疑问解答（FAQ）</h2>
+        </div>
+        <div style="font-size: 0.82rem; color: var(--text-muted);">
+          点击展开详细解答
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <details style="background: #FFF; border: 1px solid var(--border); border-radius: 2px; padding: 12px 14px;">
+          <summary style="font-weight: 700; color: var(--primary); cursor: pointer; font-size: 0.96rem;">
+            1. 机场推荐2027是什么网站？
+          </summary>
+          <div style="font-size: 0.9rem; line-height: 1.8; color: var(--text-main); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
+            机场推荐2027（jichangtz.blog）是一家专注于网络代理服务（“机场/梯子/VPN”）品牌资料整理、套餐价格横向对比、技术线路分析及消费者选购指南的中文专业门户。网站立足于 2027 年度行业现状，采用经典报刊风格，致力于打破行业信息差，为出海工作者、科研学者及跨境用户提供真实、可追溯的选购决策支持。
+          </div>
+        </details>
+
+        <details style="background: #FFF; border: 1px solid var(--border); border-radius: 2px; padding: 12px 14px;">
+          <summary style="font-weight: 700; color: var(--primary); cursor: pointer; font-size: 0.96rem;">
+            2. 本站主要提供哪些内容？
+          </summary>
+          <div style="font-size: 0.9rem; line-height: 1.8; color: var(--text-main); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
+            本站主要涵盖四大核心板块：一是 34 家主流机场品牌的详细档案与套餐价格整理；二是基于真实资料的 2027 年度机场排行榜及性价比、稳定性分级推荐；三是真实节点延迟、宽带测速及网络性能研究报告；四是面向新手的客户端配置、分流规则设置、网络安全及避坑选购原创教程。
+          </div>
+        </details>
+
+        <details style="background: #FFF; border: 1px solid var(--border); border-radius: 2px; padding: 12px 14px;">
+          <summary style="font-weight: 700; color: var(--primary); cursor: pointer; font-size: 0.96rem;">
+            3. 本站如何进行机场推荐排序？
+          </summary>
+          <div style="font-size: 0.9rem; line-height: 1.8; color: var(--text-main); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
+            本站的推荐顺序属于<strong>编辑推荐顺序</strong>，主要基于八大公开维度：套餐价格门槛、流量性价比、技术线路架构、节点延迟与测速表现、网络稳定性保障、多平台客户端支持、客户服务体验以及品牌资料可信度。前12名重点推荐席位综合考量了资料完备度、价格透明度与用户口碑阶梯，不代表所有品牌经过完全一致网络环境下的并发压力测试。
+          </div>
+        </details>
+
+        <details style="background: #FFF; border: 1px solid var(--border); border-radius: 2px; padding: 12px 14px;">
+          <summary style="font-weight: 700; color: var(--primary); cursor: pointer; font-size: 0.96rem;">
+            4. 为什么灵动云是本站第一推荐品牌？
+          </summary>
+          <div style="font-size: 0.9rem; line-height: 1.8; color: var(--text-main); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
+            灵动云在当前数据库中资料链条最为完整：收录了 29 条完整的价格与容量报价记录，具备官方客户端 60 个节点的历史实测延迟归档（覆盖新加坡、香港、台湾、日本、美国 5 大区，最低延迟 10ms，平均 41.8ms），并包含 4 组真实的 Cloudflare 宽带测速凭证与完整客户端安装支持。同时其提供全周期与多档位梯度，因此在当前编辑推荐榜中位列首位。
+          </div>
+        </details>
+
+        <details style="background: #FFF; border: 1px solid var(--border); border-radius: 2px; padding: 12px 14px;">
+          <summary style="font-weight: 700; color: var(--primary); cursor: pointer; font-size: 0.96rem;">
+            5. 年付折月价与实际月付价格有什么区别？
+          </summary>
+          <div style="font-size: 0.9rem; line-height: 1.8; color: var(--text-main); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
+            实际月付价格是用户按单月订阅时每次实际支付的金额；而年付折月价是将一次性预付整年的总金额均摊到 12 个月的理论单价。服务商通常对年付给予较大幅度折扣，但用户需承担一次性预付的资金风险。本站明确区分“单月实付”与“年付折月”，建议初次接触新品牌的用户先以单月付款验证可用性，切勿因折月单价低而盲目重金长付。
+          </div>
+        </details>
+
+        <details style="background: #FFF; border: 1px solid var(--border); border-radius: 2px; padding: 12px 14px;">
+          <summary style="font-weight: 700; color: var(--primary); cursor: pointer; font-size: 0.96rem;">
+            6. 本站套餐价格如何整理与更新？
+          </summary>
+          <div style="font-size: 0.9rem; line-height: 1.8; color: var(--text-main); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
+            本站所有价格均采集自服务商官方前台公开套餐页、客户端套餐列表或官方活动公告。我们将不同付款周期（月付、季付、半年付、年付、一次性流量包）分别归档，计算真实每GB单价，并标记为 <code>historical_reference</code>。由于服务商可能随时调整定价，所有最终购买金额以服务商实际结算页面为准。
+          </div>
+        </details>
+
+        <details style="background: #FFF; border: 1px solid var(--border); border-radius: 2px; padding: 12px 14px;">
+          <summary style="font-weight: 700; color: var(--primary); cursor: pointer; font-size: 0.96rem;">
+            7. 本站优惠码是否保证有效？
+          </summary>
+          <div style="font-size: 0.9rem; line-height: 1.8; color: var(--text-main); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
+            本站整理的优惠码根据真实资料标注状态：已由编辑验证核实的标注“已核实”，未能逐一结算验证的明确注明“未试券”或“历史活动”。服务商的优惠活动往往具有时效性或名额限制，本站不保证 100% 长期有效，请以结账页面折抵结果为准。
+          </div>
+        </details>
+
+        <details style="background: #FFF; border: 1px solid var(--border); border-radius: 2px; padding: 12px 14px;">
+          <summary style="font-weight: 700; color: var(--primary); cursor: pointer; font-size: 0.96rem;">
+            8. 节点延迟是否代表实际下载速度？
+          </summary>
+          <div style="font-size: 0.9rem; line-height: 1.8; color: var(--text-main); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
+            不代表。节点延迟（RTT / Ping）仅代表数据包往返服务器的时间，主要影响网页响应初速度、打字回显和即时通讯响应；而实际下载速度（Bandwidth / Mbps）取决于服务商分配的带宽上限、中转节点拥塞程度、用户本地宽带质量及网络吞吐能力。极低的 Ping 值并不等同于晚高峰 4K 视频必定流畅，必须结合带宽测速与抖动综合评估。
+          </div>
+        </details>
+
+        <details style="background: #FFF; border: 1px solid var(--border); border-radius: 2px; padding: 12px 14px;">
+          <summary style="font-weight: 700; color: var(--primary); cursor: pointer; font-size: 0.96rem;">
+            9. 如何根据预算选择机场？
+          </summary>
+          <div style="font-size: 0.9rem; line-height: 1.8; color: var(--text-main); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
+            用户可分为三个预算档次：① 轻度轻量预算（15–20元/月）：适合查阅资料、轻度社交，可选择灵动云、无忧连接、飞猫云等基础月付档；② 中度娱乐预算（25–40元/月）：适合日常看高清视频，可选择微风网络、暮光加速、大佬云的标准月付或大容量档位；③ 专业/跨境办公（50元以上或专线年付）：追求极致响应与多地冗余，建议选择具有 IPLC/IEPL 专线背景及专属客户端的品牌。
+          </div>
+        </details>
+
+        <details style="background: #FFF; border: 1px solid var(--border); border-radius: 2px; padding: 12px 14px;">
+          <summary style="font-weight: 700; color: var(--primary); cursor: pointer; font-size: 0.96rem;">
+            10. 本站是否包含商业推广链接？
+          </summary>
+          <div style="font-size: 0.9rem; line-height: 1.8; color: var(--text-main); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
+            是的，本站遵循完全公开透明的商业披露原则。网站中的部分品牌注册按钮带有推广返佣追踪参数（Affiliate Link）。当读者通过该链接成功注册并购买套餐时，服务商可能向站长支付微薄佣金用于抵扣服务器与维护成本。该返佣不会增加您的实际购买支出，且商业推广关系绝不绑架编辑评测标准与事实披露。
+          </div>
+        </details>
+
+        <details style="background: #FFF; border: 1px solid var(--border); border-radius: 2px; padding: 12px 14px;">
+          <summary style="font-weight: 700; color: var(--primary); cursor: pointer; font-size: 0.96rem;">
+            11. 发现品牌资料错误如何反馈？
+          </summary>
+          <div style="font-size: 0.9rem; line-height: 1.8; color: var(--text-main); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
+            若您发现任何品牌存在价格调整、套餐下架、优惠码失效、测速数据存疑或客户端更新问题，欢迎通过站长邮箱 <code>wongkelvin1995@gmail.com</code> 发送邮件反馈，或访问本站的【内容纠错与修订政策】页面提交反馈。站长在核实后将在 48 小时内修正档案并在更新日志中如实说明。
+          </div>
+        </details>
+
+        <details style="background: #FFF; border: 1px solid var(--border); border-radius: 2px; padding: 12px 14px;">
+          <summary style="font-weight: 700; color: var(--primary); cursor: pointer; font-size: 0.96rem;">
+            12. 如何申请品牌收录及推广合作？
+          </summary>
+          <div style="font-size: 0.9rem; line-height: 1.8; color: var(--text-main); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
+            合规运营的网络服务商如需申请品牌建档收录或提交官方测速档案，需提供公开透明的套餐结构、服务协议条款、节点地区分布说明及真实售后客服渠道。请发送邮件至 <code>wongkelvin1995@gmail.com</code> 并附上品牌官方资料。未提供明确价格或存在严重欺诈恶评的服务商将不予收录。
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- 12. 站长官方联系邮箱模块 -->
+    <section class="gazette-card contact-email-card" id="contact-trust">
+      <div class="contact-email-card__header">
+        <span class="gazette-section-header__kicker" style="color: #D4AF37; margin-bottom: 4px;">OFFICIAL CONTACT · 统一联络通道</span>
+        <h2 class="contact-email-card__title">站长官方联系邮箱</h2>
+      </div>
+
+      <p class="contact-email-card__desc">
+        受理内容纠错、品牌资料反馈、套餐价格更新、实测资料提交、品牌收录申请与商业推广合作。核实后 48 小时内回复处理。
+      </p>
+
+      <div class="contact-email-box">
+        <div class="contact-email-box__top">
+          <span class="contact-email-box__label">站长官方联系邮箱</span>
+          <a href="mailto:wongkelvin1995@gmail.com" class="contact-email-box__addr">
+            wongkelvin1995@gmail.com
+          </a>
+        </div>
+
+        <div class="contact-email-box__actions">
+          <a href="mailto:wongkelvin1995@gmail.com" class="ce-btn ce-btn--primary">
+            <span class="ce-btn__icon" aria-hidden="true">✉</span>
+            <span>发送邮件给站长</span>
+          </a>
+          <button type="button" id="copy-email-btn" class="ce-btn ce-btn--outline" data-email="wongkelvin1995@gmail.com">
+            <span class="ce-btn__icon" aria-hidden="true">⧉</span>
+            <span>复制邮箱地址</span>
+          </button>
+          <a href="/corrections/" class="ce-btn ce-btn--ghost">
+            <span>内容纠错政策 →</span>
+          </a>
+          <a href="/disclosure/" class="ce-btn ce-btn--ghost">
+            <span>商业推广披露 →</span>
+          </a>
+        </div>
+
+        <div id="copy-toast" class="contact-email-toast" role="status" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <!-- 相关知识及选购指南入口 -->
+    <section class="gazette-card">
+      <div class="gazette-section-header">
+        <div>
+          <span class="gazette-section-header__kicker">精选深度专栏 · ESSENTIAL GUIDES</span>
+          <h2 style="font-size: 1.35rem; font-weight: 700; margin: 4px 0 8px 0;">精选机场选购指南与技术知识入口</h2>
+        </div>
+      </div>
+
+      <div class="gazette-grid-2">
+        {featuredArticles.map((art) => (
+          <div class="gazette-brand-box">
+            <div>
+              <div class="gazette-meta">{art.category} · {art.publishedAt}</div>
+              <h3 style="font-size: 1.05rem; margin: 4px 0 6px 0;">
+                <a href={art.url}>{art.title}</a>
+              </h3>
+              <p class="gazette-meta" style="margin-bottom: 0;">
+                {art.summary}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div style="text-align: center; margin-top: 16px;">
+        <a href="/articles/" class="gazette-btn gazette-btn--outline">
+          浏览全部 15 篇原创选购指南与深度评测 →
+        </a>
+      </div>
+    </section>
+  </article>
+</GazetteLayout>
+
+<style>
+  /* 34 家机场品牌推荐全览表：整齐横向展开，名次整块徽标不拆字 */
+  .about-dir-table {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .about-dir-table th {
+    white-space: nowrap;
+    vertical-align: middle;
+    padding: 11px 10px;
+    font-size: 13px;
+  }
+
+  .about-dir-table td {
+    vertical-align: middle;
+    padding: 10px 10px;
+  }
+
+  .about-dir-table th.center,
+  .about-dir-table td.center {
+    text-align: center;
+  }
+
+  .about-dir-table th.num,
+  .about-dir-table td.num {
+    text-align: right;
+  }
+
+  .about-dir-table .col-rank {
+    width: 64px;
+    white-space: nowrap;
+  }
+
+  .about-dir-table .col-brand {
+    min-width: 120px;
+    white-space: nowrap;
+  }
+
+  .about-dir-table .col-line {
+    min-width: 120px;
+    white-space: nowrap;
+  }
+
+  .about-dir-table .col-monthly,
+  .about-dir-table .col-annual {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .about-dir-table .col-doc,
+  .about-dir-table .col-reg {
+    width: 96px;
+    white-space: nowrap;
+  }
+
+  .dir-row--top1 {
+    background-color: #FFFDF8;
+  }
+
+  .dir-rank-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 24px;
+    padding: 0 7px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    border-radius: 2px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-main);
+    background-color: #F3EFE7;
+    border: 1px solid #DDD6C9;
+  }
+
+  .dir-rank-pill--top {
+    color: #FFF;
+    background-color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  .dir-brand-zh {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+    text-decoration: none;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .dir-brand-zh:hover {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+
+  .dir-brand-en {
+    display: block;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.3;
+    margin-top: 1px;
+    white-space: nowrap;
+  }
+
+  .dir-line-text {
+    display: inline-block;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .dir-monthly-val {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+
+  .dir-annual-val {
+    color: var(--text-main);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .about-dir-table :global(.dir-action-btn) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    min-width: 78px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1;
+    border-radius: 2px;
+    text-decoration: none;
+    white-space: nowrap;
+    box-sizing: border-box;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .about-dir-table :global(.dir-action-btn--outline) {
+    color: var(--primary);
+    background-color: #FFF;
+    border: 1px solid var(--primary);
+  }
+
+  .about-dir-table :global(.dir-action-btn--outline:hover) {
+    background-color: #FDF5F6;
+  }
+
+  .about-dir-table :global(.dir-action-btn--primary) {
+    color: #FFF;
+    background-color: var(--primary);
+    border: 1px solid var(--primary);
+  }
+
+  .about-dir-table :global(.dir-action-btn--primary:hover) {
+    background-color: #6B222F;
+    border-color: #6B222F;
+  }
+
+  /* 站长官方联系邮箱模块 */
+  .contact-email-card {
+    background: linear-gradient(135deg, #842C3B 0%, #531B25 100%);
+    color: #F7F5F0;
+    border: 1px solid #D4AF37;
+    margin-bottom: 24px;
+  }
+
+  .contact-email-card__header {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .contact-email-card__title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0;
+    color: #FFF;
+  }
+
+  .contact-email-card__desc {
+    font-size: 0.94rem;
+    line-height: 1.8;
+    color: rgba(247, 245, 240, 0.92);
+    margin: 0 0 16px 0;
+  }
+
+  .contact-email-box {
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 3px;
+    padding: 16px 18px;
+  }
+
+  .contact-email-box__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    margin-bottom: 14px;
+  }
+
+  .contact-email-box__label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.86);
+    white-space: nowrap;
+  }
+
+  .contact-email-box__addr {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #F4D27A;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    word-break: break-all;
+  }
+
+  .contact-email-box__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ce-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    border-radius: 2px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    box-sizing: border-box;
+    font-family: inherit;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+  }
+
+  .ce-btn__icon {
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .ce-btn--primary {
+    background: #D4AF37;
+    color: #2B2D42;
+    border: 1px solid #D4AF37;
+  }
+
+  .ce-btn--primary:hover {
+    opacity: 0.92;
+  }
+
+  .ce-btn--outline {
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFF;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+  }
+
+  .ce-btn--outline:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .ce-btn--ghost {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+
+  .ce-btn--ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .contact-email-toast {
+    margin-top: 12px;
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 2px;
+    color: #F4D27A;
+    background: rgba(0, 0, 0, 0.42);
+    border: 1px solid #D4AF37;
+  }
+
+  .contact-email-toast[hidden] {
+    display: none;
+  }
+</style>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const copyBtn = document.getElementById('copy-email-btn');
+    const toast = document.getElementById('copy-toast');
+    if (copyBtn && toast) {
+      copyBtn.addEventListener('click', async () => {
+        const email = copyBtn.getAttribute('data-email') || 'wongkelvin1995@gmail.com';
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(email);
+          } else {
+            const textArea = document.createElement('textarea');
+            textArea.value = email;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+          }
+          toast.textContent = '已复制邮箱地址';
+          toast.hidden = false;
+          setTimeout(() => {
+            toast.hidden = true;
+          }, 3000);
+        } catch (err) {
+          toast.textContent = '复制失败请手动复制';
+          toast.hidden = false;
+          setTimeout(() => {
+            toast.hidden = true;
+          }, 4000);
+        }
+      });
+    }
+  });
+</script>

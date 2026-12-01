@@ -1,0 +1,116 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = process.cwd();
+const DIST = path.join(ROOT, 'dist');
+const DOMAIN = 'https://jichangtz.blog';
+
+function findHtml(dir, base = '') {
+  const res = [];
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) {
+      if (e.name === '_astro') continue;
+      res.push(...findHtml(full, `${base}/${e.name}`));
+    } else if (e.name === 'index.html') {
+      res.push({ route: base === '' ? '/' : `${base}/`, file: full });
+    }
+  }
+  return res;
+}
+
+const pages = findHtml(DIST);
+const titles = new Map();
+const descs = new Map();
+const errors = [];
+
+for (const p of pages) {
+  const html = fs.readFileSync(p.file, 'utf8');
+
+  if (!/<html[^>]+lang="zh-CN"/i.test(html)) {
+    errors.push(`${p.route}: missing lang="zh-CN"`);
+  }
+
+  const titleM = html.match(/<title>([^<]+)<\/title>/i);
+  if (!titleM) {
+    errors.push(`${p.route}: missing <title>`);
+  } else {
+    const t = titleM[1].trim();
+    if (titles.has(t)) errors.push(`${p.route}: duplicate title with ${titles.get(t)} -> "${t}"`);
+    titles.set(t, p.route);
+  }
+
+  const descM = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i);
+  if (!descM) {
+    errors.push(`${p.route}: missing meta description`);
+  } else {
+    const d = descM[1].trim();
+    if (descs.has(d)) errors.push(`${p.route}: duplicate description with ${descs.get(d)}`);
+    descs.set(d, p.route);
+  }
+
+  const canonM = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
+  const expectedCanon = `${DOMAIN}${p.route}`;
+  if (!canonM || canonM[1] !== expectedCanon) {
+    errors.push(`${p.route}: canonical mismatch (got ${canonM?.[1]}, expected ${expectedCanon})`);
+  }
+
+  const h1Count = (html.match(/<h1[\s>]/gi) || []).length;
+  if (h1Count !== 1) {
+    errors.push(`${p.route}: expected 1 H1, found ${h1Count}`);
+  }
+
+  if (!/<meta\s+property="og:title"/i.test(html) || !/<meta\s+property="og:description"/i.test(html)) {
+    errors.push(`${p.route}: missing OG tags`);
+  }
+
+  const ldScripts = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi));
+  if (ldScripts.length === 0) {
+    errors.push(`${p.route}: missing JSON-LD structured data`);
+  } else {
+    for (const s of ldScripts) {
+      try {
+        JSON.parse(s[1]);
+      } catch (e) {
+        errors.push(`${p.route}: invalid JSON-LD (${e.message})`);
+      }
+    }
+  }
+}
+
+// Check sitemap.xml, robots.txt, IndexNow key
+const sitemapPath = path.join(DIST, 'sitemap.xml');
+const robotsPath = path.join(DIST, 'robots.txt');
+const indexNowPath = path.join(DIST, '7b4e9a2c8d1f4e6a9b3c5d7e8f0a1b2c.txt');
+
+if (!fs.existsSync(sitemapPath)) errors.push('Missing dist/sitemap.xml');
+if (!fs.existsSync(robotsPath)) errors.push('Missing dist/robots.txt');
+if (!fs.existsSync(indexNowPath)) errors.push('Missing IndexNow verification txt file');
+
+if (fs.existsSync(sitemapPath)) {
+  const xml = fs.readFileSync(sitemapPath, 'utf8');
+  const locs = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
+  if (locs.length !== pages.length) {
+    errors.push(`Sitemap URL count (${locs.length}) != built HTML page count (${pages.length})`);
+  }
+  for (const l of locs) {
+    if (!l.startsWith(DOMAIN) || l.includes('aff.com') || l.includes('feijichang2027')) {
+      errors.push(`Invalid URL in sitemap: ${l}`);
+    }
+  }
+}
+
+// Check 80 keywords mapped in content/seo/keyword-map.md
+const kwMapPath = path.join(ROOT, 'content', 'seo', 'keyword-map.md');
+const kwText = fs.readFileSync(kwMapPath, 'utf8');
+const kwRows = kwText.match(/^\|\s*0[0-8]\d\s*\|/gm) || [];
+if (kwRows.length !== 80) {
+  errors.push(`Expected 80 mapped keywords in keyword-map.md, found ${kwRows.length}`);
+}
+
+if (errors.length > 0) {
+  console.error('SEO AUDIT FAILED:\n - ' + errors.join('\n - '));
+  process.exit(1);
+}
+
+console.log(`SEO AUDIT PASSED: ${pages.length} built pages verified (unique titles, unique descriptions, single H1, valid canonicals, JSON-LD, sitemap.xml, robots.txt, IndexNow key, 80 keywords).`);

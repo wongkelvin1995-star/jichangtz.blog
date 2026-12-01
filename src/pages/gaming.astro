@@ -1,0 +1,60 @@
+---
+import GazetteLayout from '../layouts/GazetteLayout.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import airports from '../data/airports.json';
+
+const gamingCandidates = ['lingdongyun', 'u1s1', 'civet', 'flycat', 'jilianyun', 'wavenet'].map(
+  (id) => airports.find((a) => a.brandId === id)!
+);
+---
+
+<GazetteLayout
+  title="2027游戏加速机场推荐｜低延迟RTT、丢包与大流量下载边界 - 机场推荐"
+  description="客观解析游戏场景选择机场的两大方向：Steam/主机大文件下载看重月流量容量，实时联机对战看重游戏服务器RTT抖动、丢包与UDP支持边界。"
+  canonicalPath="/gaming/"
+  breadcrumbs={[{ name: '游戏场景', href: '/gaming/' }]}
+>
+  <section class="gazette-card" style="border-top:4px solid var(--primary);">
+    <span class="gazette-section-header__kicker">场景选型专题 · 游戏下载与联机区分</span>
+    <h1>2027 游戏场景机场选购边界与资料参考</h1>
+    <p>
+      在游戏使用场景中，必须严格区分<strong>“商店访问与安装包下载”</strong>和<strong>“实时多人联机对战”</strong>两种需求。Steam 网页连通或大体积更新包消耗的是持续吞吐速率与月度流量额度；而实时对战极度依赖目标游戏服务器方向的往返延迟（RTT）、抖动、零丢包率及 UDP 转发支持。本站 34 家档案均未开展真实游戏对局测试，因此不承诺“必降游戏延迟”。
+    </p>
+    <p class="gazette-meta">关联阅读：<a href="/articles/airport-use-cases/">《游戏、视频与 AI 场景的机场选择标准》</a></p>
+  </section>
+
+  <section class="gazette-card">
+    <div class="gazette-section-header">
+      <div>
+        <span class="gazette-section-header__kicker">候选档案核查</span>
+        <h2>游戏下载容量或历史香港 RTT 快照线索品牌</h2>
+      </div>
+    </div>
+    <div class="gazette-table-wrap">
+      <table class="gazette-table">
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>历史延迟/测试线索</th>
+            <th>高容量参考</th>
+            <th>游戏场景边界提示</th>
+            <th>档案入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {gamingCandidates.map((b) => (
+            <tr>
+              <td><strong><a href={b.url}>{b.brandName}</a></strong></td>
+              <td>{b.testInfo.latencySummary}</td>
+              <td>{b.maxMonthlyQuotaGb ? `${b.maxMonthlyQuotaGb}GB/月` : '待核实'}</td>
+              <td>{b.gamingText.slice(0, 72)}…</td>
+              <td>
+                <AffiliateLink href={b.affiliateUrl} brandName={b.brandName} label="推广入口" className="gazette-btn gazette-btn--sm" />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</GazetteLayout>

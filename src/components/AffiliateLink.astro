@@ -1,0 +1,21 @@
+---
+interface Props {
+  href: string;
+  brandName: string;
+  label?: string;
+  className?: string;
+}
+
+const { href, brandName, label, className = 'gazette-btn' } = Astro.props;
+const text = label || `前往 ${brandName} 推广入口`;
+---
+
+<a
+  href={href}
+  class={className}
+  target="_blank"
+  rel="sponsored nofollow noopener noreferrer"
+  title={`${brandName} 商业推广跳转入口（含返佣标识）`}
+>
+  {text}
+</a>

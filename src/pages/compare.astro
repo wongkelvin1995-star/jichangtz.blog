@@ -1,0 +1,76 @@
+---
+import GazetteLayout from '../layouts/GazetteLayout.astro';
+import CompareTable from '../components/CompareTable.astro';
+import airports from '../data/airports.json';
+---
+
+<GazetteLayout
+  title="2027机场品牌横向比较｜34家套餐价格、折月与线路对比 - 机场推荐"
+  description="支持搜索与多条件筛选的34家机场品牌横向比较系统：同屏对比月付门槛、年付折月、最高月流量、理论每GB成本、线路资料、历史优惠码与更新日期。"
+  canonicalPath="/compare/"
+  breadcrumbs={[{ name: '品牌比较', href: '/compare/' }]}
+  showSidebar={false}
+>
+  <section class="gazette-card" style="border-top:4px solid var(--primary); margin-bottom: 0;">
+    <span class="gazette-section-header__kicker">全站核心工具 · 34 家机场全量对照</span>
+    <h1>2027 机场品牌横向比较系统（34 家完整档案）</h1>
+    <p style="margin-bottom: 0;">
+      本页采用全宽报刊对比布局（最大宽度 1600px），完整呈现 34 家机场的核心参数，支持按品牌名称、付款周期、入门预算及核心线路实时筛选；在 1024px 及移动设备上自动切换为完整资料卡片，无需左右拖动即可查阅全部字段。
+    </p>
+  </section>
+
+  <section slot="fullwidth" class="gazette-card" style="margin-bottom: 8px;">
+    <CompareTable tableId="full-compare" showExtendedColumns={true} />
+  </section>
+
+  <section slot="after-fullwidth" class="gazette-card">
+    <div class="gazette-section-header">
+      <div>
+        <span class="gazette-section-header__kicker">服务条款与售后透明度横比</span>
+        <h2>34 家机场客户端、退款与设备政策记录摘要</h2>
+      </div>
+    </div>
+    <div class="gazette-table-wrap">
+      <table class="gazette-table policy-compare-table">
+        <thead>
+          <tr>
+            <th style="width: 120px; white-space: nowrap;">品牌</th>
+            <th style="width: 170px; white-space: nowrap;">协议线索</th>
+            <th style="min-width: 240px; white-space: nowrap;">客户端与订阅说明</th>
+            <th style="min-width: 240px; white-space: nowrap;">设备政策记录</th>
+            <th style="min-width: 240px; white-space: nowrap;">退款条款核查状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          {airports.map((b) => (
+            <tr>
+              <td style="white-space: nowrap;">
+                <strong>{b.orderCode}. <a href={b.url}>{b.brandName}</a></strong>
+              </td>
+              <td>{b.protoInfo.summary}</td>
+              <td>{b.clientSummary}</td>
+              <td>{b.deviceSummary}</td>
+              <td>{b.refundSummary}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</GazetteLayout>
+
+<style>
+  .policy-compare-table {
+    min-width: 1040px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .policy-compare-table th {
+    vertical-align: middle;
+  }
+
+  .policy-compare-table td {
+    vertical-align: top;
+  }
+</style>

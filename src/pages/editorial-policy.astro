@@ -1,0 +1,25 @@
+---
+import GazetteLayout from '../layouts/GazetteLayout.astro';
+---
+
+<GazetteLayout
+  title="编辑原则与事实核查规范｜机场推荐 2027 - 机场推荐"
+  description="说明机场推荐2027在品牌档案整理、报价口径记录、历史测速边界与拒绝虚构评价方面所恪守的新闻与编辑部原则。"
+  canonicalPath="/editorial-policy/"
+  breadcrumbs={[{ name: '编辑原则', href: '/editorial-policy/' }]}
+>
+  <section class="gazette-card" style="border-top:4px solid var(--primary);">
+    <span class="gazette-section-header__kicker">编辑部准则 · 真实与可追溯优先</span>
+    <h1>编辑原则与事实核查规范</h1>
+    <h2>一、资料来源与版本留痕</h2>
+    <p>本站全部 34 家机场信息均追溯至 <code>content/airports/raw/</code> 原始归档文件。每一份档案均明确标示审核状态（委托方审核标记或历史/公开资料未独立复核）及检索基准日期（2026-11-28），不擅自覆盖旧档冲突记录。</p>
+    <h2>二、报价、优惠码与测速的三大隔离</h2>
+    <ul>
+      <li><strong>报价隔离：</strong>历史报价一律标注 <code>historical_reference</code>，不将年付折月宣传成可单月付款金额。</li>
+      <li><strong>优惠码隔离：</strong>未经本轮结算页面实际试券成功的折扣码均标注“未试券，以服务商当期结算为准”。</li>
+      <li><strong>测速隔离：</strong>明确区分第三方历史测试记录与本站自身实测；若外部测试快照发现多品牌数据重合，一律剔除不采信。</li>
+    </ul>
+    <h2>三、拒绝制造虚假用户评价与评分</h2>
+    <p>在未收集到可独立核验身份、订单与使用周期的普通消费者样本前，本站不制作虚构五星评分、满意率百分比或伪造评论引语。</p>
+  </section>
+</GazetteLayout>

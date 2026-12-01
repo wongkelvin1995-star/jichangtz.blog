@@ -1,0 +1,60 @@
+---
+import GazetteLayout from '../layouts/GazetteLayout.astro';
+import evaluation from '../data/evaluation.json';
+---
+
+<GazetteLayout
+  title="2027机场品牌评选方法｜七大评估维度与证据分级标准 - 机场推荐"
+  description="公开机场推荐2027的七大评估维度（合计100%权重）、排行榜准入原则、历史数据与实时表现界线及商业推广独立隔离规范。"
+  canonicalPath="/methodology/"
+  breadcrumbs={[{ name: '评选方法', href: '/methodology/' }]}
+>
+  <section class="gazette-card" style="border-top:4px solid var(--primary);">
+    <span class="gazette-section-header__kicker">编辑部核心方法论</span>
+    <h1>2027 机场推荐七大评估维度与评选标准</h1>
+    <p>{evaluation.editorialNotice}</p>
+  </section>
+
+  <section class="gazette-card">
+    <h2>一、七大评估维度与权重分布</h2>
+    <div class="gazette-table-wrap">
+      <table class="gazette-table">
+        <thead>
+          <tr>
+            <th>维度编号</th>
+            <th>评估维度</th>
+            <th>权重比例</th>
+            <th>核查标准与数据依据</th>
+          </tr>
+        </thead>
+        <tbody>
+          {evaluation.dimensions.map((d, i) => (
+            <tr>
+              <td>0{i + 1}</td>
+              <td><strong>{d.name}</strong></td>
+              <td>{d.weight}%</td>
+              <td>{d.desc}</td>
+            </tr>
+          ))}
+          <tr>
+            <td><strong>合计</strong></td>
+            <td><strong>全维度资料评估框</strong></td>
+            <td><strong>100%</strong></td>
+            <td><strong>严格依据原始 MD 档案记录，缺项不补填数值</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="gazette-card">
+    <h2>二、五项绝不妥协的编辑红线</h2>
+    <ul>
+      <li><strong>绝不把编辑权重写成虚构实测分数：</strong>在未完成多运营商统一设备连续测试前，不制造“9.8分/99.9%稳定率”等虚假数字。</li>
+      <li><strong>绝不把历史报价包装成当期结算价：</strong>所有套餐金额统一标注来源日期与 <code>historical_reference</code> 状态。</li>
+      <li><strong>绝不把重合快照当作独立测速：</strong>外部 60 节点快照若发现跨品牌数值完全重合，一律标记存疑并排除出稳定性关注榜。</li>
+      <li><strong>绝不因商业佣金影响榜单准入：</strong>推广返佣链接仅作为访问入口存在，不影响档案优缺点揭示与风险警示。</li>
+      <li><strong>资料不足时不强行排名：</strong>报价条目过少且无测试线索的品牌仅纳入 <a href="/brands/">品牌目录</a> 与 <a href="/compare/">横向比较表</a>，不强行排入推荐榜单。</li>
+    </ul>
+  </section>
+</GazetteLayout>

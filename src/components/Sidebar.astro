@@ -1,0 +1,420 @@
+---
+import airports from '../data/airports.json';
+import evaluation from '../data/evaluation.json';
+import { getAllArticles } from '../lib/articles';
+
+interface Props {
+  showAuthorProfile?: boolean;
+}
+
+const { showAuthorProfile } = Astro.props;
+const isAbout = showAuthorProfile ?? (Astro.url.pathname.includes('/about'));
+
+const HOT_SHORT_COPY: Record<string, { displayName: string; blurb: string }> = {
+  lingdongyun: { displayName: '灵动云', blurb: '适合多预算梯度筛选与容量比较' },
+  twilight: { displayName: '暮光加速', blurb: '适合关注月付门槛与多档流量选择' },
+  breezenet: { displayName: '微风网络', blurb: '适合低起步月付与大流量需求比较' },
+  flycat: { displayName: '飞猫云', blurb: '适合偏好整型套餐结构的用户' },
+  dalaoyun: { displayName: '大佬云', blurb: '适合重视容量与单价平衡的人群' },
+  flyv: { displayName: 'FLYV', blurb: '适合基础订阅与常规使用对比' },
+  wavenet: { displayName: '浪网', blurb: '适合快速比较容量与价格组合' },
+  invisible: { displayName: '隐形人', blurb: '适合稳健型基础需求用户' },
+  laddercloud: { displayName: '梯子云', blurb: '适合低门槛年付对比用户' },
+};
+
+const airportById = new Map(airports.map((a) => [a.brandId, a]));
+
+const topHot = evaluation.rankings.overall.items.slice(0, 9).map((item) => {
+  const b = airportById.get(item.brandId);
+  const custom = HOT_SHORT_COPY[item.brandId];
+  const priceLabel =
+    b?.entryAnnualMonthlyAvg != null
+      ? `折月 ¥${b.entryAnnualMonthlyAvg.toFixed(2)}`
+      : b?.entryMonthlyPrice != null
+        ? `月付 ¥${b.entryMonthlyPrice}`
+        : '历史参考';
+  return {
+    rank: item.rank,
+    brandId: item.brandId,
+    brandName: custom?.displayName || item.brandName,
+    url: item.url,
+    priceLabel,
+    blurb: custom?.blurb || item.scenarioFit,
+  };
+});
+
+const latestArticles = getAllArticles().slice(0, 5);
+const recentBrands = airports.slice(0, 5).map((b) => {
+  const custom = HOT_SHORT_COPY[b.brandId];
+  return {
+    brandName: custom?.displayName || b.brandName,
+    url: b.url,
+    planCount: b.planCount,
+    shortStatus: b.reviewStatus === '已核实' ? '已核实档案' : '历史整理档案',
+  };
+});
+---
+
+<aside class="gazette-sidebar" aria-label="编辑部侧边栏">
+  {isAbout && (
+    <section class="gazette-widget" style="border: 2px solid var(--primary); background: #FFF; padding: 16px;">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+        <div style="width: 46px; height: 46px; min-width: 46px; background: linear-gradient(135deg, #842C3B 0%, #4A151E 100%); border: 2px solid #D4AF37; color: #F7F5F0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-size: 1.4rem; font-weight: bold;">
+          K
+        </div>
+        <div>
+          <h3 style="font-size: 1rem; margin: 0; color: var(--text-main); font-weight: 700;">凯文 Kevin</h3>
+          <span style="font-size: 0.78rem; color: var(--primary); font-weight: 600;">本站站长 · 内容编辑</span>
+        </div>
+      </div>
+      <ul style="list-style: none; padding: 0; margin: 0 0 10px 0; font-size: 0.82rem; line-height: 1.6; color: var(--text-main);">
+        <li><strong>履历起步：</strong>2025 年开始接触机场领域</li>
+        <li><strong>运营驻地：</strong>中国广州</li>
+        <li><strong>站长邮箱：</strong><a href="mailto:wongkelvin1995@gmail.com" style="color: var(--primary); word-break: break-all;">wongkelvin1995@gmail.com</a></li>
+      </ul>
+      <a href="#author-profile" class="gazette-btn gazette-btn--outline gazette-btn--sm" style="width: 100%; text-align: center; display: block;">
+        查看完整作者介绍 ↓
+      </a>
+    </section>
+  )}
+
+  <div class="sb-sticky-track" data-sticky-sidebar>
+    <!-- 1. 2027 热门推荐（前9名固定顺序 · Sticky 跟随） -->
+    <section class="gazette-widget sb-hot-widget">
+      <div class="sb-widget-head">
+        <h3 class="gazette-widget__title" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">1. 2027 热门推荐</h3>
+        <span class="sb-head-note">年付折月参考</span>
+      </div>
+      <ul class="sb-list">
+        {topHot.map((item) => (
+          <li class="sb-item">
+            <div class="sb-item__row">
+              <span class="sb-item__left">
+                <span class={`sb-rank ${item.rank <= 3 ? 'sb-rank--top' : ''}`}>#{item.rank}</span>
+                <a href={item.url} class="sb-brand">{item.brandName}</a>
+              </span>
+              <span class="sb-price">{item.priceLabel}</span>
+            </div>
+            <p class="sb-blurb">{item.blurb}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="sb-hot-footer">
+        <a href="/brands/" class="sb-all-link">查看全部 {airports.length} 家品牌 →</a>
+        <a href="/compare/" class="sb-all-link">全宽横向对比 →</a>
+      </div>
+    </section>
+
+    <!-- 2. 最新品牌测评 -->
+    <section class="gazette-widget sb-compact-widget">
+      <h3 class="gazette-widget__title">2. 最新品牌测评</h3>
+      <ul class="sb-list">
+        {recentBrands.map((b) => (
+          <li class="sb-item sb-item--compact">
+            <div class="sb-item__row">
+              <a href={b.url} class="sb-review-title">
+                <strong>{b.brandName}</strong> 品牌档案与套餐评估
+              </a>
+            </div>
+            <p class="sb-blurb">{b.planCount} 条报价 · {b.shortStatus}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- 3. 折叠式更多栏目与声明（避免侧栏过高撑破 Sticky 视口） -->
+    <details class="gazette-widget sb-more-details">
+      <summary class="sb-more-summary">更多榜单入口、指南与披露 ▾</summary>
+      <div class="sb-more-body">
+        <h4 class="sb-subhead">排行榜快速入口</h4>
+        <ul class="sb-mini-links">
+          <li><a href="/ranking/">2027 年度综合推荐榜</a></li>
+          <li><a href="/stable/">2027 稳定性关注榜</a></li>
+          <li><a href="/value/">2027 高性价比推荐榜</a></li>
+          <li><a href="/beginners/">2027 新手入门推荐榜</a></li>
+          <li><a href="/high-traffic/">2027 大流量需求推荐榜</a></li>
+          <li><a href="/budget/">便宜机场与轻量年付参考</a></li>
+          <li><a href="/high-speed/">高速机场与专线资料专题</a></li>
+        </ul>
+
+        <h4 class="sb-subhead">机场选购指南</h4>
+        <ul class="sb-mini-links">
+          {latestArticles.map((art) => (
+            <li><a href={art.url}>{art.title}</a></li>
+          ))}
+          <li><a href="/articles/">浏览全部 15 篇指南 →</a></li>
+        </ul>
+
+        <h4 class="sb-subhead">评选方法与商业披露</h4>
+        <p class="sb-mini-note">
+          本站采用七维公开评估体系，推荐顺序属于编辑推荐，不代表统一环境实测排名。部分链接含推广参数并标注 <code>rel="sponsored nofollow"</code>。
+        </p>
+        <div class="sb-more-links">
+          <a href="/methodology/">评选体系</a>
+          <a href="/disclosure/">商业披露</a>
+          <a href="/updates/">更新日志</a>
+        </div>
+      </div>
+    </details>
+  </div>
+</aside>
+
+<style>
+  .sb-sticky-track {
+    position: sticky;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 5;
+  }
+
+  .sb-sticky-track.is-unstick {
+    position: static;
+  }
+
+  .sb-hot-widget,
+  .sb-compact-widget {
+    padding: 16px;
+  }
+
+  .sb-widget-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 2px solid var(--primary);
+  }
+
+  .sb-head-note {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .sb-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .sb-item {
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .sb-item:first-child {
+    padding-top: 2px;
+  }
+
+  .sb-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .sb-item--compact {
+    padding: 6px 0;
+  }
+
+  .sb-item__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    line-height: 1.35;
+  }
+
+  .sb-item__left {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .sb-rank {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .sb-rank--top {
+    color: var(--primary);
+  }
+
+  .sb-brand {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .sb-brand:hover {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+
+  .sb-price {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+    background: #FDF5F6;
+    border: 1px solid #E5C5CB;
+    padding: 1px 6px;
+    border-radius: 2px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sb-review-title {
+    font-size: 13px;
+    color: var(--text-main);
+    text-decoration: none;
+    line-height: 1.4;
+  }
+
+  .sb-review-title:hover {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+
+  .sb-blurb {
+    margin: 3px 0 0 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+
+  .sb-hot-footer {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .sb-all-link {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .sb-all-link:hover {
+    text-decoration: underline;
+  }
+
+  .sb-more-details {
+    padding: 12px 16px;
+  }
+
+  .sb-more-summary {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--primary);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .sb-more-body {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .sb-subhead {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 10px 0 6px 0;
+  }
+
+  .sb-subhead:first-child {
+    margin-top: 0;
+  }
+
+  .sb-mini-links {
+    list-style: none;
+    margin: 0 0 8px 0;
+    padding: 0;
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+
+  .sb-mini-links a {
+    color: var(--text-main);
+    text-decoration: none;
+  }
+
+  .sb-mini-links a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+
+  .sb-mini-note {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin: 0 0 8px 0;
+  }
+
+  .sb-more-links {
+    display: flex;
+    gap: 10px;
+    font-size: 12.5px;
+  }
+
+  .sb-more-links a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  @media (max-width: 1080px) {
+    .sb-sticky-track {
+      position: static;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    function syncStickySidebar() {
+      const tracks = document.querySelectorAll('[data-sticky-sidebar]');
+      tracks.forEach((track) => {
+        if (window.innerWidth <= 1080) {
+          track.classList.add('is-unstick');
+          return;
+        }
+        // Only keep sticky active if the hot widget fits comfortably in viewport
+        const hotWidget = track.querySelector('.sb-hot-widget');
+        const totalHeight = track.scrollHeight;
+        const maxAllowed = window.innerHeight - 36;
+        if (totalHeight > maxAllowed) {
+          // If expanded or tall viewport, keep hot widget sticky only if it alone fits, else unstick
+          if (hotWidget && hotWidget.offsetHeight <= maxAllowed) {
+            track.classList.remove('is-unstick');
+            track.style.top = '20px';
+          } else {
+            track.classList.add('is-unstick');
+          }
+        } else {
+          track.classList.remove('is-unstick');
+          track.style.top = '20px';
+        }
+      });
+    }
+
+    syncStickySidebar();
+    window.addEventListener('resize', syncStickySidebar, { passive: true });
+    document.querySelectorAll('.sb-more-details').forEach((d) => {
+      d.addEventListener('toggle', syncStickySidebar);
+    });
+  })();
+</script>

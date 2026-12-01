@@ -1,0 +1,22 @@
+---
+import GazetteLayout from '../layouts/GazetteLayout.astro';
+import RankingBlock from '../components/RankingBlock.astro';
+import evaluation from '../data/evaluation.json';
+---
+
+<GazetteLayout
+  title="2027新手机场推荐｜入门月付方案与防坑检查步骤 - 机场推荐"
+  description="针对首次选购网络机场的新手用户，整理低试错门槛月付品牌、客户端安装核对步骤、年付折月陷阱识别与购买前检查清单。"
+  canonicalPath="/beginners/"
+  breadcrumbs={[{ name: '新手推荐', href: '/beginners/' }]}
+>
+  <section class="gazette-card" style="border-top:4px solid var(--primary);">
+    <span class="gazette-section-header__kicker">入门选购指南 · 低门槛试错优先</span>
+    <h1>2027 新手机场推荐：第一次购买如何选对不踩坑</h1>
+    <p>
+      第一次购买机场服务，最核心的原则是“先用单月小额验证，再决定是否长期使用”。不要被“年付折合每月几元”的宣传语吸引而直接购买一年或两年套餐。推荐阅读新手深度教程：<a href="/articles/beginner-airport-guide/">《新手机场推荐：第一次选择应该注意什么》</a>。
+    </p>
+  </section>
+
+  <RankingBlock ranking={evaluation.rankings.beginners} />
+</GazetteLayout>

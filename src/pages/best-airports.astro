@@ -1,0 +1,25 @@
+---
+import GazetteLayout from '../layouts/GazetteLayout.astro';
+import RankingBlock from '../components/RankingBlock.astro';
+import evaluation from '../data/evaluation.json';
+---
+
+<GazetteLayout
+  title="2027好用的优质机场推荐｜综合筛选与品牌对比 - 机场推荐"
+  description="梳理2027年综合表现与档案透明度较好的付费机场品牌，从套餐周期梯度、月均预算、线路线索、客户端兼容及风险提示五大方面提供选购参考。"
+  canonicalPath="/best-airports/"
+  breadcrumbs={[{ name: '综合推荐', href: '/best-airports/' }]}
+>
+  <section class="gazette-card" style="border-top:4px solid var(--primary);">
+    <span class="gazette-section-header__kicker">综合推荐专题 · 资料完备优先</span>
+    <h1>2027 好用的优质机场综合推荐指南</h1>
+    <p>
+      “好用”并非单一维度的速度口号，而是套餐选择灵活、价格口径透明、客户端文档清楚且具备可追溯证据链的综合体现。本栏目重点筛选 34 家档案中信息结构较为完善的品牌，并同步列明潜在不足。
+    </p>
+    <div class="gazette-disclosure-bar" style="margin-bottom:0;">
+      <strong>选购提示：</strong>如需同时对比全部 34 家品牌基础参数，请前往 <a href="/compare/">品牌横向比较系统</a>；首次购买建议参考 <a href="/articles/airport-buying-checklist/">购买前检查清单</a>。
+    </div>
+  </section>
+
+  <RankingBlock ranking={evaluation.rankings.overall} />
+</GazetteLayout>

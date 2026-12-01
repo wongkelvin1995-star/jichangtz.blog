@@ -1,0 +1,371 @@
+---
+import testsData from '../data/lingdongyun-tests.json';
+
+const { kpis, regionStats, nodes, broadbandTests, imageArchives, websiteHealthCheck } = testsData;
+---
+
+<section class="gazette-card" id="network-performance" style="border-top: 4px solid var(--primary); margin-top: 32px;">
+  <div class="gazette-section-header">
+    <div>
+      <span class="gazette-section-header__kicker">官方客户端实测档案 · 编号 {testsData.archiveId}</span>
+      <h2 style="font-size: 1.6rem; margin-top: 6px; margin-bottom: 8px;">灵动云全球节点测试与网络性能报告</h2>
+    </div>
+    <div style="font-size: 0.82rem; color: var(--text-muted); text-align: right;">
+      <span>记录日期：{testsData.testDate}</span><br />
+      <span>数据来源：{testsData.testSource}</span>
+    </div>
+  </div>
+
+  <!-- 免责与资料属性说明 -->
+  <div class="gazette-notice" style="margin-bottom: 24px; border-left: 4px solid var(--primary); background: rgba(132, 44, 59, 0.04); padding: 12px 16px;">
+    <strong style="color: var(--primary);">【客观测试声明与数据属性界定】</strong>
+    <p style="margin: 6px 0 0 0; font-size: 0.88rem; line-height: 1.6; color: var(--text);">
+      本模块收录的 60 个全球节点测试数据属于<strong>灵动云品牌官方客户端历史显示延迟记录</strong>（档案编号：{testsData.archiveId}，记录于 2026 年 11 月 29 日）。
+      客户端显示延迟反映的是特定时间点客户端至接入网关的本地探测数值，<strong>不等于端到端实际下载速度、长期晚高峰可用率或真实物理往返时间</strong>。
+      本站严格遵守客观评测原则，<strong>不将历史测试包装为当前实时监控，不虚构测速数据，亦不作为对未来网络稳定性的绝对保证</strong>。
+    </p>
+  </div>
+
+  <!-- 03. 四大核心 KPI 数据看板 -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 24px;">
+    <div style="border: 1px solid var(--border); padding: 14px 10px; text-align: center; background: #FFF;">
+      <span style="display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px;">历史记录节点</span>
+      <strong style="font-size: 1.6rem; color: var(--primary); font-family: var(--font-serif);">{kpis.totalNodes}</strong>
+      <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 2px;">全节点 1.0x 倍率</span>
+    </div>
+    <div style="border: 1px solid var(--border); padding: 14px 10px; text-align: center; background: #FFF;">
+      <span style="display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px;">全球覆盖地区</span>
+      <strong style="font-size: 1.6rem; color: var(--primary); font-family: var(--font-serif);">{kpis.totalRegions} 大地区</strong>
+      <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 2px;">港/新/台/日/美</span>
+    </div>
+    <div style="border: 1px solid var(--border); padding: 14px 10px; text-align: center; background: #FFF;">
+      <span style="display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px;">最低显示延迟</span>
+      <strong style="font-size: 1.6rem; color: #2E7D32; font-family: var(--font-serif);">{kpis.minLatency}</strong>
+      <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 2px;">新加坡节点首位</span>
+    </div>
+    <div style="border: 1px solid var(--border); padding: 14px 10px; text-align: center; background: #FFF;">
+      <span style="display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px;">平均显示延迟</span>
+      <strong style="font-size: 1.6rem; color: var(--primary); font-family: var(--font-serif);">{kpis.avgLatency}</strong>
+      <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 2px;">五大地区加权平均</span>
+    </div>
+  </div>
+
+  <!-- 03. 全球地区节点分布与延迟统计表 -->
+  <h3 style="font-size: 1.15rem; margin-top: 24px; margin-bottom: 12px; border-bottom: 2px solid var(--border); padding-bottom: 6px;">
+    一、灵动云全球地区节点分布与平均延迟统计（2026-11-29 记录）
+  </h3>
+  <div style="overflow-x: auto; margin-bottom: 24px;">
+    <table class="gazette-table" style="width: 100%; font-size: 0.88rem;">
+      <thead>
+        <tr>
+          <th style="text-align: left;">地区</th>
+          <th style="text-align: right;">节点数量</th>
+          <th style="text-align: right;">最低延迟</th>
+          <th style="text-align: right;">最高延迟</th>
+          <th style="text-align: right;">平均延迟</th>
+          <th style="text-align: left;">延迟可视化对比（越短越佳）</th>
+          <th style="text-align: left;">历史表现特征</th>
+        </tr>
+      </thead>
+      <tbody>
+        {regionStats.map((r) => {
+          const barWidth = Math.min(100, Math.max(12, Math.round(r.avgLatency)));
+          return (
+            <tr>
+              <td style="font-weight: bold;">{r.region}</td>
+              <td style="text-align: right;">{r.nodeCount}</td>
+              <td style="text-align: right; color: #2E7D32;">{r.minLatency}ms</td>
+              <td style="text-align: right;">{r.maxLatency}ms</td>
+              <td style="text-align: right; font-weight: bold; color: var(--primary);">{r.avgLatency}ms</td>
+              <td style="width: 160px;">
+                <div style="background: #EEE; height: 10px; width: 100%; border-radius: 2px; overflow: hidden;">
+                  <div style={`background: var(--primary); height: 100%; width: ${barWidth}%;`}></div>
+                </div>
+              </td>
+              <td style="font-size: 0.82rem; color: var(--text-muted);">{r.highlight}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 04. 全部 60 个节点详情交互表格 -->
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; margin-top: 24px; margin-bottom: 12px;">
+    <h3 style="font-size: 1.15rem; margin: 0;">二、全部 60 个节点历史显示延迟明细</h3>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
+      <button type="button" class="gazette-btn gazette-btn--outline gazette-btn--sm ldy-filter-btn active" data-filter="all">全部 (60)</button>
+      <button type="button" class="gazette-btn gazette-btn--outline gazette-btn--sm ldy-filter-btn" data-filter="新加坡">新加坡 (10)</button>
+      <button type="button" class="gazette-btn gazette-btn--outline gazette-btn--sm ldy-filter-btn" data-filter="香港">香港 (20)</button>
+      <button type="button" class="gazette-btn gazette-btn--outline gazette-btn--sm ldy-filter-btn" data-filter="台湾">台湾 (10)</button>
+      <button type="button" class="gazette-btn gazette-btn--outline gazette-btn--sm ldy-filter-btn" data-filter="日本">日本 (10)</button>
+      <button type="button" class="gazette-btn gazette-btn--outline gazette-btn--sm ldy-filter-btn" data-filter="美国">美国 (10)</button>
+      <button type="button" class="gazette-btn gazette-btn--sm" id="ldy-sort-btn" style="background: var(--text-main); color: #FFF;">按延迟排序 ↕</button>
+    </div>
+  </div>
+
+  <div style="overflow-x: auto; max-height: 480px; overflow-y: auto; border: 1px solid var(--border); margin-bottom: 24px; background: #FFF;">
+    <table class="gazette-table" id="ldy-nodes-table" style="width: 100%; font-size: 0.85rem; margin: 0;">
+      <thead style="position: sticky; top: 0; background: var(--bg-card); z-index: 2;">
+        <tr>
+          <th style="width: 60px; text-align: center;">序号</th>
+          <th style="text-align: left;">节点名称</th>
+          <th style="text-align: left;">节点地区</th>
+          <th style="text-align: right;">历史显示延迟</th>
+          <th style="text-align: center;">测试日期</th>
+          <th style="text-align: left;">测试来源</th>
+        </tr>
+      </thead>
+      <tbody id="ldy-nodes-tbody">
+        {nodes.map((n, idx) => (
+          <tr data-region={n.region} data-latency={n.latency}>
+            <td style="text-align: center; color: var(--text-muted);">{String(idx + 1).padStart(2, '0')}</td>
+            <td style="font-weight: 500;">{n.name}</td>
+            <td><span class="gazette-badge">{n.region}</span></td>
+            <td style="text-align: right; font-weight: bold; color: n.latency <= 20 ? '#2E7D32' : 'var(--text-main)';">{n.latency}ms</td>
+            <td style="text-align: center; color: var(--text-muted); font-size: 0.8rem;">{n.date}</td>
+            <td style="color: var(--text-muted); font-size: 0.8rem;">{n.source}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 05. 历史宽带速度测试（Cloudflare 网页测速 4 组记录） -->
+  <h3 style="font-size: 1.15rem; margin-top: 28px; margin-bottom: 8px; border-bottom: 2px solid var(--border); padding-bottom: 6px;">
+    三、历史宽带速度测试记录（Cloudflare 网页测速对比）
+  </h3>
+  <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px; margin-bottom: 14px;">
+    测试环境：中国联通接入宽带、桌面电脑浏览器、Cloudflare Web Speed Test。此记录为 2026 年 10 月独立历史测速样本，与上述客户端延迟档案分别记录，用于观察多节点在特定网络出口下的实际吞吐与抖动差异。
+  </p>
+
+  <div style="overflow-x: auto; margin-bottom: 20px;">
+    <table class="gazette-table" style="width: 100%; font-size: 0.85rem;">
+      <thead>
+        <tr>
+          <th style="text-align: left;">节点地区</th>
+          <th style="text-align: center;">测试日期与时段</th>
+          <th style="text-align: right;">下载速率 (Mbps)</th>
+          <th style="text-align: right;">上传速率 (Mbps)</th>
+          <th style="text-align: right;">空载延迟 (ms)</th>
+          <th style="text-align: right;">抖动 (ms)</th>
+          <th style="text-align: left;">测试说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        {broadbandTests.map((t) => (
+          <tr>
+            <td style="font-weight: bold;">{t.region}</td>
+            <td style="text-align: center; color: var(--text-muted);">{t.date} {t.time}</td>
+            <td style="text-align: right; font-weight: bold; color: #2E7D32;">{t.downloadMbps} Mbps</td>
+            <td style="text-align: right; font-weight: bold; color: var(--primary);">{t.uploadMbps} Mbps</td>
+            <td style="text-align: right;">{t.latencyMs} ms</td>
+            <td style="text-align: right;">{t.jitterMs} ms</td>
+            <td style="font-size: 0.8rem; color: var(--text-muted);">{t.notes}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 速率与指标四合一柱状图对比 -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 28px;">
+    <!-- 下载速率 -->
+    <div style="border: 1px solid var(--border); padding: 12px; background: #FFF;">
+      <h4 style="font-size: 0.88rem; margin: 0 0 10px 0; color: #2E7D32;">下载速度对比 (Mbps)</h4>
+      {broadbandTests.map((t) => {
+        const pct = Math.round((t.downloadMbps / 15) * 100);
+        return (
+          <div style="margin-bottom: 6px; font-size: 0.78rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+              <span>{t.region} ({t.date.slice(5)})</span>
+              <strong>{t.downloadMbps}M</strong>
+            </div>
+            <div style="background: #EEE; height: 8px; border-radius: 2px; overflow: hidden;">
+              <div style={`background: #2E7D32; height: 100%; width: ${pct}%;`}></div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+    <!-- 上传速率 -->
+    <div style="border: 1px solid var(--border); padding: 12px; background: #FFF;">
+      <h4 style="font-size: 0.88rem; margin: 0 0 10px 0; color: var(--primary);">上传速度对比 (Mbps)</h4>
+      {broadbandTests.map((t) => {
+        const pct = Math.round((t.uploadMbps / 20) * 100);
+        return (
+          <div style="margin-bottom: 6px; font-size: 0.78rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+              <span>{t.region} ({t.date.slice(5)})</span>
+              <strong>{t.uploadMbps}M</strong>
+            </div>
+            <div style="background: #EEE; height: 8px; border-radius: 2px; overflow: hidden;">
+              <div style={`background: var(--primary); height: 100%; width: ${pct}%;`}></div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+    <!-- 延迟对比 -->
+    <div style="border: 1px solid var(--border); padding: 12px; background: #FFF;">
+      <h4 style="font-size: 0.88rem; margin: 0 0 10px 0; color: var(--text-main);">空载延迟对比 (ms)</h4>
+      {broadbandTests.map((t) => {
+        const pct = Math.round((t.latencyMs / 150) * 100);
+        return (
+          <div style="margin-bottom: 6px; font-size: 0.78rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+              <span>{t.region} ({t.date.slice(5)})</span>
+              <strong>{t.latencyMs}ms</strong>
+            </div>
+            <div style="background: #EEE; height: 8px; border-radius: 2px; overflow: hidden;">
+              <div style={`background: #555; height: 100%; width: ${pct}%;`}></div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+    <!-- 抖动对比 -->
+    <div style="border: 1px solid var(--border); padding: 12px; background: #FFF;">
+      <h4 style="font-size: 0.88rem; margin: 0 0 10px 0; color: var(--text-muted);">网络抖动 (ms)</h4>
+      {broadbandTests.map((t) => {
+        const pct = Math.round((t.jitterMs / 25) * 100);
+        return (
+          <div style="margin-bottom: 6px; font-size: 0.78rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 2px;">
+              <span>{t.region} ({t.date.slice(5)})</span>
+              <strong>{t.jitterMs}ms</strong>
+            </div>
+            <div style="background: #EEE; height: 8px; border-radius: 2px; overflow: hidden;">
+              <div style={`background: #888; height: 100%; width: ${pct}%;`}></div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+
+  <!-- 06. 原始测速图片展示区 -->
+  <h3 style="font-size: 1.15rem; margin-top: 28px; margin-bottom: 8px; border-bottom: 2px solid var(--border); padding-bottom: 6px;">
+    四、原始测速图片档案与证据链公开
+  </h3>
+  <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
+    所有测速图片均为真实历史测试截图保留存档，敏感信息（完整 IP、用户账号、订阅秘钥 Token）在发布前已做脱敏遮蔽保护，未对任何测速数字或连通性证据进行任何涂改或修改。点击图片可查看高清晰度大图。
+  </p>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px;">
+    {imageArchives.map((img) => (
+      <div style="border: 1px solid var(--border); background: #FFF; padding: 10px; display: flex; flex-direction: column;">
+        <div style="position: relative; overflow: hidden; background: #F0EDE5; border: 1px solid #E2DED5; margin-bottom: 10px; cursor: pointer;" class="ldy-img-container" data-full-src={img.filePath}>
+          <img
+            src={img.filePath}
+            alt={img.alt}
+            loading="lazy"
+            style="width: 100%; height: 170px; object-fit: cover; display: block; transition: transform 0.2s ease;"
+            class="ldy-thumb-img"
+          />
+          <span style="position: absolute; bottom: 4px; right: 4px; background: rgba(0,0,0,0.65); color: #FFF; font-size: 0.7rem; padding: 2px 6px; border-radius: 2px;">
+            点击放大 🔍
+          </span>
+        </div>
+        <div style="flex-grow: 1;">
+          <h4 style="font-size: 0.88rem; margin: 0 0 4px 0; color: var(--text-main); font-weight: bold;">{img.title}</h4>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 6px;">
+            <span>测试日期：{img.date}</span> · <span>地区：{img.region}</span>
+          </div>
+          <p style="font-size: 0.78rem; color: var(--text); line-height: 1.5; margin: 0;">
+            {img.caption}
+          </p>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <!-- 08. 真实网页在线状态核查说明 -->
+  <div style="background: #FAF8F5; border: 1px solid var(--border); padding: 14px 18px; margin-bottom: 16px; font-size: 0.85rem;">
+    <h4 style="margin: 0 0 6px 0; font-size: 0.92rem; color: var(--primary);">五、真实网页与官方接入网关在线状态核验说明</h4>
+    <p style="margin: 0 0 6px 0; line-height: 1.6; color: var(--text);">
+      • <strong>检测目标与网关：</strong> 灵动云官方用户线路检测网关（`{websiteHealthCheck.accessGateway}`）<br />
+      • <strong>复核状态：</strong> {websiteHealthCheck.detectedStatus}（最近核对：{websiteHealthCheck.lastCheckDate}）<br />
+      • <strong>边界申明：</strong> {websiteHealthCheck.explanation}
+    </p>
+  </div>
+</section>
+
+<!-- 点击放大灯箱模态窗口 -->
+<div id="ldy-lightbox" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; justify-content:center; align-items:center; padding:20px; box-sizing:border-box;">
+  <div style="position:relative; max-width:92%; max-height:92%; display:flex; flex-direction:column; align-items:center;">
+    <button type="button" id="ldy-lightbox-close" style="position:absolute; top:-36px; right:0; background:none; border:none; color:#FFF; font-size:28px; cursor:pointer;">&times; 关闭</button>
+    <img id="ldy-lightbox-img" src="" alt="测速报告预览大图" style="max-width:100%; max-height:82vh; object-fit:contain; border:2px solid #FFF;" />
+    <span id="ldy-lightbox-caption" style="color:#EEE; font-size:0.85rem; margin-top:8px; text-align:center;"></span>
+  </div>
+</div>
+
+<script is:inline>
+  // 节点地区筛选与排序逻辑
+  document.addEventListener('DOMContentLoaded', () => {
+    const filterBtns = document.querySelectorAll('.ldy-filter-btn');
+    const tbody = document.getElementById('ldy-nodes-tbody');
+    const sortBtn = document.getElementById('ldy-sort-btn');
+    let sortAsc = true;
+
+    if (filterBtns && tbody) {
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.getAttribute('data-filter');
+          const rows = tbody.querySelectorAll('tr');
+          rows.forEach(row => {
+            const reg = row.getAttribute('data-region');
+            if (filter === 'all' || reg === filter) {
+              row.style.display = '';
+            } else {
+              row.style.display = 'none';
+            }
+          });
+        });
+      });
+    }
+
+    if (sortBtn && tbody) {
+      sortBtn.addEventListener('click', () => {
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        rows.sort((a, b) => {
+          const latA = parseInt(a.getAttribute('data-latency') || '0', 10);
+          const latB = parseInt(b.getAttribute('data-latency') || '0', 10);
+          return sortAsc ? latA - latB : latB - latA;
+        });
+        sortAsc = !sortAsc;
+        sortBtn.textContent = sortAsc ? '按延迟升序 ↑' : '按延迟降序 ↓';
+        rows.forEach(r => tbody.appendChild(r));
+      });
+    }
+
+    // 图片灯箱放大逻辑
+    const lightbox = document.getElementById('ldy-lightbox');
+    const lightboxImg = document.getElementById('ldy-lightbox-img');
+    const lightboxCap = document.getElementById('ldy-lightbox-caption');
+    const closeBtn = document.getElementById('ldy-lightbox-close');
+
+    document.querySelectorAll('.ldy-img-container').forEach(c => {
+      c.addEventListener('click', () => {
+        const fullSrc = c.getAttribute('data-full-src');
+        const img = c.querySelector('img');
+        if (fullSrc && lightbox && lightboxImg) {
+          lightboxImg.src = fullSrc;
+          if (lightboxCap) lightboxCap.textContent = img ? img.getAttribute('alt') : '';
+          lightbox.style.display = 'flex';
+        }
+      });
+    });
+
+    if (closeBtn && lightbox) {
+      closeBtn.addEventListener('click', () => {
+        lightbox.style.display = 'none';
+      });
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) lightbox.style.display = 'none';
+      });
+    }
+  });
+</script>

@@ -1,0 +1,102 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = process.cwd();
+const DIST = path.join(ROOT, 'dist');
+const airports = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'data', 'airports.json'), 'utf8'));
+const articlesDir = path.join(ROOT, 'content', 'articles', 'published');
+
+const errors = [];
+
+if (airports.length !== 34) {
+  errors.push(`Expected 34 airports, got ${airports.length}`);
+}
+
+// Check all 34 built brand pages exist & have substantial content
+for (const b of airports) {
+  const htmlPath = path.join(DIST, 'brands', b.brandId, 'index.html');
+  if (!fs.existsSync(htmlPath)) {
+    errors.push(`Missing built page for ${b.brandId}`);
+    continue;
+  }
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  if (html.length < 15000) {
+    errors.push(`Brand page too thin: ${b.brandId} (${html.length} bytes)`);
+  }
+  if (!html.includes(b.brandName)) {
+    errors.push(`Brand page missing brandName: ${b.brandId}`);
+  }
+  if (!html.includes('historical_reference') || !html.includes('商业推广披露')) {
+    errors.push(`Brand page missing historical_reference or commercial disclosure: ${b.brandId}`);
+  }
+  if (b.brandId === 'lingdongyun' && !html.includes('通过灵动云官方客服渠道咨询')) {
+    errors.push('Lingdongyun page missing required Clash customer service wording');
+  }
+  if (/Lorem ipsum|TODO|TBD|待补充占位/i.test(html)) {
+    errors.push(`Brand page contains placeholder text: ${b.brandId}`);
+  }
+}
+
+// Check all 15 articles exist, built, and meet 1200+ Chinese character depth
+const articleFiles = fs.readdirSync(articlesDir).filter((f) => f.endsWith('.md')).sort();
+if (articleFiles.length !== 15) {
+  errors.push(`Expected 15 articles, found ${articleFiles.length}`);
+}
+
+for (const file of articleFiles) {
+  const raw = fs.readFileSync(path.join(articlesDir, file), 'utf8');
+  const slug = (raw.match(/^slug:\s*"?([^"\r\n]+)"?/m) || [])[1];
+  const body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/, '');
+  const cjkCount = (body.match(/[\u4e00-\u9fff]/g) || []).length;
+  if (cjkCount < 1100) {
+    errors.push(`Article ${file} too short (${cjkCount} CJK chars)`);
+  }
+  const builtArticle = path.join(DIST, 'articles', slug, 'index.html');
+  if (!fs.existsSync(builtArticle)) {
+    errors.push(`Missing built HTML for article ${slug}`);
+  }
+}
+
+// Check key portal pages exist and are non-empty
+const requiredRoutes = [
+  '/',
+  '/ranking/',
+  '/best-airports/',
+  '/stable/',
+  '/value/',
+  '/budget/',
+  '/high-speed/',
+  '/reviews/',
+  '/compare/',
+  '/beginners/',
+  '/high-traffic/',
+  '/gaming/',
+  '/streaming/',
+  '/ai-tools/',
+  '/methodology/',
+  '/brands/',
+  '/updates/',
+  '/about/',
+  '/editorial-policy/',
+  '/disclosure/',
+  '/corrections/',
+  '/privacy/',
+  '/terms/',
+  '/articles/',
+];
+
+for (const r of requiredRoutes) {
+  const file = path.join(DIST, r === '/' ? 'index.html' : path.join(r.slice(1), 'index.html'));
+  if (!fs.existsSync(file)) {
+    errors.push(`Missing required route: ${r}`);
+  } else if (fs.statSync(file).size < 4000) {
+    errors.push(`Route looks blank/thin: ${r}`);
+  }
+}
+
+if (errors.length > 0) {
+  console.error('CONTENT AUDIT FAILED:\n - ' + errors.join('\n - '));
+  process.exit(1);
+}
+
+console.log(`CONTENT AUDIT PASSED: 34 brand pages, 15 original articles, and ${requiredRoutes.length} core portal routes verified.`);

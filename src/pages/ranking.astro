@@ -1,0 +1,49 @@
+---
+import GazetteLayout from '../layouts/GazetteLayout.astro';
+import RankingBlock from '../components/RankingBlock.astro';
+import evaluation from '../data/evaluation.json';
+import { canonicalUrl } from '../lib/site';
+
+const allRankings = [
+  evaluation.rankings.overall,
+  evaluation.rankings.stability,
+  evaluation.rankings.value,
+  evaluation.rankings.beginners,
+  evaluation.rankings.highTraffic,
+];
+
+const listSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '2027 机场排行榜总汇',
+  url: canonicalUrl('/ranking/'),
+  description: '2027年度综合推荐榜、稳定性关注榜、性价比推荐榜、新手入门推荐榜与大流量需求推荐榜。',
+};
+---
+
+<GazetteLayout
+  title="2027机场排行榜｜综合、稳定、性价比、新手与大流量榜单 - 机场推荐"
+  description="机场推荐2027年度排行榜汇总页：提供综合推荐榜、稳定性关注榜、性价比推荐榜、新手入门推荐榜与大流量推荐榜，公开评选依据、数据更新时间、证据状态与品牌不足。"
+  canonicalPath="/ranking/"
+  breadcrumbs={[{ name: '年度排行榜', href: '/ranking/' }]}
+  jsonLd={[listSchema]}
+>
+  <section class="gazette-card" style="border-top:4px solid var(--primary);">
+    <span class="gazette-section-header__kicker">2027 年度分类榜单总汇</span>
+    <h1>2027 机场推荐排行榜与五大细分榜单</h1>
+    <p>
+      本页汇集本站编制的五大分类榜单。所有榜单均以 34 家机场原始 MD 档案为依据，按七大评估维度核查资料完备度与可追溯测试线索，拒绝虚构评分、拒绝以推广佣金排序。
+    </p>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <a href="#heading-overall" class="gazette-btn gazette-btn--outline gazette-btn--sm">1. 年度综合推荐榜</a>
+      <a href="#heading-stability" class="gazette-btn gazette-btn--outline gazette-btn--sm">2. 稳定性关注榜</a>
+      <a href="#heading-value" class="gazette-btn gazette-btn--outline gazette-btn--sm">3. 性价比推荐榜</a>
+      <a href="#heading-beginners" class="gazette-btn gazette-btn--outline gazette-btn--sm">4. 新手入门推荐榜</a>
+      <a href="#heading-highTraffic" class="gazette-btn gazette-btn--outline gazette-btn--sm">5. 大流量需求推荐榜</a>
+    </div>
+  </section>
+
+  {allRankings.map((r) => (
+    <RankingBlock ranking={r} />
+  ))}
+</GazetteLayout>

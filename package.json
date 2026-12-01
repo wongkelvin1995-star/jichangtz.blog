@@ -1,0 +1,28 @@
+{
+  "name": "jichangtz-2027-gazette-pro",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "机场推荐 2027 · Classic Recommendation Gazette PRO (https://jichangtz.blog/)",
+  "scripts": {
+    "build:data": "node scripts/build-data.mjs",
+    "dev": "astro dev",
+    "build": "node scripts/build-data.mjs && astro build && node scripts/postbuild-seo.mjs",
+    "preview": "astro preview",
+    "audit:fonts": "node scripts/audit-fonts",
+    "audit:seo": "node scripts/audit-seo",
+    "audit:links": "node scripts/audit-links",
+    "audit:content": "node scripts/audit-content",
+    "audit:mobile": "node scripts/audit-mobile",
+    "audit:markdown": "node scripts/audit-markdown-leaks.mjs",
+    "audit:all": "node scripts/audit-content && node scripts/audit-markdown-leaks.mjs && node scripts/audit-seo && node scripts/audit-links && node scripts/audit-fonts && node scripts/audit-mobile",
+    "indexnow": "node scripts/submit-indexnow.mjs"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-sc": "^5.3.1",
+    "@fontsource/noto-serif-sc": "^5.3.1",
+    "astro": "^7.4.13",
+    "marked": "^18.3.0",
+    "playwright": "^1.65.1"
+  }
+}

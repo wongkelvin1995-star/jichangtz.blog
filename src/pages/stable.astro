@@ -1,0 +1,26 @@
+---
+import GazetteLayout from '../layouts/GazetteLayout.astro';
+import RankingBlock from '../components/RankingBlock.astro';
+import evaluation from '../data/evaluation.json';
+---
+
+<GazetteLayout
+  title="2027稳定机场推荐｜历史延迟快照与晚高峰观察指标 - 机场推荐"
+  description="聚焦2027稳定机场推荐与评估：严格筛选具备历史测速、RTT延迟与满载抖动记录的品牌档案，剔除跨品牌重合快照，说明晚高峰稳定性的正确验证方法。"
+  canonicalPath="/stable/"
+  breadcrumbs={[{ name: '稳定机场', href: '/stable/' }]}
+>
+  <section class="gazette-card" style="border-top:4px solid var(--primary);">
+    <span class="gazette-section-header__kicker">稳定性专题 · 拒绝空口承诺</span>
+    <h1>2027 稳定机场推荐与历史测试证据核查</h1>
+    <p>
+      在判断机场稳定性时，行业内常见的问题是将单次空闲时段测速图包装成“全天候稳定”，甚至出现不同品牌共享同一组 60 节点快照的情况。下方稳定性关注榜严格按本站重点序列收录 <strong>灵动云、暮光加速、微风网络、飞猫云、大佬云、FLYV、浪网、隐形人、梯子云</strong> 共 9 家品牌，并逐一透明披露其历史实测报告、延迟线索或尚待独立复测的边界说明。
+    </p>
+    <ul>
+      <li><strong>延迟（RTT）与满载延迟同样重要：</strong>空载延迟低不代表高并发下载或视频会议时不卡顿，可参考 <a href="/brands/lingdongyun/">灵动云档案</a> 第 12 章的满载延迟记录。</li>
+      <li><strong>晚高峰必须本地实测：</strong>20:00–23:00 的实际表现因电信、联通、移动宽带路由差异而显著不同，建议阅读 <a href="/articles/peak-hour-performance/">晚高峰表现评估指南</a>。</li>
+    </ul>
+  </section>
+
+  <RankingBlock ranking={evaluation.rankings.stability} />
+</GazetteLayout>

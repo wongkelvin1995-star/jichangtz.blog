@@ -1,0 +1,788 @@
+---
+import GazetteLayout from '../../layouts/GazetteLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
+import LingdongNetworkReport from '../../components/LingdongNetworkReport.astro';
+import airports from '../../data/airports.json';
+import evaluation from '../../data/evaluation.json';
+import { canonicalUrl } from '../../lib/site';
+
+export function getStaticPaths() {
+  return airports.map((airport) => ({
+    params: { brand_id: airport.brandId },
+    props: { airport },
+  }));
+}
+
+const { airport } = Astro.props;
+const brandEval = evaluation.brandEvaluations.find((e) => e.brandId === airport.brandId);
+const isLingdong = airport.brandId === 'lingdongyun';
+
+const seoDescription = isLingdong
+  ? `灵动云怎么样？2027套餐价格、线路节点与风险评估档案：收录29条历史套餐报价，新增2026-11-29官方客户端60个全球节点实测延迟档案（最低10ms/平均41.8ms）、Cloudflare宽带测速对比图、地区筛选与客观评测。`
+  : airport.seoDescription;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: airport.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.answer,
+    },
+  })),
+};
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: airport.seoTitle,
+  description: seoDescription,
+  url: canonicalUrl(airport.url),
+  dateModified: airport.updatedAt,
+  inLanguage: 'zh-CN',
+};
+
+const relatedBrands = airports
+  .filter((b) => b.brandId !== airport.brandId)
+  .slice(Math.max(0, airport.editorOrder - 2), Math.max(0, airport.editorOrder - 2) + 4);
+---
+
+<GazetteLayout
+  title={airport.seoTitle}
+  description={airport.seoDescription}
+  canonicalPath={airport.url}
+  modifiedTime={airport.updatedAt}
+  breadcrumbs={[
+    { name: '品牌目录', href: '/brands/' },
+    { name: airport.brandName, href: airport.url },
+  ]}
+  jsonLd={[webPageSchema, faqSchema]}
+>
+  <article>
+    <!-- 顶部报刊档案抬头 -->
+    <header class="gazette-card" style="border-top:4px solid var(--primary);">
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <span class="gazette-badge gazette-badge--primary">品牌档案 #{airport.orderCode}</span>
+        <span class="gazette-badge gazette-badge--verified">{airport.reviewStatus}</span>
+        <span class="gazette-badge">版本 V{airport.revision}</span>
+        <span class="gazette-badge">更新日期：{airport.updatedAt}</span>
+      </div>
+
+      <h1>{airport.h1}</h1>
+
+      <p class="gazette-meta" style="margin-bottom:14px;">
+        <strong>资料状态说明：</strong>{airport.reviewStatusBasis}。所有价格均为 <code>historical_reference</code>（历史公开参考），不代表本日实时结算页售价；历史测试记录不等于本站实时测速。
+      </p>
+
+      <div class="gazette-disclosure-bar" style="margin-bottom:16px;">
+        <strong>商业推广披露：</strong>下方“推广入口”为 {airport.brandName} 唯一指定推广链接（可能产生佣金，已标记 <code>rel="sponsored nofollow"</code>），非服务商独立官网认证。购买前请核对跳转域名与结算金额。
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+        <AffiliateLink
+          href={airport.affiliateUrl}
+          brandName={airport.brandName}
+          label={`访问 ${airport.brandName} 指定推广入口`}
+        />
+        {isLingdong && (
+          <a href="#network-performance" class="gazette-btn gazette-btn--outline">
+            查看 60 节点测速报告 📊
+          </a>
+        )}
+        <a href="/compare/" class="gazette-btn gazette-btn--outline">放入 34 家横向比较</a>
+        <a href="/ranking/" class="gazette-btn gazette-btn--outline">查看年度排行榜</a>
+      </div>
+    </header>
+
+    <!-- 1-3. 品牌介绍、定位与资料状态 -->
+    <section class="gazette-card">
+      <div class="gazette-section-header">
+        <div>
+          <span class="gazette-section-header__kicker">01–03 · 品牌概况与资料定位</span>
+          <h2>品牌介绍、定位与档案状态</h2>
+        </div>
+      </div>
+      <p><strong>品牌介绍：</strong>{airport.intro}</p>
+      <p><strong>品牌定位：</strong>{airport.positioning}</p>
+      {airport.specialNotes && (
+        <p><strong>专项档案记录：</strong>{airport.specialNotes}</p>
+      )}
+      <div class="gazette-grid-2" style="background:var(--page-bg); border:1px solid var(--border); padding:14px 16px; font-size:15px;">
+        <div><strong>档案完整度：</strong>{brandEval?.docCompleteness}</div>
+        <div><strong>入门月付参考：</strong>{airport.entryMonthlyDisplay}</div>
+        <div><strong>年付折月参考：</strong>{airport.entryAnnualDisplay}</div>
+        <div><strong>最低理论单位成本：</strong>{airport.minCostPerGbDisplay}</div>
+        <div><strong>可用付款周期：</strong>{airport.cyclesAvailable.join('、')}</div>
+        <div><strong>证据状态：</strong>{airport.testInfo.evidenceLevel}</div>
+      </div>
+    </section>
+  </article>
+
+  <!-- 4-7. 套餐价格表、流量规则、年付折月、优惠码（全宽布局，防止表格拆字与横向拖动） -->
+  <section slot="fullwidth" class="gazette-card" id="pricing-plans" style="border-top: 3px solid var(--primary); margin-bottom: 8px;">
+    <div class="gazette-section-header">
+      <div>
+        <span class="gazette-section-header__kicker">04–07 · 套餐报价、流量规则与历史优惠</span>
+        <h2>{airport.brandName} 历史套餐价格与每 GB 成本核算</h2>
+      </div>
+      <span class="gazette-meta">共收录 <strong>{airport.planCount}</strong> 条公开套餐记录</span>
+    </div>
+
+    <!-- 桌面端全宽套餐表（>= 1025px） -->
+    <div class="bp-table-view">
+      <table class="bp-table">
+        <colgroup>
+          <col style="width: 14%;" />
+          <col style="width: 8%;" />
+          <col style="width: 10%;" />
+          <col style="width: 12%;" />
+          <col style="width: 17%;" />
+          <col style="width: 13%;" />
+          <col style="width: 9%;" />
+          <col style="width: 8%;" />
+          <col style="width: 9%;" />
+        </colgroup>
+        <thead>
+          <tr>
+            <th>套餐名称</th>
+            <th class="center">付款周期</th>
+            <th class="num">实际付款价格</th>
+            <th class="num">流量额度</th>
+            <th>流量重置周期</th>
+            <th class="num">周期折月价格</th>
+            <th class="num">每 GB 成本</th>
+            <th class="center">优惠码</th>
+            <th class="center">价格状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          {airport.plans.map((p) => (
+            <tr>
+              <td><strong class="bp-plan-name">{p.name}</strong></td>
+              <td class="center"><span class="bp-cycle">{p.cycle}</span></td>
+              <td class="num"><strong class="bp-price">{p.priceDisplay}</strong></td>
+              <td class="num"><span class="bp-quota">{p.quotaDisplay}</span></td>
+              <td><span class="bp-reset">{p.resetRule}</span></td>
+              <td class="num"><span class="bp-avg">{p.annualMonthlyAvg}</span></td>
+              <td class="num"><span class="bp-unit">{p.costPerGbDisplay}</span></td>
+              <td class="center">
+                {p.couponShort && p.couponShort !== '—' && p.couponShort !== '不参与' ? (
+                  <code class="bp-coupon">{p.couponShort}</code>
+                ) : (
+                  <span class="bp-muted">{p.couponShort || '—'}</span>
+                )}
+              </td>
+              <td class="center">
+                <span class={`bp-status bp-status--${p.priceStatusTone || 'thirdparty'}`}>
+                  {p.priceStatusLabel || '历史价格已核实'}
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 平板与手机端完整套餐卡片（<= 1024px，零横向拖动） -->
+    <div class="bp-cards-view">
+      {airport.plans.map((p) => (
+        <div class="bp-card">
+          <div class="bp-card__head">
+            <div>
+              <strong class="bp-plan-name">{p.name}</strong>
+              <span class="bp-cycle" style="margin-left: 8px;">{p.cycle}</span>
+            </div>
+            <span class={`bp-status bp-status--${p.priceStatusTone || 'thirdparty'}`}>
+              {p.priceStatusLabel || '历史价格已核实'}
+            </span>
+          </div>
+          <div class="bp-card__grid">
+            <div class="bp-card__item">
+              <span class="bp-card__label">实际付款价格</span>
+              <strong class="bp-price">{p.priceDisplay}</strong>
+            </div>
+            <div class="bp-card__item">
+              <span class="bp-card__label">流量额度</span>
+              <strong class="bp-quota">{p.quotaDisplay}</strong>
+            </div>
+            <div class="bp-card__item">
+              <span class="bp-card__label">周期折月价格</span>
+              <span class="bp-avg">{p.annualMonthlyAvg}</span>
+            </div>
+            <div class="bp-card__item">
+              <span class="bp-card__label">每 GB 成本</span>
+              <span class="bp-unit">{p.costPerGbDisplay}</span>
+            </div>
+          </div>
+          <div class="bp-card__foot">
+            <span><strong>重置规则：</strong>{p.resetRule}</span>
+            <span><strong>优惠码：</strong>{p.couponShort || '—'}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="gazette-disclosure-bar" style="margin-top: 14px; margin-bottom: 22px;">
+      <strong>价格核验与计算口径说明：</strong>以上价格均为 2026-10/11 期间采集的历史公开记录（非实时登录结算页报价）；年付折月 = 年付总价 ÷ 12，每 GB 成本 = 实付价格 ÷ 对应可用流量，一次性总量包与月度重置套餐严格区分。最终成交价与优惠码适用范围请以服务商结算页面为准。
+    </div>
+
+    <div class="bp-archive-subsection">
+      <h3>流量规则与付款周期说明</h3>
+      <div class="brand-md-content" set:html={airport.trafficRulesHtml} />
+      <div class="brand-md-content" set:html={airport.billingCyclesHtml} />
+    </div>
+
+    <div class="bp-archive-subsection">
+      <h3>历史优惠码与成本分析</h3>
+      <p>
+        <strong>历史优惠标识：</strong><code>{airport.couponCode}</code> —— {airport.couponNote}。
+      </p>
+      <div class="brand-md-content" set:html={airport.couponDetailHtml} />
+      <div class="brand-md-content" set:html={airport.valueAnalysisHtml} />
+    </div>
+  </section>
+
+  <article slot="after-fullwidth">
+    <!-- 8-11. 线路信息、节点地区、协议类型、客户端兼容 -->
+    <section class="gazette-card">
+      <div class="gazette-section-header">
+        <div>
+          <span class="gazette-section-header__kicker">08–11 · 技术架构、节点分布与客户端兼容</span>
+          <h2>线路信息、节点地区、协议与客户端支持</h2>
+        </div>
+      </div>
+
+      <div class="gazette-grid-2" style="margin-bottom:16px;">
+        <div class="gazette-brand-box">
+          <h3 style="margin-bottom:6px;">线路资料</h3>
+          <p style="margin-bottom:6px;"><strong>摘要：</strong>{airport.lineInfo.summary}</p>
+          <p class="gazette-meta" style="margin-bottom:0;">{airport.lineInfo.detail}</p>
+        </div>
+        <div class="gazette-brand-box">
+          <h3 style="margin-bottom:6px;">节点地区分布</h3>
+          <p style="margin-bottom:6px;"><strong>摘要：</strong>{airport.nodeInfo.summary}</p>
+          <p class="gazette-meta" style="margin-bottom:0;">{airport.nodeInfo.detail}</p>
+        </div>
+      </div>
+
+      {airport.nodeInfo.nodeTable && airport.nodeInfo.nodeTable.length > 0 && (
+        <div class="gazette-table-wrap">
+          <table class="gazette-table">
+            <thead>
+              <tr>
+                <th>可追溯面板截图地区（2026-10-21 历史记录）</th>
+                <th>历史记录节点数</th>
+              </tr>
+            </thead>
+            <tbody>
+              {airport.nodeInfo.nodeTable.map((r) => (
+                <tr>
+                  <td>{r['可追溯截图地区']}</td>
+                  <td>{r['节点数（历史）']}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <h3>协议类型</h3>
+      <p><strong>已记录协议线索：</strong>{airport.protoInfo.summary}。{airport.protoInfo.detail}</p>
+
+      <h3>客户端与多平台兼容边界</h3>
+      {isLingdong && (
+        <div class="gazette-disclosure-bar">
+          <strong>灵动云 Clash 与第三方订阅统一口径：</strong>关于 Clash、Clash Meta 及相关第三方客户端的最新服务情报，请通过灵动云官方客服渠道咨询。
+        </div>
+      )}
+      <p>{airport.clientSummary}</p>
+      <ul>
+        <li><strong>Windows：</strong>{airport.windowsText}</li>
+        <li><strong>macOS：</strong>{airport.macosText}</li>
+        <li><strong>Android：</strong>{airport.androidText}</li>
+        <li><strong>iOS：</strong>{airport.iosText}</li>
+        <li><strong>Clash / 第三方订阅：</strong>{airport.clashText}</li>
+      </ul>
+    </section>
+
+    <!-- 12. 历史测速证据 -->
+    <section class="gazette-card">
+      <div class="gazette-section-header">
+        <div>
+          <span class="gazette-section-header__kicker">12 · 性能证据核查</span>
+          <h2>历史测速、延迟与晚高峰证据边界</h2>
+        </div>
+      </div>
+
+      <p><strong>证据状态：</strong>{airport.testInfo.evidenceLevel}</p>
+      <p><strong>速度记录：</strong>{airport.testInfo.speedSummary}</p>
+      <p><strong>延迟与抖动记录：</strong>{airport.testInfo.latencySummary}</p>
+      <p><strong>晚高峰表现边界：</strong>{airport.testInfo.peakSummary}</p>
+
+      {airport.testInfo.speedTable && airport.testInfo.speedTable.length > 0 && (
+        <div>
+          <h3>2026-10-23 广州天河历史单次公开测速与延迟记录（非本站实时测速）</h3>
+          <div class="gazette-grid-2">
+            <div class="gazette-table-wrap">
+              <table class="gazette-table">
+                <thead>
+                  <tr>
+                    <th>地区</th>
+                    <th>下载 Mbps</th>
+                    <th>上传 Mbps</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {airport.testInfo.speedTable.map((r) => (
+                    <tr>
+                      <td>{r['地区']}</td>
+                      <td>{r['下载 Mbps']}</td>
+                      <td>{r['上传 Mbps']}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div class="gazette-table-wrap">
+              <table class="gazette-table">
+                <thead>
+                  <tr>
+                    <th>地区</th>
+                    <th>延迟 ms</th>
+                    <th>抖动 ms</th>
+                    <th>下载满载延迟</th>
+                    <th>上传满载延迟</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {airport.testInfo.latencyTable.map((r) => (
+                    <tr>
+                      <td>{r['地区']}</td>
+                      <td>{r['延迟 ms']}</td>
+                      <td>{r['抖动 ms']}</td>
+                      <td>{r['下载满载延迟 ms']}</td>
+                      <td>{r['上传满载延迟 ms']}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <h3>流媒体、AI 平台与游戏支持边界</h3>
+      <div class="bp-archive-subsection">
+        <h4>流媒体支持边界</h4>
+        <div class="brand-md-content" set:html={airport.streamingHtml} />
+        <h4>AI 平台支持边界</h4>
+        <div class="brand-md-content" set:html={airport.aiHtml} />
+        <h4>游戏支持边界</h4>
+        <div class="brand-md-content" set:html={airport.gamingHtml} />
+      </div>
+    </section>
+
+    {isLingdong && <LingdongNetworkReport />}
+
+    <!-- 13-16. 优势、不足、适用场景、风险说明与服务条款 -->
+    <section class="gazette-card">
+      <div class="gazette-section-header">
+        <div>
+          <span class="gazette-section-header__kicker">13–16 · 编辑评估、适用人群与风险披露</span>
+          <h2>优势分析、不足之处、适用场景与服务条款</h2>
+        </div>
+      </div>
+
+      <div class="gazette-grid-2" style="margin-bottom:18px;">
+        <div class="gazette-brand-box">
+          <h3>品牌结构优势</h3>
+          <ul style="padding-left:18px; margin-bottom:0;">
+            {airport.pros.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="gazette-brand-box">
+          <h3>不足与资料局限</h3>
+          <ul style="padding-left:18px; margin-bottom:0;">
+            {airport.cons.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <h3>适用场景与购买建议</h3>
+      <ul style="padding-left:20px;">
+        {airport.targetUsers.map((u) => (
+          <li>{u}</li>
+        ))}
+      </ul>
+      <p><strong>选购建议：</strong>{airport.buyingAdvice}</p>
+
+      <h3>设备限制、支付方式、客服与退款政策</h3>
+      <ul>
+        <li><strong>设备规则：</strong>{airport.deviceSummary}</li>
+        <li><strong>支付方式：</strong>{airport.paymentSummary}</li>
+        <li><strong>客户服务：</strong>{airport.supportSummary}</li>
+        <li><strong>退款政策：</strong>{airport.refundSummary}</li>
+      </ul>
+
+      <h3>风险说明与口碑边界</h3>
+      <ul style="padding-left:20px;">
+        {airport.riskNotes.map((r) => (
+          <li>{r}</li>
+        ))}
+      </ul>
+      <p class="gazette-meta"><strong>用户评价边界：</strong>{airport.userFeedbackNote}</p>
+    </section>
+
+    <!-- 17. FAQ (20 条) -->
+    <section class="gazette-card">
+      <div class="gazette-section-header">
+        <div>
+          <span class="gazette-section-header__kicker">17 · 常见问题解答</span>
+          <h2>{airport.brandName} 常见问题 FAQ（共 {airport.faqs.length} 条）</h2>
+        </div>
+      </div>
+
+      <div class="gazette-faq-list">
+        {airport.faqs.map((f, idx) => (
+          <div class="gazette-faq-item">
+            <div class="gazette-faq-item__q">Q{String(idx + 1).padStart(2, '0')}：{f.question}</div>
+            <p class="gazette-faq-item__a">{f.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 18-20. 资料来源、更新日期、推广入口 -->
+    <section class="gazette-card gazette-card--soft">
+      <div class="gazette-section-header">
+        <div>
+          <span class="gazette-section-header__kicker">18–20 · 资料溯源与指定推广入口</span>
+          <h2>资料来源、档案更新日期与购买入口</h2>
+        </div>
+      </div>
+
+      <p><strong>最后更新日期：</strong>{airport.updatedAt} · <strong>档案版本：</strong>{airport.schemaVersion}</p>
+      <ul style="padding-left:20px;">
+        {airport.sourcesList.map((s) => (
+          <li>{s}</li>
+        ))}
+      </ul>
+      <p class="gazette-meta">{airport.sourcesRawSummary}</p>
+
+      <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
+        <div>
+          <strong>{airport.brandName} 指定推广入口：</strong>
+          <span class="gazette-meta">含推广佣金披露，建议首单小额测试并在结算页核实价格。</span>
+        </div>
+        <AffiliateLink href={airport.affiliateUrl} brandName={airport.brandName} />
+      </div>
+    </section>
+
+    <!-- 相关品牌延伸阅读 -->
+    <section class="gazette-card">
+      <div class="gazette-section-header">
+        <div>
+          <span class="gazette-section-header__kicker">同类档案延伸</span>
+          <h2>更多机场品牌档案</h2>
+        </div>
+        <a href="/brands/" class="gazette-section-header__more">查看全部 34 家目录 →</a>
+      </div>
+      <div class="gazette-grid-2">
+        {relatedBrands.map((rb) => (
+          <div class="gazette-brand-box">
+            <div>
+              <strong>{rb.orderCode}. <a href={rb.url}>{rb.brandName}</a></strong>
+              <div class="gazette-meta">{rb.entryMonthlyDisplay} · {rb.lineInfo.summary}</div>
+            </div>
+            <a href={rb.url} class="gazette-meta">阅读档案详情 →</a>
+          </div>
+        ))}
+      </div>
+    </section>
+  </article>
+</GazetteLayout>
+
+<style>
+  /* 34 家品牌详情页全宽套餐价格表 */
+  .bp-table-view {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: #FFF;
+  }
+
+  .bp-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bp-table th {
+    background: var(--soft-bg);
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 10px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .bp-table td {
+    padding: 11px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    color: var(--text-main);
+    overflow-wrap: break-word;
+  }
+
+  .bp-table tbody tr:hover {
+    background: #FAF9F6;
+  }
+
+  .bp-table th.num,
+  .bp-table td.num {
+    text-align: right;
+  }
+
+  .bp-table th.center,
+  .bp-table td.center {
+    text-align: center;
+  }
+
+  .bp-plan-name {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .bp-cycle {
+    display: inline-block;
+    padding: 2px 7px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-main);
+    background: #F3EFE7;
+    border: 1px solid #DDD6C9;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .bp-price {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+
+  .bp-quota {
+    font-weight: 600;
+    color: var(--text-main);
+    word-break: keep-all;
+  }
+
+  .bp-unit {
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  .bp-avg {
+    font-size: 13.5px;
+    color: var(--text-main);
+    white-space: nowrap;
+  }
+
+  .bp-reset {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .bp-coupon {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    font-weight: 600;
+    background: #F8F6F1;
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .bp-muted {
+    font-size: 13px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .bp-status {
+    display: inline-block;
+    padding: 2px 7px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .bp-status--verified {
+    color: #1B5E20;
+    background: #EDF7EE;
+    border: 1px solid #B7DFB9;
+  }
+
+  .bp-status--thirdparty {
+    color: #1F5C38;
+    background: #F1F8F3;
+    border: 1px solid #C5E0CE;
+  }
+
+  .bp-status--unverified {
+    color: #7A5C1E;
+    background: #FFFDF5;
+    border: 1px solid #E5D4A1;
+  }
+
+  /* 移动端套餐卡片（<= 1024px 启用） */
+  .bp-cards-view {
+    display: none;
+  }
+
+  @media (max-width: 1024px) {
+    .bp-table-view {
+      display: none;
+    }
+
+    .bp-cards-view {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .bp-cards-view {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .bp-card {
+    background: #FFF;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--primary);
+    border-radius: 2px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .bp-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bp-card__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .bp-card__item {
+    background: #FAF8F4;
+    border: 1px solid #EAE5DC;
+    padding: 8px 10px;
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .bp-card .bp-avg,
+  .bp-card .bp-quota {
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .bp-card__label {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .bp-card__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 12px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+  }
+
+  /* 解析后的品牌档案 Markdown 内容块样式 */
+  .bp-archive-subsection {
+    margin-top: 18px;
+  }
+
+  .brand-md-content :global(.md-subhead) {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 16px 0 8px 0;
+  }
+
+  .brand-md-content :global(p) {
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0 0 10px 0;
+  }
+
+  .brand-md-content :global(.md-list) {
+    margin: 0 0 12px 0;
+    padding-left: 20px;
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+
+  .brand-md-content :global(.md-table-wrap) {
+    margin: 10px 0 16px 0;
+  }
+
+  .brand-md-content :global(.brand-md-table) {
+    font-size: 14px;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .brand-md-content :global(.brand-md-table th) {
+    white-space: nowrap;
+    vertical-align: middle;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .brand-md-content :global(.brand-md-table td) {
+    vertical-align: middle;
+  }
+
+  .brand-md-content :global(.md-td-nowrap) {
+    white-space: nowrap;
+    font-weight: 600;
+  }
+</style>

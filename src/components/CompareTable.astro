@@ -1,0 +1,780 @@
+---
+import airports from '../data/airports.json';
+import AffiliateLink from './AffiliateLink.astro';
+
+interface Props {
+  tableId?: string;
+  showExtendedColumns?: boolean;
+}
+
+const { tableId = 'compare-34', showExtendedColumns = true } = Astro.props;
+
+function getDisplayBrand(b: (typeof airports)[number]) {
+  if (b.brandId === 'flyv') return 'FLYV';
+  if (b.brandId === 'worryfree') return '无忧';
+  if (b.brandId === 'firefly') return 'Firefly';
+  return b.brandName.replace(/（.*）/, '');
+}
+
+function parseMonthlyParts(b: (typeof airports)[number]) {
+  if (b.entryMonthlyPrice == null) {
+    return { price: '无月付', quota: '详见档案' };
+  }
+  const parts = b.entryMonthlyDisplay.split(' / ');
+  const quota = (parts[1] || '详见档案')
+    .replace(/（刷新口径不明）/g, '')
+    .replace(/\/周期月/g, '/月')
+    .trim();
+  return {
+    price: `¥${b.entryMonthlyPrice.toFixed(2)}/月`,
+    quota,
+  };
+}
+
+function parseAnnualParts(b: (typeof airports)[number]) {
+  if (b.entryAnnualPrice == null) {
+    return { monthly: '无年付', total: '—', quota: '详见档案' };
+  }
+  const annualPlans = b.plans.filter((p) => p.cycle === '年付');
+  const minPlan =
+    annualPlans.length > 0
+      ? annualPlans.reduce((m, p) => (p.price < m.price ? p : m), annualPlans[0])
+      : null;
+
+  let rawQuota = minPlan?.quotaDisplay || '';
+  rawQuota = rawQuota
+    .replace(/^(\d+(?:\.\d+)?)(?=（)/, '$1GB')
+    .replace(/（来源冲突，见说明）/g, ' (口径见档案)')
+    .replace(/（刷新口径有差异）/g, ' (口径见档案)')
+    .replace(/（重置口径未公开）/g, ' (口径未公开)')
+    .replace(/（刷新口径不明）/g, ' (口径待核)')
+    .replace(/\/周期月/g, '/月')
+    .trim();
+
+  return {
+    monthly: b.entryAnnualMonthlyAvg != null ? `¥${b.entryAnnualMonthlyAvg.toFixed(2)}/月` : '—',
+    total: `¥${b.entryAnnualPrice.toFixed(2)}/年`,
+    quota: rawQuota || '详见档案',
+  };
+}
+
+function parseLineTags(summary: string) {
+  const tags: string[] = [];
+  if (summary.includes('IEPL')) tags.push('IEPL');
+  if (summary.includes('IPLC')) tags.push('IPLC');
+  if (summary.includes('BGP')) tags.push('BGP');
+  if (summary.includes('CN2')) tags.push('CN2');
+  return tags;
+}
+---
+
+<div class="gazette-compare-module" data-compare-root={tableId}>
+  <!-- 四列自适应筛选工具栏 -->
+  <div class="cmp-filters">
+    <div class="cmp-filter-field">
+      <label for={`${tableId}-q`}>品牌名称搜索</label>
+      <input
+        id={`${tableId}-q`}
+        type="search"
+        class="cmp-control"
+        placeholder="输入品牌名，如：灵动云、飞猫云"
+        data-filter-search
+      />
+    </div>
+    <div class="cmp-filter-field">
+      <label for={`${tableId}-cycle`}>付款周期筛选</label>
+      <select id={`${tableId}-cycle`} class="cmp-control" data-filter-cycle>
+        <option value="">全部周期</option>
+        <option value="月付">支持月付</option>
+        <option value="年付">含年付套餐</option>
+        <option value="一次性">含一次性总量包</option>
+      </select>
+    </div>
+    <div class="cmp-filter-field">
+      <label for={`${tableId}-budget`}>入门预算筛选</label>
+      <select id={`${tableId}-budget`} class="cmp-control" data-filter-budget>
+        <option value="">不限预算</option>
+        <option value="20">20 元及以下</option>
+        <option value="25">25 元及以下</option>
+        <option value="30">30 元及以下</option>
+      </select>
+    </div>
+    <div class="cmp-filter-field">
+      <label for={`${tableId}-line`}>线路类型筛选</label>
+      <select id={`${tableId}-line`} class="cmp-control" data-filter-line>
+        <option value="">全部线路</option>
+        <option value="IEPL">IEPL</option>
+        <option value="IPLC">IPLC</option>
+        <option value="BGP">BGP</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="cmp-status-bar">
+    <p class="cmp-count" data-filter-count>
+      当前展示全部 <strong>{airports.length}</strong> 家机场品牌档案（资料基准：2026-11-28；最高月流量对应高阶档位，非最低入门价套餐）。
+    </p>
+    <a href="/methodology/" class="cmp-note-link">价格与线路核验说明 →</a>
+  </div>
+
+  <!-- 桌面宽屏（>= 1200px）：完整全宽比较表，零横向滚动 -->
+  <div class="cmp-table-view">
+    <table class="cmp-table">
+      <colgroup>
+        <col style="width: 13%;" />
+        <col style="width: 11%;" />
+        <col style="width: 9.5%;" />
+        <col style="width: 12.5%;" />
+        <col style="width: 9.5%;" />
+        <col style="width: 10.5%;" />
+        {showExtendedColumns && <col style="width: 8.5%;" />}
+        <col style="width: 8.5%;" />
+        <col style={showExtendedColumns ? 'width: 17%;' : 'width: 25.5%;'} />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>编号与品牌</th>
+          <th>入门月付</th>
+          <th class="num">最低年付折月</th>
+          <th>实际年付总价</th>
+          <th class="num">最高月流量</th>
+          <th>核心线路</th>
+          {showExtendedColumns && <th>优惠码</th>}
+          <th class="center">更新日期</th>
+          <th class="center">档案与注册入口</th>
+        </tr>
+      </thead>
+      <tbody>
+        {airports.map((b) => {
+          const brandName = getDisplayBrand(b);
+          const monthly = parseMonthlyParts(b);
+          const annual = parseAnnualParts(b);
+          const lineTags = parseLineTags(b.lineInfo.summary);
+          const hasCoupon = b.couponCode && b.couponCode !== '无可靠记录';
+
+          return (
+            <tr
+              data-brand-row
+              data-name={`${b.orderCode} ${b.brandName} ${brandName} ${b.brandNameEn}`.toLowerCase()}
+              data-cycles={b.cyclesAvailable.join(',')}
+              data-entry-price={b.entryMonthlyPrice ?? 9999}
+              data-line={b.lineInfo.summary}
+            >
+              <td>
+                <div class="cmp-brand-row">
+                  <span class={`cmp-rank ${Number(b.orderCode) <= 3 ? 'cmp-rank--top' : ''}`}>#{b.orderCode}</span>
+                  <a href={b.url} class="cmp-brand-name">{brandName}</a>
+                </div>
+                <div class="cmp-sub">{b.planCount} 条套餐 · {b.reviewStatus === '已核实' ? '已核实' : '历史参考'}</div>
+              </td>
+              <td>
+                <div class="cmp-price-main">{monthly.price}</div>
+                <div class="cmp-sub">{monthly.quota}</div>
+              </td>
+              <td class="num">
+                <div class="cmp-price-accent">{annual.monthly}</div>
+                <div class="cmp-sub">年付折算</div>
+              </td>
+              <td>
+                <div class="cmp-price-main">{annual.total}</div>
+                <div class="cmp-sub">{annual.quota}</div>
+              </td>
+              <td class="num">
+                <div class="cmp-num">{b.maxMonthlyQuotaGb ? `${b.maxMonthlyQuotaGb} GB/月` : '待核实'}</div>
+                <div class="cmp-sub">高阶档位</div>
+              </td>
+              <td>
+                {lineTags.length > 0 ? (
+                  <div class="cmp-tags" title="基于公开资料整理，以账户面板为准">
+                    {lineTags.map((tag) => (
+                      <span class="cmp-tag">{tag}</span>
+                    ))}
+                  </div>
+                ) : (
+                  <span class="cmp-sub">未公开</span>
+                )}
+              </td>
+              {showExtendedColumns && (
+                <td>
+                  {hasCoupon ? (
+                    <span class="cmp-coupon">{b.couponCode}</span>
+                  ) : (
+                    <span class="cmp-sub">—</span>
+                  )}
+                </td>
+              )}
+              <td class="center">
+                <span class="cmp-date">{b.updatedAt}</span>
+              </td>
+              <td class="center">
+                <div class="cmp-actions">
+                  <a href={b.url} class="cmp-btn cmp-btn--outline">查看档案</a>
+                  <AffiliateLink
+                    href={b.affiliateUrl}
+                    brandName={brandName}
+                    label="直达官网注册"
+                    className="cmp-btn cmp-btn--primary"
+                  />
+                </div>
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 平板与手机端（<= 1199px）：完整品牌资料卡片，零横向拖动 -->
+  <div class="cmp-cards-view">
+    {airports.map((b) => {
+      const brandName = getDisplayBrand(b);
+      const monthly = parseMonthlyParts(b);
+      const annual = parseAnnualParts(b);
+      const lineTags = parseLineTags(b.lineInfo.summary);
+      const hasCoupon = b.couponCode && b.couponCode !== '无可靠记录';
+
+      return (
+        <article
+          class="cmp-card"
+          data-brand-card
+          data-name={`${b.orderCode} ${b.brandName} ${brandName} ${b.brandNameEn}`.toLowerCase()}
+          data-cycles={b.cyclesAvailable.join(',')}
+          data-entry-price={b.entryMonthlyPrice ?? 9999}
+          data-line={b.lineInfo.summary}
+        >
+          <div class="cmp-card__head">
+            <div class="cmp-brand-row">
+              <span class={`cmp-rank ${Number(b.orderCode) <= 3 ? 'cmp-rank--top' : ''}`}>#{b.orderCode}</span>
+              <a href={b.url} class="cmp-brand-name">{brandName}</a>
+            </div>
+            <span class="cmp-date">更新：{b.updatedAt}</span>
+          </div>
+
+          <div class="cmp-card__grid">
+            <div class="cmp-card__cell">
+              <span class="cmp-card__label">入门月付</span>
+              <strong class="cmp-price-main">{monthly.price}</strong>
+              <span class="cmp-sub">{monthly.quota}</span>
+            </div>
+            <div class="cmp-card__cell">
+              <span class="cmp-card__label">最低年付折月</span>
+              <strong class="cmp-price-accent">{annual.monthly}</strong>
+              <span class="cmp-sub">年付折算</span>
+            </div>
+            <div class="cmp-card__cell">
+              <span class="cmp-card__label">实际年付总价</span>
+              <strong class="cmp-price-main">{annual.total}</strong>
+              <span class="cmp-sub">{annual.quota}</span>
+            </div>
+            <div class="cmp-card__cell">
+              <span class="cmp-card__label">最高月流量（高阶档）</span>
+              <strong class="cmp-num">{b.maxMonthlyQuotaGb ? `${b.maxMonthlyQuotaGb} GB/月` : '待核实'}</strong>
+              <span class="cmp-sub">{b.planCount} 条套餐</span>
+            </div>
+          </div>
+
+          <div class="cmp-card__meta">
+            <div class="cmp-card__meta-item">
+              <span class="cmp-card__label">核心线路：</span>
+              {lineTags.length > 0 ? (
+                <span class="cmp-tags">
+                  {lineTags.map((tag) => (
+                    <span class="cmp-tag">{tag}</span>
+                  ))}
+                </span>
+              ) : (
+                <span class="cmp-sub">未公开</span>
+              )}
+            </div>
+            {showExtendedColumns && (
+              <div class="cmp-card__meta-item">
+                <span class="cmp-card__label">优惠码：</span>
+                {hasCoupon ? (
+                  <span class="cmp-coupon">{b.couponCode}</span>
+                ) : (
+                  <span class="cmp-sub">暂无公开记录</span>
+                )}
+              </div>
+            )}
+          </div>
+
+          <div class="cmp-card__actions">
+            <a href={b.url} class="cmp-btn cmp-btn--outline">查看档案</a>
+            <AffiliateLink
+              href={b.affiliateUrl}
+              brandName={brandName}
+              label="直达官网注册"
+              className="cmp-btn cmp-btn--primary"
+            />
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  .gazette-compare-module {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  /* 四列自适应筛选工具栏 */
+  .cmp-filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    padding: 16px;
+    background: var(--soft-bg);
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+
+  .cmp-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .cmp-filter-field label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.3;
+  }
+
+  .cmp-control {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    font-size: 14px;
+    color: var(--text-main);
+    background: #FFF;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    box-sizing: border-box;
+  }
+
+  .cmp-control:focus {
+    outline: 2px solid rgba(132, 44, 59, 0.25);
+    border-color: var(--primary);
+  }
+
+  .cmp-status-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+  }
+
+  .cmp-count {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .cmp-note-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .cmp-note-link:hover {
+    text-decoration: underline;
+  }
+
+  /* 桌面全宽表格：无 overflow-x 强制拖动 */
+  .cmp-table-view {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: #FFF;
+  }
+
+  .cmp-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cmp-table th {
+    background: var(--soft-bg);
+    color: var(--text-main);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 10px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .cmp-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    color: var(--text-main);
+    overflow-wrap: break-word;
+  }
+
+  .cmp-table tbody tr:hover {
+    background-color: #FAF9F6;
+  }
+
+  .cmp-table th.num,
+  .cmp-table td.num {
+    text-align: right;
+  }
+
+  .cmp-table th.center,
+  .cmp-table td.center {
+    text-align: center;
+  }
+
+  .cmp-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+
+  .cmp-rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 22px;
+    padding: 0 5px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    border-radius: 2px;
+    white-space: nowrap;
+    color: var(--text-main);
+    background: #F3EFE7;
+    border: 1px solid #DDD6C9;
+  }
+
+  .cmp-rank--top {
+    color: #FFF;
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+
+  .cmp-brand-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-main);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .cmp-brand-name:hover {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+
+  .cmp-price-main {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-main);
+    white-space: nowrap;
+  }
+
+  .cmp-price-accent {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+    white-space: nowrap;
+  }
+
+  .cmp-num {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text-main);
+    white-space: nowrap;
+  }
+
+  .cmp-sub {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    margin-top: 2px;
+  }
+
+  .cmp-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .cmp-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #2B2D42;
+    background: #F3EFE7;
+    border: 1px solid #DDD6C9;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .cmp-coupon {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+    background: #F8F6F1;
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .cmp-date {
+    font-size: 13px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .cmp-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .gazette-compare-module :global(.cmp-btn) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding: 0 10px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    border-radius: 2px;
+    text-decoration: none;
+    white-space: nowrap;
+    box-sizing: border-box;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .gazette-compare-module :global(.cmp-btn--outline) {
+    color: var(--primary);
+    background: #FFF;
+    border: 1px solid var(--primary);
+  }
+
+  .gazette-compare-module :global(.cmp-btn--outline:hover) {
+    background: #FDF5F6;
+  }
+
+  .gazette-compare-module :global(.cmp-btn--primary) {
+    color: #FFF;
+    background: var(--primary);
+    border: 1px solid var(--primary);
+  }
+
+  .gazette-compare-module :global(.cmp-btn--primary:hover) {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+  }
+
+  /* 1200px–1439px 中等宽屏：操作按钮整齐上下排布，零裁切 */
+  @media (max-width: 1439px) and (min-width: 1200px) {
+    .cmp-actions {
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .gazette-compare-module :global(.cmp-btn) {
+      width: 100%;
+      max-width: 118px;
+      height: 29px;
+      font-size: 12.5px;
+      padding: 0 8px;
+    }
+  }
+
+  /* 平板与手机端卡片容器（默认隐藏，<=1199px 启用） */
+  .cmp-cards-view {
+    display: none;
+  }
+
+  @media (max-width: 1199px) {
+    .cmp-table-view {
+      display: none;
+    }
+
+    .cmp-cards-view {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .cmp-filters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .cmp-cards-view {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .cmp-filters {
+      grid-template-columns: 1fr;
+      padding: 12px;
+      gap: 10px;
+    }
+  }
+
+  .cmp-card {
+    background: #FFF;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--primary);
+    border-radius: 2px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cmp-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cmp-card__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .cmp-card__cell {
+    background: #FAF8F4;
+    border: 1px solid #EAE5DC;
+    border-radius: 2px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .cmp-card__label {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .cmp-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding-top: 4px;
+  }
+
+  .cmp-card__meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .cmp-card__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .cmp-card__actions :global(.cmp-btn) {
+    width: 100%;
+    height: 36px;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const roots = document.querySelectorAll('[data-compare-root]');
+    roots.forEach((root) => {
+      if (root.dataset.bound === '1') return;
+      root.dataset.bound = '1';
+      const searchEl = root.querySelector('[data-filter-search]');
+      const cycleEl = root.querySelector('[data-filter-cycle]');
+      const budgetEl = root.querySelector('[data-filter-budget]');
+      const lineEl = root.querySelector('[data-filter-line]');
+      const countEl = root.querySelector('[data-filter-count]');
+      const rows = Array.from(root.querySelectorAll('[data-brand-row]'));
+      const cards = Array.from(root.querySelectorAll('[data-brand-card]'));
+
+      function matches(el, q, cycle, budget, line) {
+        const name = el.dataset.name || '';
+        const cycles = el.dataset.cycles || '';
+        const entryPrice = Number(el.dataset.entryPrice || 9999);
+        const lineText = el.dataset.line || '';
+
+        const okQ = !q || name.includes(q);
+        const okCycle = !cycle || cycles.includes(cycle);
+        const okBudget = !budget || entryPrice <= budget;
+        const okLine = !line || lineText.includes(line);
+        return okQ && okCycle && okBudget && okLine;
+      }
+
+      function applyFilter() {
+        const q = (searchEl?.value || '').trim().toLowerCase();
+        const cycle = cycleEl?.value || '';
+        const budget = budgetEl?.value ? Number(budgetEl.value) : null;
+        const line = lineEl?.value || '';
+        let visible = 0;
+
+        rows.forEach((tr) => {
+          const show = matches(tr, q, cycle, budget, line);
+          tr.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+
+        cards.forEach((card) => {
+          const show = matches(card, q, cycle, budget, line);
+          card.style.display = show ? '' : 'none';
+        });
+
+        if (countEl) {
+          countEl.innerHTML =
+            '当前匹配 <strong>' +
+            visible +
+            '</strong> / ' +
+            rows.length +
+            ' 家机场品牌档案（资料基准：2026-11-28；最高月流量对应高阶档位，非最低入门价套餐）。';
+        }
+      }
+
+      [searchEl, cycleEl, budgetEl, lineEl].forEach((el) => {
+        if (!el) return;
+        el.addEventListener('input', applyFilter);
+        el.addEventListener('change', applyFilter);
+      });
+    });
+  })();
+</script>

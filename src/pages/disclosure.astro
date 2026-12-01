@@ -1,0 +1,25 @@
+---
+import GazetteLayout from '../layouts/GazetteLayout.astro';
+---
+
+<GazetteLayout
+  title="商业推广披露（Affiliate Disclosure）｜机场推荐 2027 - 机场推荐"
+  description="机场推荐2027商业推广披露声明：说明指定推广链接的佣金属性、rel=sponsored nofollow标识及广告与编辑评选隔离规则。"
+  canonicalPath="/disclosure/"
+  breadcrumbs={[{ name: '商业推广披露', href: '/disclosure/' }]}
+>
+  <section class="gazette-card" style="border-top:4px solid var(--primary);">
+    <span class="gazette-section-header__kicker">透明披露 · 符合搜索引擎规范</span>
+    <h1>商业推广披露（Affiliate Disclosure）</h1>
+    <p>
+      为维持 <strong>机场推荐 2027（jichangtz.blog）</strong> 的档案更新与服务器运营，本站各品牌页面及对比表格中的“推广入口”链接均使用了对应档案指定的推广链接（<code>affiliate_url</code>），当访问者通过这些链接前往第三方服务商完成注册或购买时，本站可能会获得一定比例的推广佣金，但不会增加用户的额外购买成本。
+    </p>
+    <h2>本站对商业推广链接的四项硬性规范</h2>
+    <ol>
+      <li><strong>HTML 关系属性规范：</strong>全站所有商业推广外链统一添加 <code>rel="sponsored nofollow noopener noreferrer"</code> 属性，明确向 Bing 等搜索引擎声明其付费/返佣性质。</li>
+      <li><strong>品牌一一对应，禁止混用：</strong>34 家品牌严格绑定各自专属的 <code>affiliate_url</code> 及大小写敏感邀请码，绝不跨品牌替换或篡改参数。</li>
+      <li><strong>不冒充官方认证主站：</strong>本站仅标示其为“指定推广入口”，不等同于该品牌唯一经过工商主体核验的官方域名。</li>
+      <li><strong>佣金不影响榜单与评价：</strong>推广返佣金额高低不作为七维评估或五大分类排行榜的排序依据，商业关系亦不影响本站如实披露各品牌的价格冲突、退款限制或测速证据不足。</li>
+    </ol>
+  </section>
+</GazetteLayout>

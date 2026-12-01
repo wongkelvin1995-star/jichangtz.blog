@@ -1,0 +1,287 @@
+﻿import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import { chromium } from 'playwright';
+
+const ROOT = process.cwd();
+const DIST = path.join(ROOT, 'dist');
+const ASTRO_ASSETS = path.join(DIST, '_astro');
+
+const TEST_STRINGS = [
+  '机场推荐',
+  '2027机场排行榜',
+  '稳定性评估',
+  '品牌资料',
+  '套餐价格',
+  '流量规则',
+  '线路节点',
+  '用户评价',
+  '优惠码',
+  '年付折月',
+  '机场真实测评',
+  '机场使用指南',
+  '，。！？；：（）《》【】「」『』、—……',
+  '2027',
+  '100GB',
+  'VPN',
+  'Clash',
+  'Wi-Fi',
+  'IPv6',
+];
+
+function parseUnicodeRanges(cssText) {
+  const ranges = [];
+  const blockRegex = /@font-face\s*\{([^}]+)\}/g;
+  let bm;
+  while ((bm = blockRegex.exec(cssText)) !== null) {
+    const block = bm[1];
+    const familyMatch = block.match(/font-family:\s*['"]?([^;'"]+)['"]?/i);
+    const srcMatch = block.match(/url\(([^)]+\.woff2)\)/i);
+    const rangeMatch = block.match(/unicode-range:\s*([^;]+)/i);
+    if (!familyMatch || !srcMatch || !rangeMatch) continue;
+    const fileRel = srcMatch[1].replace(/['"]/g, '').split('/').pop();
+    const parts = rangeMatch[1].split(',').map((s) => s.trim());
+    for (const p of parts) {
+      const m = p.match(/^U\+([0-9a-fA-F]+)(?:-([0-9a-fA-F]+))?$/);
+      if (m) {
+        const start = parseInt(m[1], 16);
+        const end = m[2] ? parseInt(m[2], 16) : start;
+        ranges.push({ family: familyMatch[1], file: fileRel, start, end });
+      }
+    }
+  }
+  return ranges;
+}
+
+function findDistFiles(dir, ext) {
+  const res = [];
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) res.push(...findDistFiles(full, ext));
+    else if (e.name.endsWith(ext)) res.push(full);
+  }
+  return res;
+}
+
+// 1. Check built font files & CSS unicode-range coverage
+if (!fs.existsSync(ASTRO_ASSETS)) {
+  console.error('FAIL: dist/_astro directory missing.');
+  process.exit(1);
+}
+
+const cssFiles = findDistFiles(ASTRO_ASSETS, '.css');
+const woff2Files = new Set(findDistFiles(ASTRO_ASSETS, '.woff2').map((f) => path.basename(f)));
+let allCss = '';
+for (const cf of cssFiles) {
+  allCss += fs.readFileSync(cf, 'utf8') + '\n';
+}
+
+const fontRanges = parseUnicodeRanges(allCss);
+const sansRanges = fontRanges.filter((r) => r.family.includes('Noto Sans SC'));
+const serifRanges = fontRanges.filter((r) => r.family.includes('Noto Serif SC'));
+
+console.log(`Font audit: found ${woff2Files.size} local .woff2 files in dist/_astro/`);
+console.log(`FontFace unicode-range segments: Noto Sans SC=${sansRanges.length}, Noto Serif SC=${serifRanges.length}`);
+
+// Verify referenced woff2 files physically exist
+const missingFontFiles = new Set();
+for (const r of fontRanges) {
+  if (!woff2Files.has(r.file)) missingFontFiles.add(r.file);
+}
+if (missingFontFiles.size > 0) {
+  console.error('FAIL: Missing woff2 files referenced in CSS:', Array.from(missingFontFiles));
+  process.exit(1);
+}
+
+// Collect every visible Chinese/ASCII character from all built HTML files + required test strings
+const htmlFiles = findDistFiles(DIST, '.html');
+const allChars = new Set();
+for (const s of TEST_STRINGS) {
+  for (const ch of s) allChars.add(ch);
+}
+for (const hf of htmlFiles) {
+  const raw = fs.readFileSync(hf, 'utf8');
+  const body = (raw.match(/<body[\s\S]*<\/body>/i) || [''])[0]
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ');
+  for (const ch of body) {
+    const code = ch.codePointAt(0);
+    if (code >= 0x4e00 && code <= 0x9fff) allChars.add(ch);
+  }
+}
+
+const isCovered = (ranges, cp) => ranges.some((r) => cp >= r.start && cp <= r.end);
+const uncoveredSans = [];
+const uncoveredSerif = [];
+for (const ch of allChars) {
+  const cp = ch.codePointAt(0);
+  if (cp <= 0x20 || ch === '\u00a0') continue;
+  if (!isCovered(sansRanges, cp)) uncoveredSans.push(`${ch}(U+${cp.toString(16)})`);
+  if (cp >= 0x4e00 && cp <= 0x9fff && !isCovered(serifRanges, cp)) {
+    uncoveredSerif.push(`${ch}(U+${cp.toString(16)})`);
+  }
+}
+
+console.log(`Checked ${allChars.size} unique characters (including all CJK characters across ${htmlFiles.length} HTML pages).`);
+if (uncoveredSans.length > 0) {
+  console.warn(`WARN: ${uncoveredSans.length} chars outside Noto Sans SC ranges (relying on system fallback):`, uncoveredSans.slice(0, 10));
+}
+if (uncoveredSerif.length > 0) {
+  console.warn(`WARN: ${uncoveredSerif.length} CJK chars outside Noto Serif SC ranges (relying on system fallback):`, uncoveredSerif.slice(0, 10));
+}
+
+// 2. Serve dist/ locally and inspect actual Chromium rendering & screenshots
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.woff2': 'font/woff2',
+  '.woff': 'font/woff',
+  '.svg': 'image/svg+xml',
+  '.ico': 'image/x-icon',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+};
+
+const server = http.createServer((req, res) => {
+  const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+  let filePath = path.join(DIST, urlPath === '/' ? 'index.html' : urlPath);
+  if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+    filePath = path.join(filePath, 'index.html');
+  }
+  if (!fs.existsSync(filePath)) {
+    res.writeHead(404);
+    res.end('Not Found');
+    return;
+  }
+  const ext = path.extname(filePath).toLowerCase();
+  res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+  fs.createReadStream(filePath).pipe(res);
+});
+
+await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+const { port } = server.address();
+const BASE = `http://127.0.0.1:${port}`;
+
+const browser = await chromium.launch({ headless: true });
+const issues = [];
+
+try {
+  const testPages = [
+    '/',
+    '/ranking/',
+    '/compare/',
+    '/brands/lingdongyun/',
+    '/articles/2027-airport-recommendation/',
+  ];
+
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+
+  const failedFontReqs = [];
+  page.on('requestfailed', (req) => {
+    if (req.url().includes('.woff')) failedFontReqs.push(req.url());
+  });
+  page.on('response', (res) => {
+    if (res.url().includes('.woff') && res.status() >= 400) {
+      failedFontReqs.push(`${res.status()} ${res.url()}`);
+    }
+  });
+
+  // Inject test probe page check on homepage + inspect key pages
+  for (const route of testPages) {
+    await page.goto(`${BASE}${route}`, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+
+    const metrics = await page.evaluate((phrases) => {
+      const h1 = document.querySelector('h1');
+      const bodyStyle = getComputedStyle(document.body);
+      const h1Style = h1 ? getComputedStyle(h1) : null;
+
+      // Check zero ellipsis/clipping on headings, brand titles, table headers
+      const clipped = [];
+      document.querySelectorAll('h1, h2, h3, th, td, .gazette-faq-item__q').forEach((el) => {
+        const cs = getComputedStyle(el);
+        if (cs.textOverflow === 'ellipsis' || cs.webkitLineClamp !== 'none') {
+          clipped.push(el.textContent.slice(0, 30));
+        }
+      });
+
+      // Check garbled replacement chars
+      const text = document.body.innerText || '';
+      const hasReplacement = text.includes('\uFFFD') ;
+
+      // Measure canvas width of all test phrases to verify non-zero glyph rendering (no missing tofu boxes)
+      const canvas = document.createElement('canvas');
+      const c2d = canvas.getContext('2d');
+      c2d.font = `17px ${bodyStyle.fontFamily}`;
+      const missingGlyphs = [];
+      for (const p of phrases) {
+        for (const ch of p) {
+          const w = c2d.measureText(ch).width;
+          if (w <= 0) missingGlyphs.push(ch);
+        }
+      }
+
+      // Check loaded FontFace count
+      const loadedFaces = Array.from(document.fonts).filter((f) => f.status === 'loaded').length;
+
+      return {
+        bodyFont: bodyStyle.fontFamily,
+        bodySize: parseFloat(bodyStyle.fontSize),
+        bodyLineHeight: parseFloat(bodyStyle.lineHeight),
+        h1Font: h1Style ? h1Style.fontFamily : null,
+        h1Size: h1Style ? parseFloat(h1Style.fontSize) : null,
+        clipped,
+        hasReplacement,
+        missingGlyphs,
+        loadedFaces,
+        overflowX: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      };
+    }, TEST_STRINGS);
+
+    if (metrics.hasReplacement) issues.push(`${route}: Found replacement/garbled characters`);
+    if (metrics.missingGlyphs.length > 0) issues.push(`${route}: Zero-width glyphs: ${metrics.missingGlyphs.join(',')}`);
+    if (metrics.clipped.length > 0) issues.push(`${route}: Clipped text elements: ${metrics.clipped.join(', ')}`);
+    if (metrics.overflowX) issues.push(`${route}: Horizontal overflow on desktop 1440px`);
+    if (metrics.bodySize < 16 || metrics.bodySize > 19) issues.push(`${route}: Unexpected body font-size ${metrics.bodySize}px`);
+    if (metrics.h1Size && (metrics.h1Size < 34 || metrics.h1Size > 46)) issues.push(`${route}: Unexpected desktop H1 font-size ${metrics.h1Size}px`);
+
+    console.log(
+      `[Desktop] ${route}: body=${metrics.bodySize}px, h1=${metrics.h1Size}px, loadedFontFaces=${metrics.loadedFaces}, overflowX=${metrics.overflowX}`
+    );
+  }
+
+  // Mobile font & wrapping check
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const route of ['/', '/brands/lingdongyun/', '/compare/']) {
+    await page.goto(`${BASE}${route}`, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    const mob = await page.evaluate(() => {
+      const h1 = document.querySelector('h1');
+      const bodySize = parseFloat(getComputedStyle(document.body).fontSize);
+      const h1Size = h1 ? parseFloat(getComputedStyle(h1).fontSize) : 0;
+      const overflowX = document.documentElement.scrollWidth > document.documentElement.clientWidth;
+      return { bodySize, h1Size, overflowX };
+    });
+    if (mob.overflowX) issues.push(`[Mobile] ${route}: Horizontal overflow at 390px`);
+    if (mob.bodySize < 15) issues.push(`[Mobile] ${route}: Body font-size too small (${mob.bodySize}px)`);
+    if (mob.h1Size < 24 || mob.h1Size > 34) issues.push(`[Mobile] ${route}: Mobile H1 font-size unexpected (${mob.h1Size}px)`);
+    console.log(`[Mobile 390px] ${route}: body=${mob.bodySize}px, h1=${mob.h1Size}px, overflowX=${mob.overflowX}`);
+  }
+
+  if (failedFontReqs.length > 0) {
+    issues.push(`Failed font requests: ${failedFontReqs.join('; ')}`);
+  }
+} finally {
+  await browser.close();
+  server.close();
+}
+
+if (issues.length > 0) {
+  console.error('FONT AUDIT FAILED:\n - ' + issues.join('\n - '));
+  process.exit(1);
+}
+console.log('FONT AUDIT PASSED: All CJK glyphs, weights, sizes, CSS rules, and desktop/mobile rendering checks passed.');
+

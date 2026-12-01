@@ -1,0 +1,110 @@
+---
+import AffiliateLink from './AffiliateLink.astro';
+
+interface RankItem {
+  rank: number;
+  brandId: string;
+  brandName: string;
+  brandNameEn: string;
+  url: string;
+  affiliateUrl: string;
+  updatedAt: string;
+  reviewStatus: string;
+  docCompleteness: string;
+  evidenceStatus: string;
+  entryMonthlyDisplay: string;
+  entryAnnualDisplay: string;
+  minCostPerGbDisplay: string;
+  maxMonthlyQuotaGb: number | null;
+  lineSummary: string;
+  nodeSummary: string;
+  reason: string;
+  limitation: string;
+  scenarioFit: string;
+}
+
+interface RankingData {
+  id: string;
+  title: string;
+  url: string;
+  updatedAt: string;
+  basis: string;
+  method: string;
+  items: RankItem[];
+}
+
+interface Props {
+  ranking: RankingData;
+  limit?: number;
+}
+
+const { ranking, limit } = Astro.props;
+const displayItems = limit ? ranking.items.slice(0, limit) : ranking.items;
+---
+
+<section class="gazette-card" aria-labelledby={`heading-${ranking.id}`}>
+  <div class="gazette-section-header">
+    <div>
+      <span class="gazette-section-header__kicker">排行榜榜单 · 更新日期 {ranking.updatedAt}</span>
+      <h2 id={`heading-${ranking.id}`}>{ranking.title}</h2>
+    </div>
+    <a href="/methodology/" class="gazette-section-header__more">查看七维评选方法 →</a>
+  </div>
+
+  <div class="gazette-disclosure-bar">
+    <p style="margin-bottom:6px;"><strong>评选依据：</strong>{ranking.basis}</p>
+    <p style="margin-bottom:0;"><strong>评估与准入方法：</strong>{ranking.method}</p>
+  </div>
+
+  <div style="display:flex; flex-direction:column; gap:16px;">
+    {displayItems.map((item) => (
+      <article class="gazette-brand-box">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <div>
+            <span class="gazette-badge gazette-badge--primary">第 {String(item.rank).padStart(2, '0')} 位</span>
+            <span class="gazette-badge" style="margin-left:6px;">{item.reviewStatus}</span>
+            <h3 style="margin-top:8px; margin-bottom:4px;">
+              <a href={item.url} style="text-decoration:none; color:var(--text-main);">
+                {item.brandName}（{item.brandNameEn}）
+              </a>
+            </h3>
+            <div class="gazette-meta">
+              资料完整度：{item.docCompleteness} · 证据状态：{item.evidenceStatus}
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <a href={item.url} class="gazette-btn gazette-btn--outline gazette-btn--sm">阅读完整档案</a>
+            <AffiliateLink href={item.affiliateUrl} brandName={item.brandName} label="推广入口" className="gazette-btn gazette-btn--sm" />
+          </div>
+        </div>
+
+        <div class="gazette-grid-2" style="gap:10px; background:var(--surface); border:1px solid var(--border); padding:12px 14px; font-size:14px;">
+          <div><strong>历史入门月付：</strong>{item.entryMonthlyDisplay}</div>
+          <div><strong>年付折月参考：</strong>{item.entryAnnualDisplay}</div>
+          <div><strong>线路资料：</strong>{item.lineSummary}</div>
+          <div><strong>节点覆盖线索：</strong>{item.nodeSummary}</div>
+        </div>
+
+        {item.brandId === 'lingdongyun' && (
+          <div style="background: rgba(132, 44, 59, 0.05); border: 1px solid rgba(132, 44, 59, 0.2); padding: 8px 12px; margin: 10px 0; font-size: 0.85rem; border-radius: 2px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
+              <span>
+                <strong style="color:var(--primary);">网络性能摘要（2026-11-29 官方客户端记录）：</strong>
+                <span>60 个历史记录节点</span> · <span>5 个覆盖地区</span> · <span>最低显示延迟 10ms</span> · <span>平均显示延迟 41.8ms</span>
+              </span>
+              <a href="/brands/lingdongyun/#network-performance" style="color: var(--primary); font-weight: bold; text-decoration: underline;">
+                查看完整节点测速报告 →
+              </a>
+            </div>
+          </div>
+        )}
+
+        <div style="font-size:15px; line-height:1.75;">
+          <p style="margin-bottom:6px;"><strong>推荐理由：</strong>{item.reason}</p>
+          <p style="margin-bottom:6px;"><strong>不足之处与核对提示：</strong>{item.limitation}</p>
+          <p style="margin-bottom:0;" class="gazette-meta"><strong>主要适用需求：</strong>{item.scenarioFit} · 档案更新：{item.updatedAt}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

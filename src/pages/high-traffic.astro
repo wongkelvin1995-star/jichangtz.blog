@@ -1,0 +1,22 @@
+---
+import GazetteLayout from '../layouts/GazetteLayout.astro';
+import RankingBlock from '../components/RankingBlock.astro';
+import evaluation from '../data/evaluation.json';
+---
+
+<GazetteLayout
+  title="2027大流量机场推荐｜700GB-2000GB月度容量套餐对比 - 机场推荐"
+  description="聚焦2027大流量机场推荐：对比700GB至2000GB月额度套餐的整期价格、边际每GB成本、流量倍率说明与按次重置包规则。"
+  canonicalPath="/high-traffic/"
+  breadcrumbs={[{ name: '大流量推荐', href: '/high-traffic/' }]}
+>
+  <section class="gazette-card" style="border-top:4px solid var(--primary);">
+    <span class="gazette-section-header__kicker">高容量需求专题 · 700GB–2000GB/月</span>
+    <h1>2027 大流量机场推荐与容量成本对比</h1>
+    <p>
+      如果你每月需要处理云端素材同步、4K 流媒体观影、大模型权重下载或家庭多终端共用，100GB–150GB 入门档很快就会耗尽。筛选大流量套餐时，除了对比标称月额度与理论元/GB，还必须确认节点倍率（如 1 倍计费还是高倍率扣减）以及是否提供按次重置包。相关测算见 <a href="/articles/high-traffic-airport-guide/">《大流量机场推荐：不同流量需求如何选择》</a>。
+    </p>
+  </section>
+
+  <RankingBlock ranking={evaluation.rankings.highTraffic} />
+</GazetteLayout>

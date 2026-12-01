@@ -1,0 +1,60 @@
+export const SITE = {
+  name: '机场推荐',
+  fullTitle: '机场推荐 2027 · 经典推荐报刊旗舰',
+  themeName: 'Classic Recommendation Gazette PRO',
+  domain: 'https://jichangtz.blog',
+  year: '2027',
+  edition: '2027 年度档案版 · 第 01 卷 · 资料基准 2026-11-28',
+  announcement: '全站基于 34 家机场独立档案与 491 条历史报价整理；价格仅供参考，不以历史报价代替当期结算，商业推广入口均已标示。',
+  email: 'editorial@jichangtz.blog',
+  updatedAt: '2026-11-30',
+  archiveDate: '2026-11-28',
+  indexNowKey: '7b4e9a2c8d1f4e6a9b3c5d7e8f0a1b2c',
+};
+
+export const TOP_NAV = [
+  { label: '首页', href: '/' },
+  { label: '机场排行榜', href: '/ranking/' },
+  { label: '综合推荐', href: '/best-airports/' },
+  { label: '稳定推荐', href: '/stable/' },
+  { label: '性价比推荐', href: '/value/' },
+  { label: '机场测评', href: '/reviews/' },
+  { label: '品牌比较', href: '/compare/' },
+  { label: '选购指南', href: '/articles/' },
+  { label: '关于本站', href: '/about/' },
+];
+
+export const FOOTER_LINKS = {
+  columns: [
+    { label: '年度排行榜', href: '/ranking/' },
+    { label: '综合推荐', href: '/best-airports/' },
+    { label: '稳定机场推荐', href: '/stable/' },
+    { label: '高性价比推荐', href: '/value/' },
+    { label: '便宜机场推荐', href: '/budget/' },
+    { label: '高速机场推荐', href: '/high-speed/' },
+  ],
+  guides: [
+    { label: '品牌横向比较', href: '/compare/' },
+    { label: '34家品牌目录', href: '/brands/' },
+    { label: '机场测评专题', href: '/reviews/' },
+    { label: '新手入门推荐', href: '/beginners/' },
+    { label: '大流量需求推荐', href: '/high-traffic/' },
+    { label: '游戏/视频/AI场景', href: '/gaming/' },
+  ],
+  trust: [
+    { label: '关于本站', href: '/about/' },
+    { label: '评选方法', href: '/methodology/' },
+    { label: '编辑原则', href: '/editorial-policy/' },
+    { label: '商业推广披露', href: '/disclosure/' },
+    { label: '内容纠错', href: '/corrections/' },
+    { label: '隐私政策', href: '/privacy/' },
+    { label: '使用条款', href: '/terms/' },
+    { label: '更新日志', href: '/updates/' },
+  ],
+};
+
+export function canonicalUrl(pathStr: string): string {
+  const clean = pathStr.startsWith('/') ? pathStr : `/${pathStr}`;
+  const withSlash = clean.endsWith('/') ? clean : `${clean}/`;
+  return `${SITE.domain}${withSlash}`;
+}

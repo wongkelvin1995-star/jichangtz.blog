@@ -1,0 +1,63 @@
+---
+import GazetteLayout from '../layouts/GazetteLayout.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import airports from '../data/airports.json';
+
+const lineBrands = airports.filter(
+  (b) => b.lineInfo.summary.includes('IEPL') || b.lineInfo.summary.includes('IPLC') || b.lineInfo.summary.includes('专线')
+);
+---
+
+<GazetteLayout
+  title="2027高速机场推荐｜IEPL/IPLC专线描述、延迟与带宽判断 - 机场推荐"
+  description="汇总34家机场中资料提及IEPL、IPLC或专线描述的品牌清单，厘清专线宣传与真实延迟、抖动、吞吐速率的关系，避免被单张测速截图误导。"
+  canonicalPath="/high-speed/"
+  breadcrumbs={[{ name: '高速机场', href: '/high-speed/' }]}
+>
+  <section class="gazette-card" style="border-top:4px solid var(--primary);">
+    <span class="gazette-section-header__kicker">高速带宽与专线架构专题</span>
+    <h1>2027 高速机场推荐：线路标识与吞吐判断标准</h1>
+    <p>
+      在机场行业宣传中，IEPL、IPLC、BGP 与“不限速”几乎随处可见。但从技术核查角度来看，宣传文字不等于物理链路审计，也不保证所有节点在晚高峰均能跑满本地千兆宽带。下表梳理档案中明确记录有专线或高速架构描述的品牌，以及对应历史测试线索状态。
+    </p>
+    <p class="gazette-meta">深度阅读：<a href="/articles/high-speed-airport-guide/">《高速机场推荐：线路、延迟和带宽如何判断》</a></p>
+  </section>
+
+  <section class="gazette-card">
+    <div class="gazette-section-header">
+      <div>
+        <span class="gazette-section-header__kicker">资料含专线/IEPL/IPLC描述 · 共 {lineBrands.length} 家</span>
+        <h2>专线与传输架构资料整理表</h2>
+      </div>
+    </div>
+    <div class="gazette-table-wrap">
+      <table class="gazette-table">
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>线路资料转述</th>
+            <th>协议线索</th>
+            <th>历史测速证据状态</th>
+            <th>入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {lineBrands.map((b) => (
+            <tr>
+              <td><strong><a href={b.url}>{b.brandName}</a></strong></td>
+              <td>{b.lineInfo.summary}</td>
+              <td>{b.protoInfo.summary}</td>
+              <td>{b.testInfo.evidenceLevel}</td>
+              <td>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  <a href={b.url} class="gazette-btn gazette-btn--outline gazette-btn--sm">档案</a>
+                  <AffiliateLink href={b.affiliateUrl} brandName={b.brandName} label="推广入口" className="gazette-btn gazette-btn--sm" />
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</GazetteLayout>

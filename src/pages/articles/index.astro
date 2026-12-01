@@ -1,0 +1,265 @@
+---
+import GazetteLayout from '../../layouts/GazetteLayout.astro';
+import { getAllArticles } from '../../lib/articles';
+import { canonicalUrl } from '../../lib/site';
+
+const articles = getAllArticles();
+
+const PRIORITY_9_BRANDS = [
+  {
+    rank: 1,
+    name: '灵动云',
+    url: '/brands/lingdongyun/',
+    summary:
+      '灵动云适合希望在价格、流量梯度与节点资料之间取得平衡的用户，品牌信息结构较完整，适合做综合比较与长期观察。',
+  },
+  {
+    rank: 2,
+    name: '暮光加速',
+    url: '/brands/twilight/',
+    summary:
+      '暮光加速适合关注月付门槛、多档容量与周期价格差异的用户，比较适合预算明确、希望控制成本的人群。',
+  },
+  {
+    rank: 3,
+    name: '微风网络',
+    url: '/brands/breezenet/',
+    summary:
+      '微风网络适合低门槛起步与较大流量需求用户，适合重视价格与容量组合、希望快速筛选套餐的人群。',
+  },
+  {
+    rank: 4,
+    name: '飞猫云',
+    url: '/brands/flycat/',
+    summary:
+      '飞猫云适合偏好结构直观、流量分层明确的用户，适合希望快速选定基础套餐与中等容量方案的人。',
+  },
+  {
+    rank: 5,
+    name: '大佬云',
+    url: '/brands/dalaoyun/',
+    summary:
+      '大佬云更适合看重容量成本平衡与长期使用成本的用户，适合作为追求实用型套餐的比较对象。',
+  },
+  {
+    rank: 6,
+    name: 'FLYV',
+    url: '/brands/flyv/',
+    summary:
+      'FLYV 适合希望在标准订阅结构中寻找常规方案的用户，适合作为中价位区间的基础对比品牌。',
+  },
+  {
+    rank: 7,
+    name: '浪网',
+    url: '/brands/wavenet/',
+    summary:
+      '浪网适合关注价格与容量平衡关系的人群，整体便于快速做品牌横向比较，适合作为综合筛选候选项。',
+  },
+  {
+    rank: 8,
+    name: '隐形人',
+    url: '/brands/invisible/',
+    summary:
+      '隐形人适合希望兼顾稳定订阅逻辑与基础容量方案的用户，适合偏稳健型需求的人群。',
+  },
+  {
+    rank: 9,
+    name: '梯子云',
+    url: '/brands/laddercloud/',
+    summary:
+      '梯子云适合预算敏感型用户参考，适合作为低门槛与基础年付方案的比较品牌。',
+  },
+];
+
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '2027 机场选购指南与深度测评文章目录',
+  url: canonicalUrl('/articles/'),
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: articles.length,
+    itemListElement: articles.map((a, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: a.title,
+      url: canonicalUrl(a.url),
+    })),
+  },
+};
+---
+
+<GazetteLayout
+  title="2027机场选购指南与原创深度测评文章目录（15篇） - 机场推荐"
+  description="机场推荐2027第一阶段15篇原创专题文章总目录：覆盖机场选择方法、排行榜标准、稳定性测试、每GB成本测算、晚高峰判断、测速真伪识别及购买避坑清单。"
+  canonicalPath="/articles/"
+  breadcrumbs={[{ name: '选购指南', href: '/articles/' }]}
+  jsonLd={[collectionSchema]}
+>
+  <section class="gazette-card" style="border-top:4px solid var(--primary);">
+    <span class="gazette-section-header__kicker">第一阶段原创专栏 · 共 {articles.length} 篇</span>
+    <h1>2027 机场选购指南与深度测评文章目录</h1>
+    <div class="art-intro">
+      <p>
+        本专栏围绕 2027 年机场选择、价格核算、套餐结构、稳定性判断、节点测速线索、客户端使用与不同需求场景展开系统整理。
+      </p>
+      <p>
+        对于希望在众多机场品牌中快速找到合适方案的用户，本站重点推荐灵动云、暮光加速、微风网络、飞猫云、大佬云、FLYV、浪网、隐形人与梯子云 9 家重点品牌，并结合价格结构、流量梯度、资料完整度与历史测试线索进行持续梳理。
+      </p>
+      <p style="margin-bottom: 0;">
+        这些品牌之所以被重点推荐，主要因为它们在套餐结构清晰度、用户选择空间、基础价格门槛、流量组合、客户端路径或历史节点资料方面，具备更适合用户做横向比较与实际决策的参考价值。
+      </p>
+    </div>
+  </section>
+
+  <!-- 本栏优先关注的 9 家重点机场 -->
+  <section class="gazette-card" style="margin-bottom: 28px;">
+    <div class="gazette-section-header">
+      <div>
+        <span class="gazette-section-header__kicker">重点关注序列 · PRIORITY 9 BRANDS</span>
+        <h2 style="font-size: 1.35rem; margin: 4px 0 0 0;">本栏优先关注的 9 家重点机场</h2>
+      </div>
+      <a href="/compare/" class="gazette-btn gazette-btn--outline gazette-btn--sm">横向参数对比 →</a>
+    </div>
+
+    <div class="p9-grid">
+      {PRIORITY_9_BRANDS.map((b) => (
+        <article class={`p9-card ${b.rank === 1 ? 'p9-card--top1' : ''}`}>
+          <div class="p9-card__head">
+            <span class={`p9-rank ${b.rank <= 3 ? 'p9-rank--top' : ''}`}>
+              #{String(b.rank).padStart(2, '0')}
+            </span>
+            <h3 class="p9-brand">
+              <a href={b.url}>{b.name}</a>
+            </h3>
+          </div>
+          <p class="p9-summary">{b.summary}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 文章目录卡片列表 -->
+  <section class="gazette-card">
+    <div class="gazette-section-header">
+      <div>
+        <span class="gazette-section-header__kicker">深度专题目录 · ALL {articles.length} GUIDES</span>
+        <h2 style="font-size: 1.35rem; margin: 4px 0 0 0;">全部 {articles.length} 篇原创选购指南</h2>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      {articles.map((art) => (
+        <article class="gazette-cover" style="margin-bottom:0;">
+          <div class="gazette-cover__issue">
+            第 {String(art.order).padStart(2, '0')} 篇 · {art.category} · 发布日期：{art.publishedAt} · 约 {art.charCount} 字
+          </div>
+          <h3 class="gazette-cover__title" style="font-size:21px; margin-bottom:8px;">
+            <a href={art.url}>{art.title}</a>
+          </h3>
+          <p style="font-size:15px; line-height:1.8; margin-bottom:10px;">{art.summary}</p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center;">
+            <span class="gazette-meta"><strong>条件说明：</strong>{art.testCondition}</span>
+            <a href={art.url} class="gazette-btn gazette-btn--outline gazette-btn--sm">阅读全文 →</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</GazetteLayout>
+
+<style>
+  .art-intro p {
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: var(--text-main);
+    margin: 0 0 12px 0;
+  }
+
+  .p9-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .p9-card {
+    background: #FFF;
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--primary);
+    border-radius: 2px;
+    padding: 14px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .p9-card--top1 {
+    background: #FFFDF8;
+    border-top-color: #D4AF37;
+  }
+
+  .p9-card__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .p9-rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    height: 22px;
+    padding: 0 6px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    border-radius: 2px;
+    color: var(--text-main);
+    background: #F3EFE7;
+    border: 1px solid #DDD6C9;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .p9-rank--top {
+    color: #FFF;
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+
+  .p9-brand {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .p9-brand a {
+    color: var(--text-main);
+    text-decoration: none;
+  }
+
+  .p9-brand a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+
+  .p9-summary {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 900px) {
+    .p9-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .p9-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,593 @@
+---
+import GazetteLayout from '../layouts/GazetteLayout.astro';
+import airports from '../data/airports.json';
+import { getAllArticles } from '../lib/articles';
+
+const articles = getAllArticles().filter((a) => [2, 3, 7, 8, 12, 13].includes(a.order));
+
+interface AuditRow {
+  rankLabel: string;
+  brandId: string;
+  brandName: string;
+  brandSub?: string;
+  url: string;
+  badgeText: string;
+  badgeNote: string;
+  badgeTone: 'primary' | 'verified' | 'neutral' | 'warn';
+  evidenceTitle: string;
+  image?: string;
+  imageCaption?: string;
+  speedSummary: string;
+  latencySummary: string;
+}
+
+const byId = new Map(airports.map((a) => [a.brandId, a]));
+
+// 固定前 9 位顺序：灵动云、暮光、微风、飞猫、大佬、FLYV、浪网、隐形人、梯子
+const TOP9_OVERRIDES: Record<string, Partial<AuditRow>> = {
+  lingdongyun: {
+    badgeText: '分地区历史实测',
+    badgeNote: '含60节点与宽带',
+    badgeTone: 'primary',
+    evidenceTitle: '具备官方客户端60节点延迟档案与分地区宽带历史测速（非本站实时测速）',
+    image: '/images/tests/lingdongyun/lingdongyun-full-report-light.png',
+    imageCaption: '灵动云 · 全球节点与宽带性能实测汇总报告（历史记录）',
+    speedSummary:
+      '2026-10-23广州天河公开下午记录：香港24.10Mbps、日本24.92Mbps、美国18.25Mbps、新加坡18.14Mbps；另含2026-10-28/31联通宽带Cloudflare四组测速（香港10.8/16.0Mbps、新加坡13.2/18.7Mbps、美国7.07/9.06Mbps）。',
+    latencySummary:
+      '2026-11-29官方客户端60节点档案：最低10ms、平均41.8ms（新加坡10–18ms、香港26–29ms、台湾34–39ms、日本46–52ms、美国96–103ms）。',
+  },
+  twilight: {
+    badgeText: '快照重合存疑',
+    badgeNote: '不予采信',
+    badgeTone: 'warn',
+    evidenceTitle: '外部快照存在跨品牌重合疑点（不采信为有效测速）',
+    speedSummary:
+      '外部测评所列节点快照与其他品牌重合，本站按严谨编辑原则不予采信为该品牌性能证据。',
+    latencySummary:
+      '因历史外部快照归属存疑，暂不引用延迟数值，建议首月小额自测本地运营商表现。',
+  },
+  breezenet: {
+    badgeText: '第三方单点快照',
+    badgeNote: '非本站独立复测',
+    badgeTone: 'neutral',
+    evidenceTitle: '存在第三方公开单点快照线索（非本站独立复测）',
+    image: '/images/tests/brands/breezenet-speedtest.webp',
+    imageCaption: '微风网络 · 历史测速快照存档（历史第三方单次快照）',
+    speedSummary:
+      '2026-07-19 18:38 外部50节点试验快照，香港 TLS RTT 97–115ms，台湾02无速度；附历史测速快照（不代表当前或晚高峰速率）。',
+    latencySummary:
+      '历史外部快照记载：香港 TLS RTT 97–115ms，台湾02无速度（非本轮实测，受本地运营商影响）。',
+  },
+  flycat: {
+    badgeText: '第三方单点快照',
+    badgeNote: '非本站独立复测',
+    badgeTone: 'neutral',
+    evidenceTitle: '存在第三方公开单点快照线索（非本站独立复测）',
+    image: '/images/tests/brands/flycat-speedtest.webp',
+    imageCaption: '飞猫云 · 历史测速快照存档（历史第三方单次快照）',
+    speedSummary:
+      '2026-08-11 08:52 珠海联通5Gbps外部62节点快照，香港RTT 16–26ms；附历史测速快照（并非晚间测试，不代表晚高峰速率）。',
+    latencySummary:
+      '历史外部快照记载：香港RTT 16–26ms（非本轮实测，受本地运营商影响）。',
+  },
+  dalaoyun: {
+    badgeText: '暂无独立测速',
+    badgeNote: '不编造数据',
+    badgeTone: 'warn',
+    evidenceTitle: '暂无独立测速记录（不编造速率或延迟）',
+    speedSummary:
+      '公开档案未收录可独立归属的测速数据，建议首月小额自测本地运营商表现。',
+    latencySummary:
+      '暂无可独立归属的延迟与丢包实测样本。',
+  },
+  flyv: {
+    brandName: 'FLYV',
+    brandSub: '飞V',
+    badgeText: '站长实测报告',
+    badgeNote: '2026-11-10 单次',
+    badgeTone: 'verified',
+    evidenceTitle: '2026-11-10 站长 IPCheck.ing (Cloudflare) 新加坡节点实测报告（数据未经修改）',
+    image: '/images/tests/brands/flyv-singapore-report-2026-11-10.jpg',
+    imageCaption: 'FLYV (飞V) · 新加坡节点实测报告（2026-11-10 12:09 · IPCheck.ing / Cloudflare）',
+    speedSummary:
+      '2026-11-10 12:09 IPCheck.ing (Cloudflare) 新加坡节点（AS9664）实测：下载 900.07 Mbps、上传 529.03 Mbps；ChatGPT/Claude/Gemini/YouTube 等 23 项服务全部可用（仅代表本次测试时段）。',
+    latencySummary:
+      '同次实测（新加坡 SIN）：Ping 延迟 23.9 ms、抖动 2.38 ms、下载满载延迟 35.8 ms；23 项服务连通平均延迟 30.2 ms（13–68 ms）。',
+  },
+  wavenet: {
+    badgeText: '站长实测报告',
+    badgeNote: '2026-11-10 单次',
+    badgeTone: 'verified',
+    evidenceTitle: '2026-11-10 站长 IPCheck.ing (Cloudflare) 香港节点实测报告（数据未经修改）',
+    image: '/images/tests/brands/wavenet-hongkong-report-2026-11-10.jpg',
+    imageCaption: '浪网 WaveNet · 香港节点实测报告（2026-11-10 13:31 · IPCheck.ing / Cloudflare）',
+    speedSummary:
+      '2026-11-10 13:31 IPCheck.ing (Cloudflare) 香港节点（中西区 AS32167）实测：下载 218.92 Mbps、上传 3.47 Mbps；23 项流媒体与 AI 服务全部可用，在线视频评估良好（上传偏低）。',
+    latencySummary:
+      '同次实测（香港 HKG）：Ping 延迟 112.75 ms、抖动 48.49 ms（偏高）、满载延迟 ↓79.4 ms / ↑77.6 ms；23 项服务连通平均延迟 112.5 ms（13–256 ms）。',
+  },
+  invisible: {
+    badgeText: '站长实测报告',
+    badgeNote: '2026-11-10 单次',
+    badgeTone: 'verified',
+    evidenceTitle: '2026-11-10 站长实测报告（IPCheck.ing + 隐形人客户端 60 节点实测）',
+    image: '/images/tests/brands/invisible-hongkong-report-2026-11-10.jpg',
+    imageCaption: '隐形人 · 香港03节点与60节点延迟实测报告（2026-11-10 11:43 · VLESS V3.0.0）',
+    speedSummary:
+      '2026-11-10 11:43 白银纪元（VLESS）香港03节点（AS32167）实测：下载 516.73 Mbps、上传 336.76 Mbps；23 项流媒体与 AI 全部可用，YouTube 720p@25 实测 7,128 Kbps（丢帧 1/940）。',
+    latencySummary:
+      '香港03 Ping 138.45 ms、抖动 4.19 ms；客户端 5 地区 60 节点实测：日本 43–47ms（均46ms）、台湾 60–68ms（均63ms）、香港 66–73ms（均69ms）、新加坡 76–84ms（1超时）、美国 98–106ms。',
+  },
+  laddercloud: {
+    badgeText: '快照重合存疑',
+    badgeNote: '不予采信',
+    badgeTone: 'warn',
+    evidenceTitle: '外部快照存在跨品牌重合疑点（不采信为有效测速）',
+    speedSummary:
+      '外部测评所列节点快照与其他品牌重合，本站按严谨编辑原则不予采信为该品牌性能证据。',
+    latencySummary:
+      '因历史外部快照归属存疑，暂不引用延迟数值，建议首月小额自测本地运营商表现。',
+  },
+};
+
+const TOP9_IDS = [
+  'lingdongyun',
+  'twilight',
+  'breezenet',
+  'flycat',
+  'dalaoyun',
+  'flyv',
+  'wavenet',
+  'invisible',
+  'laddercloud',
+];
+
+const otherTested = airports.filter(
+  (a) => a.testInfo.hasHistoricalTest && !TOP9_IDS.includes(a.brandId)
+);
+
+const auditRows: AuditRow[] = [
+  ...TOP9_IDS.map((id, idx) => {
+    const b = byId.get(id)!;
+    const ov = TOP9_OVERRIDES[id] || {};
+    const displayBrand = ov.brandName || b.brandName.replace(/（.*）/, '');
+    const aliasMatch = b.brandName.match(/（(.*)）/);
+    return {
+      rankLabel: `#${String(idx + 1).padStart(2, '0')}`,
+      brandId: b.brandId,
+      brandName: displayBrand,
+      brandSub: ov.brandSub || (aliasMatch ? aliasMatch[1] : undefined),
+      url: b.url,
+      badgeText: ov.badgeText || '第三方单点快照',
+      badgeNote: ov.badgeNote || '非本站独立复测',
+      badgeTone: ov.badgeTone || 'neutral',
+      evidenceTitle: ov.evidenceTitle || b.testInfo.evidenceLevel,
+      image: ov.image,
+      imageCaption: ov.imageCaption,
+      speedSummary: ov.speedSummary || b.testInfo.speedSummary,
+      latencySummary: ov.latencySummary || b.testInfo.latencySummary,
+    };
+  }),
+  ...otherTested.map((b, idx) => {
+    const displayBrand = b.brandName.replace(/（.*）/, '');
+    const aliasMatch = b.brandName.match(/（(.*)）/);
+    return {
+      rankLabel: `#${String(TOP9_IDS.length + idx + 1).padStart(2, '0')}`,
+      brandId: b.brandId,
+      brandName: displayBrand,
+      brandSub: aliasMatch ? aliasMatch[1] : undefined,
+      url: b.url,
+      badgeText: '第三方单点快照',
+      badgeNote: '非本站独立复测',
+      badgeTone: 'neutral' as const,
+      evidenceTitle: b.testInfo.evidenceLevel,
+      speedSummary: b.testInfo.speedSummary,
+      latencySummary: b.testInfo.latencySummary,
+    };
+  }),
+];
+
+const withValidEvidenceCount = auditRows.filter((r) => r.badgeTone !== 'warn').length;
+const overlapSuspectedCount = airports.filter((a) => a.testInfo.evidenceLevel.includes('重合')).length;
+---
+
+<GazetteLayout
+  title="2027机场测评｜历史测速证据分级与深度测评专题 - 机场推荐"
+  description="汇总2027机场测评方法与34家品牌历史测试证据核查结果：涵盖灵动云、暮光、微风、飞猫、大佬、FLYV、浪网、隐形人、梯子等重点品牌实测图、历史速度摘要与延迟线索。"
+  canonicalPath="/reviews/"
+  breadcrumbs={[{ name: '机场测评', href: '/reviews/' }]}
+  showSidebar={false}
+>
+  <section class="gazette-card" style="border-top:4px solid var(--primary);">
+    <span class="gazette-section-header__kicker">测评与证据审计专栏</span>
+    <h1>2027 机场测评专题：历史测试证据分级与深度报告</h1>
+    <p>
+      机场推荐 2027 编辑部坚持“不把他人测试写成自己实测，不把重合快照当作独立成绩”。在全部 34 家档案中，具备可归属历史测速、站长实测报告或 RTT 快照线索的品牌共 <strong>{withValidEvidenceCount}</strong> 家；另有 <strong>{overlapSuspectedCount}</strong> 家因外部 60 节点快照与其他品牌重合而不予采信；其余品牌当前缺少可比较的独立实测样本。
+    </p>
+  </section>
+
+  <section class="gazette-card">
+    <div class="gazette-section-header">
+      <div>
+        <span class="gazette-section-header__kicker">测评方法与方法论文章</span>
+        <h2>核心测评方法与专题报告</h2>
+      </div>
+    </div>
+    <div class="gazette-grid-2">
+      {articles.map((art) => (
+        <article class="gazette-cover">
+          <div class="gazette-cover__issue">{art.category} · {art.publishedAt}</div>
+          <h3 class="gazette-cover__title"><a href={art.url}>{art.title}</a></h3>
+          <p style="font-size:14px; margin-bottom:8px;">{art.summary}</p>
+          <div class="gazette-meta">{art.testCondition}</div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="gazette-card">
+    <div class="gazette-section-header">
+      <div>
+        <span class="gazette-section-header__kicker">证据审计台账 · 重点品牌与实测图档案</span>
+        <h2>重点品牌测速审计与历史证据台账（{auditRows.length} 家）</h2>
+      </div>
+      <div style="font-size: 13px; color: var(--text-muted);">
+        前 9 位按本站重点顺序排列 · 点击实测图可高清放大
+      </div>
+    </div>
+
+    <div class="gazette-table-wrap">
+      <table class="gazette-table review-audit-table">
+        <thead>
+          <tr>
+            <th class="col-brand">品牌</th>
+            <th class="col-level">证据等级</th>
+            <th class="col-shot center">测试图</th>
+            <th class="col-speed">历史速度记录摘要</th>
+            <th class="col-latency">历史延迟线索</th>
+          </tr>
+        </thead>
+        <tbody>
+          {auditRows.map((row) => (
+            <tr>
+              <td class="col-brand">
+                <div class="ra-brand">
+                  <div class="ra-brand-top">
+                    <span class="ra-rank">{row.rankLabel}</span>
+                    <a href={row.url} class="ra-brand-link">{row.brandName}</a>
+                  </div>
+                  {row.brandSub && <span class="ra-brand-sub">{row.brandSub}</span>}
+                </div>
+              </td>
+              <td class="col-level" title={row.evidenceTitle}>
+                <span class={`ra-badge ra-badge--${row.badgeTone}`}>{row.badgeText}</span>
+                <div class="ra-level-note">{row.badgeNote}</div>
+              </td>
+              <td class="col-shot center">
+                {row.image ? (
+                  <button
+                    type="button"
+                    class="ra-thumb-btn"
+                    data-lightbox-src={row.image}
+                    data-lightbox-caption={row.imageCaption || `${row.brandName} 实测图`}
+                    aria-label={`放大查看 ${row.brandName} 测试图`}
+                  >
+                    <img src={row.image} alt={`${row.brandName} 实测报告图`} loading="lazy" />
+                    <span class="ra-thumb-hint">点击放大</span>
+                  </button>
+                ) : (
+                  <span class="ra-no-shot">暂无实测图</span>
+                )}
+              </td>
+              <td class="col-speed">{row.speedSummary}</td>
+              <td class="col-latency">{row.latencySummary}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="gazette-meta" style="margin-bottom: 0;">
+      * 审计说明：上述测试图均为真实原始测试截图或实测报告图，未经修改；单次测试仅代表对应时间段、宽带与测速服务器的实测结果，不构成全天候或长期稳定性保证。
+    </p>
+  </section>
+
+  <!-- 高清实测图放大预览 Lightbox -->
+  <div id="ra-lightbox" class="ra-lightbox" hidden role="dialog" aria-modal="true" aria-label="测试图高清预览">
+    <div class="ra-lightbox__backdrop" data-lightbox-close></div>
+    <div class="ra-lightbox__content">
+      <div class="ra-lightbox__bar">
+        <span id="ra-lightbox-caption" class="ra-lightbox__caption"></span>
+        <button type="button" class="ra-lightbox__close" data-lightbox-close aria-label="关闭预览">✕ 关闭</button>
+      </div>
+      <div class="ra-lightbox__img-wrap">
+        <img id="ra-lightbox-img" src="" alt="测试报告高清预览" />
+      </div>
+    </div>
+  </div>
+</GazetteLayout>
+
+<style>
+  .review-audit-table {
+    width: 100%;
+    min-width: 1040px;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    line-height: 1.65;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .review-audit-table th {
+    white-space: nowrap;
+    vertical-align: middle;
+    padding: 11px 10px;
+    font-size: 13px;
+  }
+
+  .review-audit-table td {
+    vertical-align: top;
+    padding: 12px 10px;
+  }
+
+  .review-audit-table th.center,
+  .review-audit-table td.center {
+    text-align: center;
+  }
+
+  .review-audit-table .col-brand {
+    width: 120px;
+    white-space: nowrap;
+  }
+
+  .review-audit-table .col-level {
+    width: 132px;
+    white-space: nowrap;
+  }
+
+  .review-audit-table .col-shot {
+    width: 116px;
+    white-space: nowrap;
+  }
+
+  .review-audit-table .col-speed {
+    width: 39%;
+  }
+
+  .review-audit-table .col-latency {
+    width: 31%;
+  }
+
+  .ra-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ra-brand-top {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .ra-rank {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ra-brand-link {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--primary);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .ra-brand-link:hover {
+    text-decoration: underline;
+  }
+
+  .ra-brand-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    padding-left: 26px;
+    white-space: nowrap;
+  }
+
+  .ra-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .ra-badge--primary {
+    color: var(--primary);
+    background-color: #FDF5F6;
+    border: 1px solid #E5C5CB;
+  }
+
+  .ra-badge--verified {
+    color: #1B5E20;
+    background-color: #EDF7EE;
+    border: 1px solid #B7DFB9;
+  }
+
+  .ra-badge--neutral {
+    color: #2B2D42;
+    background-color: #F3EFE7;
+    border: 1px solid #DDD6C9;
+  }
+
+  .ra-badge--warn {
+    color: #7A5C1E;
+    background-color: #FFFDF5;
+    border: 1px solid #E5D4A1;
+  }
+
+  .ra-level-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    white-space: nowrap;
+  }
+
+  .ra-thumb-btn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    background: #FFF;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .ra-thumb-btn:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+  }
+
+  .ra-thumb-btn img {
+    width: 96px;
+    height: 60px;
+    object-fit: cover;
+    display: block;
+    border-radius: 2px;
+  }
+
+  .ra-thumb-hint {
+    font-size: 11px;
+    color: var(--primary);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .ra-no-shot {
+    display: inline-block;
+    padding: 4px 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+    background: #F8F6F1;
+    border: 1px dashed var(--border);
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .ra-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .ra-lightbox[hidden] {
+    display: none;
+  }
+
+  .ra-lightbox__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(20, 22, 32, 0.78);
+  }
+
+  .ra-lightbox__content {
+    position: relative;
+    z-index: 1;
+    max-width: min(1160px, 95vw);
+    max-height: 92vh;
+    background: #FFF;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+  }
+
+  .ra-lightbox__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--soft-bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ra-lightbox__caption {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  .ra-lightbox__close {
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+    background: #FFF;
+    border: 1px solid var(--primary);
+    border-radius: 2px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .ra-lightbox__img-wrap {
+    overflow: auto;
+    padding: 12px;
+    background: #141620;
+    display: flex;
+    justify-content: center;
+  }
+
+  .ra-lightbox__img-wrap img {
+    max-width: 100%;
+    max-height: 78vh;
+    width: auto;
+    height: auto;
+    display: block;
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const modal = document.getElementById('ra-lightbox');
+    const imgEl = document.getElementById('ra-lightbox-img');
+    const capEl = document.getElementById('ra-lightbox-caption');
+    if (!modal || !imgEl || !capEl) return;
+
+    document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        imgEl.src = btn.getAttribute('data-lightbox-src') || '';
+        capEl.textContent = btn.getAttribute('data-lightbox-caption') || '';
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function closeModal() {
+      modal.hidden = true;
+      imgEl.src = '';
+      document.body.style.overflow = '';
+    }
+
+    modal.querySelectorAll('[data-lightbox-close]').forEach((el) => {
+      el.addEventListener('click', closeModal);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.hidden) closeModal();
+    });
+  })();
+</script>

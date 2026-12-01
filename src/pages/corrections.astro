@@ -1,0 +1,28 @@
+---
+import GazetteLayout from '../layouts/GazetteLayout.astro';
+---
+
+<GazetteLayout
+  title="内容纠错与档案修订｜机场推荐 2027 - 机场推荐"
+  description="如发现34家机场档案存在套餐调价、优惠码失效、口径冲突或页面排版问题，请通过本页规范渠道向机场推荐2027编辑部反馈核实。"
+  canonicalPath="/corrections/"
+  breadcrumbs={[{ name: '内容纠错', href: '/corrections/' }]}
+>
+  <section class="gazette-card" style="border-top:4px solid var(--primary);">
+    <span class="gazette-section-header__kicker">读者监督与勘误机制</span>
+    <h1>内容纠错与档案修订说明</h1>
+    <p>
+      网络订阅服务（机场）的套餐价格、流量规则、客户端版本及可用节点地区具有高度动态性。尽管本站已对 34 家档案中的历史差异进行了显式标注，但仍欢迎读者及品牌方提供可核验的新证据以协助修订。
+    </p>
+    <h2>有效纠错反馈需包含的信息</h2>
+    <ul>
+      <li>需要勘误的页面 URL（例如 <code>/brands/lingdongyun/</code>）及对应章节。</li>
+      <li>原始记载与当前实际状态的差异说明（例如套餐价格变更、流量刷新周期变更、退款规则更新等）。</li>
+      <li>可查验的证据日期与来源截图说明（注意：请勿在反馈中发送个人订单号、支付密码或个人订阅链接凭证）。</li>
+    </ul>
+    <h2>修订处理原则</h2>
+    <p>
+      编辑部核实新证据后，将保留历史版本变更日志，更新页面内容与真实的 <code>updated_at</code> 时间戳，并通过 IndexNow 仅向搜索引擎推送实际发生变更的 URL；未经核实或缺乏日期依据的口头变更请求不予采纳。联系邮箱：<code>editorial@jichangtz.blog</code>。
+    </p>
+  </section>
+</GazetteLayout>

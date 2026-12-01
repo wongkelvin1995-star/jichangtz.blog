@@ -1,0 +1,59 @@
+---
+import GazetteLayout from '../layouts/GazetteLayout.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
+import airports from '../data/airports.json';
+
+const streamingCandidates = ['lingdongyun', 'yuzhouyun', 'lightspeed', 'flycat', 'u1s1', 'wavenet'].map(
+  (id) => airports.find((a) => a.brandId === id)!
+);
+---
+
+<GazetteLayout
+  title="2027视频观看机场推荐｜YouTube/Netflix/Disney+流媒体核查 - 机场推荐"
+  description="梳理YouTube、Netflix、Disney+视频观看场景的机场选择要点：区分网页可达、账号区域与实际4K流畅播放，评估每月300GB-1500GB流量规划。"
+  canonicalPath="/streaming/"
+  breadcrumbs={[{ name: '视频场景', href: '/streaming/' }]}
+>
+  <section class="gazette-card" style="border-top:4px solid var(--primary);">
+    <span class="gazette-section-header__kicker">场景选型专题 · 流媒体与码率流量</span>
+    <h1>2027 视频观看机场选购参考与流媒体边界</h1>
+    <p>
+      观看 YouTube、Netflix 或 Disney+ 时，最容易忽视两个实际问题：其一，<strong>“能打开首页”不等于“能稳定播放 4K 且符合账号片库地区”</strong>；其二，高清与 4K 流媒体每小时消耗约 3GB–7GB 流量，长期追剧用户建议从 300GB/月以上档位起算。本站不把宣传页的“全解锁”字样当作承诺，推荐先月付实测常用节点出口。
+    </p>
+  </section>
+
+  <section class="gazette-card">
+    <div class="gazette-section-header">
+      <div>
+        <span class="gazette-section-header__kicker">流媒体资料记录对照</span>
+        <h2>主流多地区覆盖与中高容量候选品牌</h2>
+      </div>
+    </div>
+    <div class="gazette-table-wrap">
+      <table class="gazette-table">
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>节点覆盖线索</th>
+            <th>流媒体资料边界</th>
+            <th>最高月额度</th>
+            <th>入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {streamingCandidates.map((b) => (
+            <tr>
+              <td><strong><a href={b.url}>{b.brandName}</a></strong></td>
+              <td>{b.nodeInfo.summary}</td>
+              <td>{b.streamingText.slice(0, 82)}…</td>
+              <td>{b.maxMonthlyQuotaGb ? `${b.maxMonthlyQuotaGb}GB/月` : '待核实'}</td>
+              <td>
+                <AffiliateLink href={b.affiliateUrl} brandName={b.brandName} label="推广入口" className="gazette-btn gazette-btn--sm" />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</GazetteLayout>

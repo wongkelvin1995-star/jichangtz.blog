@@ -1,0 +1,113 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = process.cwd();
+const DIST = path.join(ROOT, 'dist');
+const airports = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'data', 'airports.json'), 'utf8'));
+const validAffUrls = new Set(airports.map((a) => a.affiliateUrl));
+
+const FORBIDDEN_DOMAINS = [
+  'feijichang2027.blog',
+  'dongjichang.blog',
+  'tizizhijia.blog',
+  'githubjichang.blog',
+  'jckoubei.blog',
+  'yuntizi.blog',
+  'tztuijian.blog',
+];
+
+function findHtml(dir, base = '') {
+  const res = [];
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) {
+      if (e.name === '_astro') continue;
+      res.push(...findHtml(full, `${base}/${e.name}`));
+    } else if (e.name === 'index.html') {
+      res.push({ route: base === '' ? '/' : `${base}/`, file: full });
+    }
+  }
+  return res;
+}
+
+const pages = findHtml(DIST);
+const builtRoutes = new Set(pages.map((p) => p.route));
+const errors = [];
+let internalChecked = 0;
+let externalChecked = 0;
+
+for (const p of pages) {
+  const html = fs.readFileSync(p.file, 'utf8');
+
+  // Check forbidden cross-blog strings anywhere in HTML
+  for (const dom of FORBIDDEN_DOMAINS) {
+    if (html.toLowerCase().includes(dom)) {
+      errors.push(`${p.route}: contains forbidden external blog domain "${dom}"`);
+    }
+  }
+
+  // Check all <a ...> tags
+  const aRegex = /<a\s+([^>]+)>/gi;
+  let am;
+  while ((am = aRegex.exec(html)) !== null) {
+    const attrs = am[1];
+    const hrefM = attrs.match(/href="([^"]*)"/i);
+    if (!hrefM) continue;
+    const href = hrefM[1];
+    if (!href || href === '#') {
+      errors.push(`${p.route}: dead/empty anchor href="${href}"`);
+      continue;
+    }
+
+    if (href.startsWith('http://') || href.startsWith('https://')) {
+      externalChecked++;
+      if (!href.startsWith('https://jichangtz.blog')) {
+        if (!validAffUrls.has(href)) {
+          errors.push(`${p.route}: unexpected external URL "${href}"`);
+        }
+        const relM = attrs.match(/rel="([^"]*)"/i);
+        const rel = relM ? relM[1] : '';
+        if (!rel.includes('sponsored') || !rel.includes('nofollow')) {
+          errors.push(`${p.route}: affiliate link missing rel="sponsored nofollow": ${href}`);
+        }
+      }
+    } else if (href.startsWith('/')) {
+      internalChecked++;
+      const cleanPath = href.split('#')[0].split('?')[0];
+      if (cleanPath === '/sitemap.xml' || cleanPath === '/robots.txt' || cleanPath.startsWith('/favicon')) {
+        const assetFile = path.join(DIST, cleanPath.slice(1));
+        if (!fs.existsSync(assetFile)) errors.push(`${p.route}: missing static link ${cleanPath}`);
+      } else {
+        const normalized = cleanPath.endsWith('/') ? cleanPath : `${cleanPath}/`;
+        if (!builtRoutes.has(normalized)) {
+          errors.push(`${p.route}: broken internal link "${href}" (expected route ${normalized})`);
+        }
+      }
+    }
+  }
+
+  // Verify brand detail page only uses its own exact affiliate URL
+  if (p.route.startsWith('/brands/') && p.route !== '/brands/') {
+    const brandId = p.route.replace(/^\/brands\/|\/$/g, '');
+    const brand = airports.find((a) => a.brandId === brandId);
+    if (!brand) {
+      errors.push(`${p.route}: unknown brand route`);
+    } else {
+      for (const other of airports) {
+        if (other.brandId !== brandId && html.includes(other.affiliateUrl)) {
+          errors.push(`${p.route}: contaminated with another brand's affiliateUrl (${other.brandId})`);
+        }
+      }
+      if (!html.includes(brand.affiliateUrl)) {
+        errors.push(`${p.route}: missing its own affiliateUrl`);
+      }
+    }
+  }
+}
+
+if (errors.length > 0) {
+  console.error('LINK AUDIT FAILED:\n - ' + errors.join('\n - '));
+  process.exit(1);
+}
+
+console.log(`LINK AUDIT PASSED: ${pages.length} pages, ${internalChecked} internal links, ${externalChecked} external affiliate links verified. Zero dead links, zero forbidden cross-blog links.`);
