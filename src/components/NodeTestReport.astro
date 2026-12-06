@@ -1,0 +1,330 @@
+---
+import nodeTests from '../data/node-tests.json';
+
+interface Props {
+  brandId: string;
+}
+
+const { brandId } = Astro.props;
+const report = nodeTests.reports.find((r) => r.brandId === brandId && r.status === 'ready');
+
+const fmt = (v: number | null | undefined) => (v == null ? '—' : `${v} ms`);
+const isUpdate = report?.relation === 'update';
+const kicker = isUpdate
+  ? `测速更新资讯 · ${nodeTests.archivedAt} 收录 · 来自站长提供`
+  : `宽带节点实测图 · ${nodeTests.archivedAt} 收录 · 来自站长提供`;
+---
+
+{report && report.kpis && (
+  <section class="gazette-card ntr" id="node-latency-report" aria-labelledby="ntr-title">
+    <div class="gazette-section-header">
+      <div>
+        <span class="gazette-section-header__kicker">{kicker}</span>
+        <h2 id="ntr-title">{report.brandName}节点延迟实测（北京时间 {report.slot}）</h2>
+      </div>
+      <span class="gazette-badge gazette-badge--verified">{report.slotLabel}</span>
+    </div>
+
+    <p class="ntr-meta">
+      测试定位：{nodeTests.location} · 时间：{report.testDate ? `${report.testDate} ` : ''}{nodeTests.timezone} {report.slot}
+      · 来源：{nodeTests.source}
+      · 来源等级：D 站长提供的测试截图（非本站独立测试）
+      {!report.testDate && <> · 测试日期未在原图标注，按 {nodeTests.archivedAt} 收录日期记录</>}
+    </p>
+
+    {report.relationNote && (
+      <div class={`ntr-relation ${isUpdate ? 'ntr-relation--update' : ''}`}>
+        <strong>{isUpdate ? '更新说明' : report.relation === 'replaces' ? '替换说明' : '收录说明'}：</strong>
+        {report.relationNote}
+        {report.previous && (
+          <>
+            {' '}<a href={report.previous.image} target="_blank" rel="noopener">查看 {report.previous.date} 历史记录图 →</a>
+          </>
+        )}
+      </div>
+    )}
+
+    <div class="ntr-kpis">
+      <div class="ntr-kpi"><span>独立节点</span><strong>{report.kpis.nodes}</strong></div>
+      <div class="ntr-kpi"><span>成功响应</span><strong>{report.kpis.responded}</strong></div>
+      <div class={`ntr-kpi ${report.kpis.timeouts > 0 ? 'ntr-kpi--warn' : ''}`}><span>超时</span><strong>{report.kpis.timeouts}</strong></div>
+      <div class="ntr-kpi"><span>响应率</span><strong>{report.kpis.responseRate}</strong></div>
+      <div class="ntr-kpi"><span>平均延迟</span><strong>{report.kpis.avg}<small>ms</small></strong></div>
+      <div class="ntr-kpi ntr-kpi--good"><span>最低延迟</span><strong>{report.kpis.min}<small>ms</small></strong></div>
+      <div class="ntr-kpi ntr-kpi--warn"><span>最高延迟</span><strong>{report.kpis.max}<small>ms</small></strong></div>
+    </div>
+
+    <div class="ntr-body">
+      <div class="ntr-data">
+        <div class="gazette-table-wrap">
+          <table class="gazette-table ntr-table">
+            <caption class="ntr-caption">{report.brandName}各地区节点延迟统计（按平均延迟排序）</caption>
+            <thead>
+              <tr>
+                <th>地区</th>
+                <th class="num">节点</th>
+                <th class="num">响应</th>
+                <th class="num">超时</th>
+                <th class="num">平均</th>
+                <th class="num">最低–最高</th>
+              </tr>
+            </thead>
+            <tbody>
+              {report.regions.map((r) => (
+                <tr>
+                  <td>{r.region}</td>
+                  <td class="num">{r.nodes}</td>
+                  <td class="num">{r.responded}</td>
+                  <td class={`num ${r.timeouts > 0 ? 'ntr-bad' : ''}`}>{r.timeouts}</td>
+                  <td class="num"><strong>{fmt(r.avg)}</strong></td>
+                  <td class="num">{r.min == null ? '单节点超时' : `${r.min}–${r.max} ms`}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {report.timeoutNodes && report.timeoutNodes.length > 0 && (
+          <p class="ntr-note"><strong>超时节点：</strong>{report.timeoutNodes.join('、')}（未计入平均值）</p>
+        )}
+        {report.auxiliary && (
+          <p class="ntr-note">
+            <strong>辅助策略延迟（不计入节点统计）：</strong>
+            {Object.entries(report.auxiliary).map(([k, v]) => `${k} ${v}ms`).join(' · ')}
+          </p>
+        )}
+        {report.countNote && <p class="ntr-note"><strong>统计口径：</strong>{report.countNote}</p>}
+
+        <h3 class="ntr-h3">时段使用建议</h3>
+        <p>{report.advice}</p>
+        <p class="ntr-window"><strong>推荐主力时段：</strong>{report.recommendedWindow}</p>
+
+        <h3 class="ntr-h3">适合购买人群</h3>
+        <ol class="ntr-aud">
+          {report.audiences.map((a) => (
+            <li><strong>{a.name}</strong>：{a.desc}</li>
+          ))}
+        </ol>
+      </div>
+
+      <figure class="ntr-figure">
+        <a href={report.image} target="_blank" rel="noopener" class="ntr-img-link" aria-label={`查看 ${report.brandName} 节点实测图原图`}>
+          <img
+            src={report.image}
+            width={report.width}
+            height={report.height}
+            loading="lazy"
+            decoding="async"
+            alt={`${report.brandName}宽带节点实测图：北京时间 ${report.slot}，${report.headline}`}
+          />
+        </a>
+        <figcaption>
+          {report.brandName} · 宽带节点实测图（{report.testDate ? `${report.testDate} ` : ''}{report.slot}）· 点击查看原图
+        </figcaption>
+      </figure>
+    </div>
+
+    <p class="ntr-disclaimer">
+      * {nodeTests.notice} 全部 7 个时段对照见 <a href="/reviews/#node-timeslots">机场测评 · 7 大时段节点实测总览</a>。
+    </p>
+  </section>
+)}
+
+<style>
+  .ntr {
+    border-top: 4px solid var(--primary);
+  }
+
+  .ntr-meta {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+  }
+
+  .ntr-kpis {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .ntr-kpi {
+    border: 1px solid var(--border);
+    background: var(--page-bg);
+    padding: 8px 6px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ntr-kpi span {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .ntr-kpi strong {
+    font-size: 20px;
+    line-height: 1.2;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ntr-kpi small {
+    font-size: 12px;
+    margin-left: 1px;
+  }
+
+  .ntr-kpi--good strong {
+    color: #2E7D32;
+  }
+
+  .ntr-kpi--warn strong {
+    color: #B3261E;
+  }
+
+  .ntr-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+    gap: 22px;
+    align-items: start;
+  }
+
+  .ntr-caption {
+    caption-side: top;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 12px;
+    color: var(--text-secondary);
+  }
+
+  .ntr-table .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .ntr-bad {
+    color: #B3261E;
+    font-weight: 600;
+  }
+
+  .ntr-note {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .ntr-h3 {
+    font-size: 18px;
+    margin-top: 18px;
+  }
+
+  .ntr-window {
+    font-size: 15px;
+    background: var(--soft-bg);
+    border-left: 3px solid var(--accent);
+    padding: 8px 12px;
+  }
+
+  .ntr-aud {
+    padding-left: 22px;
+    margin: 0 0 4px;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .ntr-aud li {
+    margin-bottom: 6px;
+  }
+
+  .ntr-aud strong {
+    color: #1B5E20;
+  }
+
+  .ntr-relation {
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    background: var(--soft-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+  }
+
+  .ntr-relation--update {
+    background: #FFFDF5;
+    border-left-color: #C08A1E;
+  }
+
+  .ntr-figure {
+    margin: 0;
+    position: sticky;
+    top: 20px;
+  }
+
+  .ntr-img-link {
+    display: block;
+    border: 1px solid var(--border);
+    background: #FFF;
+    padding: 4px;
+  }
+
+  .ntr-img-link:hover {
+    border-color: var(--primary);
+  }
+
+  .ntr-figure img {
+    width: 100%;
+    height: auto;
+  }
+
+  .ntr-figure figcaption {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+
+  .ntr-disclaimer {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 16px 0 0;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+
+  @media (max-width: 900px) {
+    .ntr-kpis {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .ntr-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ntr-figure {
+      position: static;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .ntr-kpis {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .ntr-kpi strong {
+      font-size: 17px;
+    }
+
+    .ntr-table th,
+    .ntr-table td {
+      padding: 8px 6px;
+      font-size: 13px;
+    }
+  }
+</style>

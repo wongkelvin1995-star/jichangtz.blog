@@ -24,6 +24,8 @@ const articleSchema = {
   dateModified: article.updatedAt,
   inLanguage: 'zh-CN',
   mainEntityOfPage: canonicalUrl(article.url),
+  image: `${SITE.domain}/og/jichangtz-2027.png`,
+  keywords: article.primaryKeyword,
   author: {
     '@type': 'Person',
     name: '凯文 Kevin',
@@ -34,6 +36,7 @@ const articleSchema = {
     '@type': 'Organization',
     name: `${SITE.name} 编辑部`,
     url: `${SITE.domain}/`,
+    logo: { '@type': 'ImageObject', url: `${SITE.domain}/favicon.svg` },
   },
 };
 ---

@@ -15,7 +15,7 @@
     "audit:content": "node scripts/audit-content",
     "audit:mobile": "node scripts/audit-mobile",
     "audit:markdown": "node scripts/audit-markdown-leaks.mjs",
-    "audit:all": "node scripts/audit-content && node scripts/audit-markdown-leaks.mjs && node scripts/audit-seo && node scripts/audit-links && node scripts/audit-fonts && node scripts/audit-mobile",
+    "audit:vitals": "node scripts/audit-vitals.mjs","audit:all": "node scripts/audit-content && node scripts/audit-markdown-leaks.mjs && node scripts/audit-seo && node scripts/audit-links && node scripts/audit-fonts && node scripts/audit-mobile",
     "indexnow": "node scripts/submit-indexnow.mjs"
   },
   "dependencies": {

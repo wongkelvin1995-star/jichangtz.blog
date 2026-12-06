@@ -5,9 +5,11 @@ import AffiliateLink from './AffiliateLink.astro';
 interface Props {
   tableId?: string;
   showExtendedColumns?: boolean;
+  /** 平板/手机卡片视图初始只展示前 N 张（0 = 全部展示）。全部卡片仍输出在 HTML 中。 */
+  cardLimit?: number;
 }
 
-const { tableId = 'compare-34', showExtendedColumns = true } = Astro.props;
+const { tableId = 'compare-34', showExtendedColumns = true, cardLimit = 0 } = Astro.props;
 
 function getDisplayBrand(b: (typeof airports)[number]) {
   if (b.brandId === 'flyv') return 'FLYV';
@@ -68,7 +70,7 @@ function parseLineTags(summary: string) {
 }
 ---
 
-<div class="gazette-compare-module" data-compare-root={tableId}>
+<div class="gazette-compare-module" data-compare-root={tableId} data-card-limit={cardLimit}>
   <!-- 四列自适应筛选工具栏 -->
   <div class="cmp-filters">
     <div class="cmp-filter-field">
@@ -311,6 +313,11 @@ function parseLineTags(summary: string) {
       );
     })}
   </div>
+  {cardLimit > 0 && cardLimit < airports.length && (
+    <button type="button" class="cmp-more-btn" data-cards-more hidden>
+      展开全部 {airports.length} 家品牌卡片（另有 {airports.length - cardLimit} 家）
+    </button>
+  )}
 </div>
 
 <style>
@@ -711,7 +718,42 @@ function parseLineTags(summary: string) {
 
   .cmp-card__actions :global(.cmp-btn) {
     width: 100%;
-    height: 36px;
+    height: 40px;
+  }
+
+  /* 卡片视图折叠：仅在卡片视图生效，桌面表格不受影响 */
+  .cmp-more-btn {
+    display: none;
+  }
+
+  @media (max-width: 1199px) {
+    .gazette-compare-module.is-limited [data-brand-card].is-extra {
+      display: none !important;
+    }
+
+    .gazette-compare-module.is-limited .cmp-more-btn:not([hidden]) {
+      display: block;
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary);
+      background: #FFF;
+      border: 1px solid var(--primary);
+      cursor: pointer;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .cmp-card {
+      padding: 12px 14px;
+    }
+
+    .cmp-control {
+      min-height: 42px;
+      font-size: 16px; /* 防止 iOS 聚焦时自动放大 */
+    }
   }
 </style>
 
@@ -728,6 +770,20 @@ function parseLineTags(summary: string) {
       const countEl = root.querySelector('[data-filter-count]');
       const rows = Array.from(root.querySelectorAll('[data-brand-row]'));
       const cards = Array.from(root.querySelectorAll('[data-brand-card]'));
+      const moreBtn = root.querySelector('[data-cards-more]');
+      const cardLimit = Number(root.dataset.cardLimit || 0);
+
+      if (moreBtn && cardLimit > 0 && cards.length > cardLimit) {
+        cards.forEach((card, i) => {
+          if (i >= cardLimit) card.classList.add('is-extra');
+        });
+        root.classList.add('is-limited');
+        moreBtn.hidden = false;
+        moreBtn.addEventListener('click', () => {
+          root.classList.remove('is-limited');
+          moreBtn.hidden = true;
+        });
+      }
 
       function matches(el, q, cycle, budget, line) {
         const name = el.dataset.name || '';
@@ -748,6 +804,12 @@ function parseLineTags(summary: string) {
         const budget = budgetEl?.value ? Number(budgetEl.value) : null;
         const line = lineEl?.value || '';
         let visible = 0;
+
+        // 有筛选条件时展示全部匹配卡片，避免结果被折叠隐藏
+        if ((q || cycle || budget || line) && root.classList.contains('is-limited')) {
+          root.classList.remove('is-limited');
+          if (moreBtn) moreBtn.hidden = true;
+        }
 
         rows.forEach((tr) => {
           const show = matches(tr, q, cycle, budget, line);

@@ -1,8 +1,6 @@
 ---
 import GazetteLayout from '../layouts/GazetteLayout.astro';
 import CompareTable from '../components/CompareTable.astro';
-import RankingBlock from '../components/RankingBlock.astro';
-import AffiliateLink from '../components/AffiliateLink.astro';
 import airports from '../data/airports.json';
 import evaluation from '../data/evaluation.json';
 import { getAllArticles } from '../lib/articles';
@@ -10,32 +8,97 @@ import { canonicalUrl } from '../lib/site';
 
 const articles = getAllArticles();
 const overallTop = evaluation.rankings.overall;
-const featuredBrands = ['lingdongyun', 'lightspeed', 'jilianyun', 'yuzhouyun', 'u1s1', 'flycat'].map(
-  (id) => airports.find((a) => a.brandId === id)!
-);
 
-const homeFaqs = [
+// 首页 FAQ：正文全部直接输出在 HTML 中，FAQPage 结构化数据只引用这些可见问答
+const homeFaqs: Array<{ id: string; group: string; q: string; a: string; link?: { href: string; label: string } }> = [
   {
-    q: '2027 机场推荐排行榜是如何评选的？',
-    a: '本站采用七大编辑评估维度（价格与套餐透明度15%、套餐灵活性15%、线路与节点资料20%、稳定性测试证据20%、客户端与设备兼容10%、客服及服务条款10%、资料更新与风险透明度10%）进行综合核查，重点考察档案证据链完整度，绝不依据推广佣金高低排序。',
+    id: 'faq-how-ranked', group: '榜单与评选',
+    q: '机场推荐 2027 榜单是如何评选的？',
+    a: '本站按七大编辑评估维度核查每个品牌档案：价格与套餐透明度 15%、套餐灵活性 15%、线路与节点资料 20%、稳定性测试证据 20%、客户端与设备兼容 10%、客服及服务条款 10%、资料更新与风险透明度 10%。权重用于决定编辑阅读与比较时的重视比例，不会被换算成虚构的总分。',
+    link: { href: '/methodology/', label: '查看完整评选方法' },
   },
   {
-    q: '网站列出的 34 家机场价格和优惠码是实时价格吗？',
-    a: '不是。所有报价均标注为 2026 年 10–11 月公开资料整理的历史参考价（historical_reference），历史优惠标识也未经本轮逐一结算试券。下单前请务必以服务商当期结算页实际显示金额为准。',
+    id: 'faq-order-meaning', group: '榜单与评选',
+    q: '2027 机场推荐榜的顺序代表实时速度排名吗？',
+    a: '不代表。首页与排行榜展示的是编辑推荐顺序，依据的是档案完整度、报价结构、证据等级与风险透明度。本站没有在统一网络环境下对 34 家品牌做多运营商连续测速，因此不宣称任何品牌“最快”或“最稳定”。',
   },
   {
-    q: '为什么部分品牌没有进入稳定性或综合推荐榜？',
-    a: '本站坚持“资料不足不强行排名”原则。若某品牌公开报价记录极少（如仅5–6条）、存在未解决的面板价格冲突、或历史外部快照与其他品牌重合存疑，本站仅将其收录于品牌目录与横向对比表中供查询，不强行赋予榜单名次。',
+    id: 'faq-not-in-top9', group: '榜单与评选',
+    q: '为什么有些机场品牌没有进入前 9 家推荐？',
+    a: '本站坚持“资料不足不强行排名”。报价记录较少、套餐口径存在未解决冲突、或测速快照与其他品牌重合存疑的品牌，会保留在品牌目录与横向比较表中供查询，但不放入重点推荐区。未进入前 9 家不等于服务一定较差。',
+    link: { href: '/brands/', label: '浏览 34 家品牌目录' },
   },
   {
-    q: '首次购买机场应该选择月付还是年付？',
-    a: '首次使用任何品牌都建议优先选择单月付费或小额试用档（如15–25元区间），先验证本地宽带运营商、客户端兼容性与晚高峰实际表现。确认稳定且能接受预付风险后，再评估季付或年付折月方案。',
+    id: 'faq-price-realtime', group: '价格与付款',
+    q: '网站上的机场价格和优惠码是实时价格吗？',
+    a: '不是。全站 491 条套餐报价均为 2026 年 10–11 月公开资料或品牌方资料整理的历史参考价，优惠码也没有逐一在结算页试券。不同来源价格不一致时，本站保留各自记录并标注“待核实”，不会自动选用较低价格。下单前请以服务商当期结算页显示金额为准。',
   },
   {
-    q: '本站的“推广入口”和官方官网有什么区别？',
-    a: '各品牌页面提供的“推广入口”均源自对应档案中的指定 Affiliate 链接并标注 rel="sponsored nofollow"，用户通过该入口注册消费可能为本站带来推广佣金。推广入口不等同于服务商官方主域名认证，商业关系也不影响编辑评估结果。',
+    id: 'faq-monthly-or-yearly', group: '价格与付款',
+    q: '第一次购买机场应该选月付还是年付？',
+    a: '建议先选单月付费或小额试用档，常见区间为 15–25 元。先用一个月验证本地宽带运营商、客户端兼容性与晚间使用表现，确认合适且能接受预付风险后，再考虑季付、半年付或年付。',
+  },
+  {
+    id: 'faq-yearly-per-month', group: '价格与付款',
+    q: '“年付折合每月几元”可以按月付款吗？',
+    a: '不可以。年付折月价是“年付总价 ÷ 12”的换算参考，实际需要一次性支付整年费用。部分轻量年付档还存在“每月刷新”与“全年总量”两种历史口径，购买前应在账户面板确认流量重置周期。',
+  },
+  {
+    id: 'faq-traffic-need', group: '选购方法',
+    q: '怎样估算自己每月需要多少流量？',
+    a: '可以参考过去 30 天的实际用量：网页浏览与文字类 AI 对话通常每月 50–120GB；远程办公与适度高清视频约 150–300GB；长期 1080P/4K 流媒体约 400–700GB；大文件下载与多设备共享可能超过 1000GB。实际每 GB 成本等于实付金额除以实际用掉的流量，买得过大反而更贵。',
+    link: { href: '/articles/2027-airport-recommendation/', label: '阅读机场选购方法' },
+  },
+  {
+    id: 'faq-beginner', group: '选购方法',
+    q: '新手如何选择第一家机场？',
+    a: '新手建议按“确定月流量 → 选低门槛月付档 → 确认客户端支持自己的设备 → 小额试用一个月”的顺序进行。优先选择有官方客户端指引、套餐梯度清楚、条款可查的品牌，避免一开始就购买长周期套餐。',
+    link: { href: '/beginners/', label: '查看新手推荐' },
+  },
+  {
+    id: 'faq-compare-brands', group: '选购方法',
+    q: '如何快速比较 34 家机场品牌？',
+    a: '可以使用横向比较表，按入门月付价格、最大月流量、线路资料、节点线索与证据状态筛选和排序。比较表展示的是历史档案数据，适合缩小候选范围，最终仍需进入品牌档案查看条款与资料日期。',
+    link: { href: '/compare/', label: '打开 34 家机场品牌比较' },
+  },
+  {
+    id: 'faq-line-terms', group: '线路与测速',
+    q: 'IEPL、IPLC、BGP 等线路名称能代表稳定吗？',
+    a: '不能直接代表。这些名称多为服务商或资料整理方的产品描述，本站没有取得运营商合同或路由测试来验证物理线路。BGP 是路由机制，不等同于专线；IEPL/IPLC 名称也不能推出零丢包、固定延迟或保证带宽。',
+  },
+  {
+    id: 'faq-speedtest-source', group: '线路与测速',
+    q: '本站的测速图和节点数据来自哪里？',
+    a: '本站按来源分级标注：A 品牌方提供资料、B 官方公开页面、C 第三方公开历史记录、D 站长提供的测试截图、E 本站独立测试、F 尚未核实。目前收录的节点延迟图属于 D 级（站长提供的测试截图），每张图都标注时段与收录日期；品牌方提供的资料不等于独立核验。',
+    link: { href: '/reviews/#node-timeslots', label: '查看节点实测总览' },
+  },
+  {
+    id: 'faq-verified-label', group: '线路与测速',
+    q: '品牌卡片上的“已核实”是什么意思？',
+    a: '“已核实”是站长或委托方对该档案给出的审核标记，表示档案内容已经过站长确认整理，并不代表档案里的每一项价格、线路或测速数据都由本站独立复测。各项事实仍以资料日期与来源等级为准。',
+    link: { href: '/editorial-policy/', label: '阅读编辑原则' },
+  },
+  {
+    id: 'faq-risk-check', group: '风险与披露',
+    q: '购买机场前需要检查哪些风险？',
+    a: '建议至少核对：流量重置周期、年付折月口径、设备同时在线限制、退款条款、客户端来源是否官方、优惠码适用范围、续费价格与服务条款。多数品牌没有公开可无条件执行的退款协议，因此不建议一次性预付大额长周期套餐。',
+    link: { href: '/articles/airport-buying-checklist/', label: '查看购买前检查清单' },
+  },
+  {
+    id: 'faq-affiliate', group: '风险与披露',
+    q: '推广入口和佣金会影响机场推荐排名吗？',
+    a: '本站部分品牌入口为推广链接，并标注 rel="sponsored nofollow"，用户通过该入口购买可能为本站带来佣金。推广关系单独披露，编辑推荐顺序依据七维评估与证据等级，不按佣金高低排序。推广入口也不等同于服务商官方主域名认证。',
+    link: { href: '/disclosure/', label: '阅读商业推广披露' },
+  },
+  {
+    id: 'faq-update-dates', group: '风险与披露',
+    q: '机场资料多久更新一次？如何知道数据日期？',
+    a: '本站分开记录多种日期：全站资料基准日（2026-11-28 档案归档）、每个品牌档案的更新日期、每次测试图的测试或收录日期，以及每篇文章的发布与修改日期。只有内容实际变动时才更新日期，所有变动都记录在更新日志中。',
+    link: { href: '/updates/', label: '查看更新日志' },
   },
 ];
+
+const faqGroups = [...new Set(homeFaqs.map((f) => f.group))];
 
 const homeFaqSchema = {
   '@context': 'https://schema.org',
@@ -50,21 +113,167 @@ const homeFaqSchema = {
 const homeListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: '2027 年度机场推荐榜',
+  name: '机场推荐 2027 年度推荐榜（编辑推荐顺序前 9 家）',
+  description: '编辑推荐顺序，依据档案完整度、报价结构与证据等级整理，不代表实时网络性能排名。',
   url: canonicalUrl('/'),
-  numberOfItems: overallTop.items.length,
-  itemListElement: overallTop.items.map((item) => ({
+  numberOfItems: 9,
+  itemListElement: overallTop.items.slice(0, 9).map((item) => ({
     '@type': 'ListItem',
     position: item.rank,
     name: item.brandName,
     url: canonicalUrl(item.url),
   })),
 };
+
+// 模块 10：九大核心推荐机场综合评估（编辑推荐顺序）
+// reason / evidence / weakness / fit：推荐理由、证据等级（A–F 来源分级）、主要不足、适用需求
+const CORE9: Array<{
+  rank: string; name: string; url: string; plan: string; line: string;
+  service: string; client: string; status: string; tone: 'verified' | 'evidence' | 'neutral';
+  reason: string; evidence: string; weakness: string; fit: string;
+}> = [
+  {
+    rank: '01',
+    name: '灵动云',
+    url: '/brands/lingdongyun/',
+    plan: '月付¥20/100GB起，含季/年付及不限时包，年付折月¥8.25。',
+    line: 'IEPL / IPLC / BGP（以面板为准）',
+    service: '提供在线客服；退款条款存在口径差异，购买前请确认。',
+    client: '官方 Win/Mac/Android 客户端；Clash 请咨询官方客服。',
+    status: '已核实 · 含60节点档案',
+    tone: 'verified',
+    reason: '档案最完整：29 条周期与容量报价，含月付、季/年付与一次性容量包，并有分开记录的多份节点与测速资料。',
+    evidence: 'A 品牌方提供资料 · C 第三方历史记录（2026-10-21 面板截图 57 节点）· D 站长测试截图（2026-11-29 60 节点，20:00–21:00）',
+    weakness: '穿云年付 70GB 存在“每月刷新”与“全年总量”两种口径（待核实）；Clash 订阅需咨询官方客服；缺少多运营商连续晚高峰测试。',
+    fit: '需要清楚容量阶梯、习惯官方客户端的轻中度到重度用户',
+  },
+  {
+    rank: '02',
+    name: '暮光加速',
+    url: '/brands/twilight/',
+    plan: '月付¥20/120GB起至1500GB，提供不限时流量包与年付轻量档。',
+    line: 'BGP（未独立验证）',
+    service: '工单与官网客服；未见完整官方退款协议，建议先月付。',
+    client: '支持常见桌面与移动客户端，订阅格式以账户后台为准。',
+    status: '已核实 · 含站长节点图',
+    tone: 'verified',
+    reason: '整数价位梯度清晰（120GB–1500GB），并提供不限时流量包备选；2026-12-02 收录 60 节点凌晨时段节点图。',
+    evidence: 'C 第三方历史记录（外部 60 节点快照与他牌重合，不采信）· D 站长测试截图（01:00–02:00 低峰时段，测试日期未标注）',
+    weakness: '节点图为凌晨低峰时段，不能外推晚高峰；年付轻量档存在不同来源价格与刷新口径（待核实）。',
+    fit: '月用量 120GB–600GB、需要不限时包备选的用户',
+  },
+  {
+    rank: '03',
+    name: '微风网络',
+    url: '/brands/breezenet/',
+    plan: '月付¥27/200GB起步容量充足，另配¥137年付档与总量包。',
+    line: 'IPLC（未独立验证）',
+    service: '提供工单支持；未取得完整现行退款细则，请谨慎预付。',
+    client: '支持多平台主流客户端，具体安装包需在后台核对。',
+    status: '已核实 · 含第三方快照',
+    tone: 'verified',
+    reason: '入门月付门槛低、单位流量价格梯度清楚，第三方资料标注 IPLC 线路与亚太节点。',
+    evidence: 'C 第三方公开历史记录（单点测速快照，非本站复测）',
+    weakness: '报价条目较少；缺少晚高峰与多地区测试；年付包刷新规则与退款条款需在结算页确认。',
+    fit: '预算有限、月用量 100–250GB 的轻中度用户',
+  },
+  {
+    rank: '04',
+    name: '飞猫云',
+    url: '/brands/flycat/',
+    plan: '月付¥25/150GB起四档规整，提供¥84年付学生档（折月¥7）。',
+    line: '未公开原始线路架构',
+    service: '提供售后工单；未确认无理由退款承诺，建议月付试用。',
+    client: '提及自研客户端及通用订阅，适配以面板帮助为准。',
+    status: '已核实 · 快照 + 节点图',
+    tone: 'verified',
+    reason: '月付四档规整（150GB–1000GB），另有年付学生档；兼有第三方快照与站长节点图两类记录。',
+    evidence: 'C 第三方历史记录（2026-08-11 62 节点早间快照）· D 站长测试截图（11:00–12:00，19 节点）',
+    weakness: '两份记录测试类型与时段不同，不可合并解读；历史折扣码未试券。',
+    fit: '偏好规整容量档位与通用客户端的平衡型用户',
+  },
+  {
+    rank: '05',
+    name: '大佬云',
+    url: '/brands/dalaoyun/',
+    plan: '月付¥25/150GB起至600GB，年付活动包¥96（折月¥8）。',
+    line: 'IEPL / IPLC（未独立验证）',
+    service: '工单通道支持；未取得完整退款政策原文，请小额验证。',
+    client: '支持常规多端订阅导入，安装指引以账户后台为准。',
+    status: '已核实',
+    tone: 'verified',
+    reason: '低价位与年付活动档性价比梯度明显，资料提及按次流量重置机制。',
+    evidence: 'C 第三方公开历史记录 · 测速：F 尚未核实（外部快照疑为通用图，不采信）',
+    weakness: '无可归属测速证据；高阶档位实际表现需小额验证；未见独立退款承诺。',
+    fit: '追求单位流量价格、关注按次重置的用户',
+  },
+  {
+    rank: '06',
+    name: 'FLYV（飞V）',
+    url: '/brands/flyv/',
+    plan: '月付¥25/150GB起至1800GB，年付¥99（折月¥8.25）。',
+    line: 'IEPL（未独立验证）',
+    service: '提供工单客服；未见明确退款承诺，下单前需核对条款。',
+    client: '支持常见多平台客户端，协议与配置以面板实际为准。',
+    status: '已核实 · 实测图 + 节点图',
+    tone: 'verified',
+    reason: '月付上限达 1800GB，高容量档位梯度明确；2026-12-02 收录 60 节点傍晚时段节点图。',
+    evidence: 'C 第三方公开历史记录 · D 站长测试截图（2026-11-10 新加坡测速报告；17:00–18:00 节点图）',
+    weakness: '仅有单次时段样本，缺少连续晚高峰数据；大额套餐需先月付验证本地吞吐。',
+    fit: '月用量 500GB–1800GB 的高频传输与多终端用户',
+  },
+  {
+    rank: '07',
+    name: '浪网',
+    url: '/brands/wavenet/',
+    plan: '月付¥30/150GB起，高阶档位达2000GB/月，年付¥119。',
+    line: 'IPLC / BGP（未独立验证）',
+    service: '工单渠道沟通；未获取现行完整退款协议，建议月付起步。',
+    client: '支持主流系统通用订阅，具体配置以官网文档为准。',
+    status: '已核实 · 含实测图',
+    tone: 'verified',
+    reason: '公开历史价目覆盖 150GB 至 2000GB 完整高容量区间，理论单价较低。',
+    evidence: 'C 第三方公开历史记录 · D 站长测试截图（2026-11-10 香港测速报告）；22:00–23:00 节点图待补',
+    weakness: '各线路流量倍率未取得完整公开表；节点延迟图尚未提供，暂不引用延迟数值。',
+    fit: '月消耗 1000GB 以上的重度下载与多设备共享用户',
+  },
+  {
+    rank: '08',
+    name: '隐形人',
+    url: '/brands/invisible/',
+    plan: '月付¥24/144GB起，支持VLESS协议，年付¥109（折月¥9.08）。',
+    line: 'IEPL（未独立验证）',
+    service: '提供客服工单；未见无条件退款条款，建议先月付体验。',
+    client: '提供官方客户端 V3.0.0（智能分流）及多平台支持。',
+    status: '已核实 · 实测图 + 节点图',
+    tone: 'verified',
+    reason: '月付 144GB–1600GB 档位清晰，资料列有 VLESS 协议与官方客户端；2026-12-02 收录早间节点图。',
+    evidence: 'C 第三方公开历史记录 · D 站长测试截图（2026-11-10 香港测速报告；07:00–08:00 节点图）',
+    weakness: '节点图为早间时段，缺少晚高峰连续测试；未见独立隐私审计资料。',
+    fit: '月均 300GB–1600GB 的远程协作与流媒体用户',
+  },
+  {
+    rank: '09',
+    name: '梯子云',
+    url: '/brands/laddercloud/',
+    plan: '月付¥25/125GB起，年付¥89（折月¥7.42）门槛较低。',
+    line: 'IEPL（未独立验证）',
+    service: '工单渠道支持；未取得现行完整退款条款，请小额试单。',
+    client: '支持多客户端一键导入，兼容详情以账户帮助为准。',
+    status: '已核实 · 含站长节点图',
+    tone: 'verified',
+    reason: '年付折月门槛较低，月付最高 1600GB；2026-12-02 收录下午时段 49 节点图。',
+    evidence: 'C 第三方历史记录（外部 60 节点快照与他牌重合，不采信）· D 站长测试截图（14:00–15:00，测试日期未标注）',
+    weakness: '节点图为下午办公时段，不代表晚高峰；客户端兼容范围需在账户帮助中确认。',
+    fit: '需要中大容量月度额度、看重多客户端接入的用户',
+  },
+];
+
 ---
 
 <GazetteLayout
-  title="2027机场推荐排行榜｜稳定、高性价比与机场品牌测评 - 机场推荐"
-  description="机场推荐2027整理34家网络机场品牌资料，围绕套餐价格、线路节点、稳定性、服务和使用场景进行横向比较，提供机场推荐排行榜、品牌评估、测评报告及选购指南，帮助用户了解不同机场服务的实际差异。"
+  title="机场推荐 2027｜34家品牌档案、年度排行榜与选购指南"
+  description="正在寻找机场推荐？本站整理2027年度机场推荐榜、34家机场品牌档案与历史套餐报价，提供品牌横向比较、分类推荐、测速证据和购买前风险提示。帮助你根据预算、流量、线路资料和设备需求，找到更适合自己的机场服务。所有价格均注明资料日期，历史数据不代表当前结算价格。"
   canonicalPath="/"
   jsonLd={[homeListSchema, homeFaqSchema]}
 >
@@ -73,12 +282,12 @@ const homeListSchema = {
     <div class="gazette-hero__grid">
       <div>
         <span class="gazette-section-header__kicker">2027 年度专题刊 · 传统报刊专业评选门户</span>
-        <h1 id="home-h1">2027机场推荐排行榜与品牌比较指南</h1>
+        <h1 id="home-h1">机场推荐 2027：年度机场品牌推荐与选购指南</h1>
         <p class="gazette-hero__lead">
-          <strong>34 家机场品牌资料、推荐评选、套餐比较与使用需求分析。</strong>
+          <strong>34 家机场品牌档案、2027 机场推荐排行榜、机场品牌比较与选购方法，一页找到入口。</strong>
         </p>
         <p>
-          机场推荐 2027 编辑部历时整理 34 家中文常见机场品牌的独立档案与 491 条历史报价记录，围绕价格透明度、付款周期、线路节点资料、历史测速证据与退款风控进行系统比对。本站坚持不虚构测速、不伪造好评、不混淆历史与实时数据，帮助你根据真实使用场景作出理性选购决策。
+          本站整理 34 家中文常见机场品牌的独立档案与 491 条历史套餐报价，按价格透明度、付款周期、线路节点资料、测速证据与退款风险进行比对，形成 2027 机场推荐的编辑推荐顺序。所有价格都注明资料日期，历史数据不代表当前结算价；不虚构测速、不伪造好评。第一次选购可以先读机场推荐指南，再用横向比较表缩小范围。
         </p>
         <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
           <a href="/ranking/" class="gazette-btn">查看 2027 年度排行榜</a>
@@ -95,15 +304,15 @@ const homeListSchema = {
             <div class="gazette-meta">涵盖综合、稳定性、性价比、新手与大流量五维推荐与准入依据。</div>
           </li>
           <li>
-            <strong><a href="/brands/lingdongyun/">档案 01：灵动云 V2.2 全维度档案</a></strong>
-            <div class="gazette-meta">收录 29 条周期/容量报价与广州历史四地区延迟及满载延迟参考。</div>
+            <strong><a href="/reviews/#node-timeslots">2026-12-02 测速更新：7 大时段节点实测总览</a></strong>
+            <div class="gazette-meta">收录 6 家品牌站长提供的节点延迟图（D 级来源），标注时段与收录日期。</div>
           </li>
           <li>
             <strong><a href="/articles/airport-speed-test-authenticity/">测速真伪鉴别：看懂宣传图与重合快照</a></strong>
             <div class="gazette-meta">揭秘如何识别跨品牌重合快照与单一空闲时段测速陷阱。</div>
           </li>
           <li>
-            <strong><a href="/articles/airport-buying-checklist/">2027 购买前 12 项避坑检查清单</a></strong>
+            <strong><a href="/articles/airport-buying-checklist/">机场购买前 12 项避坑检查清单</a></strong>
             <div class="gazette-meta">下单前核对重置周期、年付折月口径与退款限制条件。</div>
           </li>
         </ul>
@@ -149,51 +358,83 @@ const homeListSchema = {
     </div>
   </section>
 
-  <!-- 模块 05：2027 年度机场推荐榜 -->
-  <RankingBlock ranking={overallTop} limit={12} />
-  <div style="margin-top:-12px; margin-bottom:24px; text-align:right;">
-    <a href="/ranking/" class="gazette-btn gazette-btn--outline">查看完整 34 席综合榜单及四大专项榜单 →</a>
-  </div>
-
-  <!-- 模块 06：精选品牌推荐 -->
-  <section class="gazette-card">
+  <!-- 模块 05：2027 年度机场推荐榜（唯一主推荐区，编辑推荐顺序前 9 家） -->
+  <section class="gazette-card" id="annual-ranking" aria-labelledby="annual-ranking-h2">
     <div class="gazette-section-header">
       <div>
-        <span class="gazette-section-header__kicker">模块 06 · 编辑部档案精选</span>
-        <h2>精选机场品牌档案推荐</h2>
+        <span class="gazette-section-header__kicker">模块 05 · 编辑推荐顺序 · 档案基准 2026-11-28</span>
+        <h2 id="annual-ranking-h2">2027 机场推荐排行榜：九家重点推荐品牌</h2>
       </div>
-      <a href="/brands/" class="gazette-section-header__more">全部 34 家品牌档案 →</a>
+      <a href="/ranking/" class="gazette-section-header__more">完整 34 席综合榜与专项榜 →</a>
     </div>
-
-    <div class="gazette-grid-2">
-      {featuredBrands.map((b) => (
-        <article class="gazette-brand-box">
-          <div>
-            <div style="display:flex; justify-content:space-between; gap:6px; margin-bottom:6px; flex-wrap:wrap;">
-              <span class="gazette-badge gazette-badge--primary">档案 #{b.orderCode}</span>
-              <span class="gazette-badge">{b.reviewStatus}</span>
+    <div class="gazette-disclosure-bar">
+      <p style="margin-bottom:6px;"><strong>这是编辑推荐顺序，不是实时性能排名。</strong>顺序依据七维评估（价格透明度 15% / 套餐灵活性 15% / 线路节点资料 20% / 稳定性测试证据 20% / 客户端兼容 10% / 客服条款 10% / 资料更新与风险透明度 10%）与证据等级整理，不打虚构分数，不按佣金排序。</p>
+      <p style="margin-bottom:0;"><strong>证据等级：</strong>A 品牌方提供资料 · B 官方公开页面 · C 第三方公开历史记录 · D 站长提供的测试截图 · E 本站独立测试 · F 尚未核实。品牌方提供 ≠ 独立核验；价格均为历史参考价。</p>
+    </div>
+    <ol class="core9-list">
+      {CORE9.map((row) => {
+        const [lineMain, lineNote] = row.line.split('（');
+        return (
+          <li class="core9">
+            <div class="core9__head">
+              <span class="core9__rank">#{row.rank}</span>
+              <h3 class="core9__title"><a href={row.url} class="core9__name">{row.name}</a></h3>
+              <span class="core9__lines">
+                {lineMain.split('/').map((t) => <span class="core9__tag">{t.trim()}</span>)}
+                {lineNote && <span class="core9__line-note">（{lineNote}</span>}
+              </span>
+              <span class={`core9__status core9__status--${row.tone}`}>{row.status}</span>
             </div>
-            <h3 style="margin-bottom:6px;"><a href={b.url}>{b.brandName}（{b.brandNameEn}）</a></h3>
-            <p style="font-size:14px; line-height:1.7; margin-bottom:8px;">{b.positioning}</p>
-            <div class="gazette-meta" style="margin-bottom:6px;">
-              <strong>适用需求：</strong>{b.targetUsers[0] || '按月度流量梯度选型'}
-            </div>
-            <div class="gazette-meta">
-              <strong>数据状态：</strong>{b.planCount} 条历史报价 · {b.testInfo.evidenceLevel}
-            </div>
-            {b.brandId === 'lingdongyun' && (
-              <div style="background: rgba(132, 44, 59, 0.05); border: 1px solid rgba(132, 44, 59, 0.2); padding: 6px 10px; margin-top: 8px; margin-bottom: 8px; font-size: 0.8rem; border-radius: 2px;">
-                <strong style="color:var(--primary);">实测：</strong>60个历史节点 · 5个地区 · 最低10ms · 均值41.8ms (2026-11-29)
-                <a href="/brands/lingdongyun/#network-performance" style="color: var(--primary); font-weight: bold; margin-left: 6px; text-decoration: underline;">查看测速报告 →</a>
+            <dl class="core9__grid">
+              <div class="core9__cell core9__cell--plan">
+                <dt>套餐特色</dt>
+                <dd>{row.plan}</dd>
               </div>
-            )}
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a href={b.url} class="gazette-btn gazette-btn--outline gazette-btn--sm">查看详情</a>
-            <AffiliateLink href={b.affiliateUrl} brandName={b.brandName} label="推广入口" className="gazette-btn gazette-btn--sm" />
-          </div>
-        </article>
-      ))}
+              <div class="core9__cell">
+                <dt>客服与售后</dt>
+                <dd>{row.service}</dd>
+              </div>
+              <div class="core9__cell">
+                <dt>客户端支持</dt>
+                <dd>{row.client}</dd>
+              </div>
+            </dl>
+            <dl class="core9__eval">
+              <div class="core9__row">
+                <dt>推荐理由</dt>
+                <dd>{row.reason}</dd>
+              </div>
+              <div class="core9__row">
+                <dt>证据等级</dt>
+                <dd>{row.evidence}</dd>
+              </div>
+              <div class="core9__row core9__row--warn">
+                <dt>主要不足</dt>
+                <dd>{row.weakness}</dd>
+              </div>
+              <div class="core9__row">
+                <dt>适用需求</dt>
+                <dd>{row.fit}</dd>
+              </div>
+            </dl>
+            <div class="core9__actions">
+              <a href={row.url} class="gazette-btn gazette-btn--outline gazette-btn--sm">阅读完整档案</a>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+    <div class="core9-rest">
+      <strong>其余 25 家品牌目录（编辑推荐顺序第 10–34 位）：</strong>
+      <span class="core9-rest__links">
+        {overallTop.items.slice(9).map((it) => (
+          <a href={it.url}>{it.brandName}</a>
+        ))}
+      </span>
+      <div class="core9-rest__more">
+        <a href="/brands/">34 家品牌档案目录 →</a>
+        <a href="/compare/">34 家机场品牌比较 →</a>
+      </div>
     </div>
   </section>
 
@@ -206,7 +447,7 @@ const homeListSchema = {
       </div>
       <a href="/compare/" class="gazette-section-header__more">打开独立对比专题页 →</a>
     </div>
-    <CompareTable tableId="home-compare" showExtendedColumns={true} />
+    <CompareTable tableId="home-compare" showExtendedColumns={true} cardLimit={8} />
   </section>
 
   <Fragment slot="after-fullwidth">
@@ -302,146 +543,12 @@ const homeListSchema = {
     </div>
   </section>
 
-  <!-- 模块 10：2027九大核心推荐机场综合评估 -->
-  <section class="gazette-card">
-    <div class="gazette-section-header">
-      <div>
-        <span class="gazette-section-header__kicker">模块 10 · 编辑推荐顺序与结构评估</span>
-        <h2>2027九大核心推荐机场综合评估</h2>
-      </div>
-      <a href="/compare/" class="gazette-section-header__more">查看全部 34 家对比 →</a>
-    </div>
-    <p class="gazette-meta" style="margin-bottom: 12px;">
-      以下为本站编辑推荐顺序（前 9 家重点品牌），不代表统一环境下的实际网络性能排名。第 10–12 名依次为无忧连接、Firefly、全球云，其余品牌详见 34 家对比系统。
-    </p>
-    <div class="gazette-table-wrap">
-      <table class="gazette-table core9-eval-table">
-        <thead>
-          <tr>
-            <th style="white-space: nowrap;">推荐品牌</th>
-            <th style="white-space: nowrap;">套餐特色</th>
-            <th style="white-space: nowrap;">核心线路</th>
-            <th style="white-space: nowrap;">客服与售后</th>
-            <th style="white-space: nowrap;">客户端支持</th>
-            <th style="white-space: nowrap;">品牌资料状态</th>
-          </tr>
-        </thead>
-        <tbody>
-          {[
-            {
-              rank: '01',
-              name: '灵动云',
-              url: '/brands/lingdongyun/',
-              plan: '月付¥20/100GB起，含季/年付及不限时包，年付折月¥8.25。',
-              line: 'IEPL / IPLC / BGP（以面板为准）',
-              service: '提供在线客服；退款条款存在口径差异，购买前请确认。',
-              client: '官方 Win/Mac/Android 客户端；Clash 请咨询官方客服。',
-              status: '已核实 · 含60节点档案',
-            },
-            {
-              rank: '02',
-              name: '暮光加速',
-              url: '/brands/twilight/',
-              plan: '月付¥20/120GB起至1500GB，提供不限时流量包与年付轻量档。',
-              line: 'BGP（未独立验证）',
-              service: '工单与官网客服；未见完整官方退款协议，建议先月付。',
-              client: '支持常见桌面与移动客户端，订阅格式以账户后台为准。',
-              status: '历史资料已整理',
-            },
-            {
-              rank: '03',
-              name: '微风网络',
-              url: '/brands/breezenet/',
-              plan: '月付¥27/200GB起步容量充足，另配¥137年付档与总量包。',
-              line: 'IPLC（未独立验证）',
-              service: '提供工单支持；未取得完整现行退款细则，请谨慎预付。',
-              client: '支持多平台主流客户端，具体安装包需在后台核对。',
-              status: '含第三方单点快照',
-            },
-            {
-              rank: '04',
-              name: '飞猫云',
-              url: '/brands/flycat/',
-              plan: '月付¥25/150GB起四档规整，提供¥84年付学生档（折月¥7）。',
-              line: '未公开原始线路架构',
-              service: '提供售后工单；未确认无理由退款承诺，建议月付试用。',
-              client: '提及自研客户端及通用订阅，适配以面板帮助为准。',
-              status: '含第三方单点快照',
-            },
-            {
-              rank: '05',
-              name: '大佬云',
-              url: '/brands/dalaoyun/',
-              plan: '月付¥25/150GB起至600GB，年付活动包¥96（折月¥8）。',
-              line: 'IEPL / IPLC（未独立验证）',
-              service: '工单通道支持；未取得完整退款政策原文，请小额验证。',
-              client: '支持常规多端订阅导入，安装指引以账户后台为准。',
-              status: '历史资料已整理',
-            },
-            {
-              rank: '06',
-              name: 'FLYV（飞V）',
-              url: '/brands/flyv/',
-              plan: '月付¥25/150GB起至1800GB，年付¥99（折月¥8.25）。',
-              line: 'IEPL（未独立验证）',
-              service: '提供工单客服；未见明确退款承诺，下单前需核对条款。',
-              client: '支持常见多平台客户端，协议与配置以面板实际为准。',
-              status: '含2026-11-10实测图',
-            },
-            {
-              rank: '07',
-              name: '浪网',
-              url: '/brands/wavenet/',
-              plan: '月付¥30/150GB起，高阶档位达2000GB/月，年付¥119。',
-              line: 'IPLC / BGP（未独立验证）',
-              service: '工单渠道沟通；未获取现行完整退款协议，建议月付起步。',
-              client: '支持主流系统通用订阅，具体配置以官网文档为准。',
-              status: '含2026-11-10实测图',
-            },
-            {
-              rank: '08',
-              name: '隐形人',
-              url: '/brands/invisible/',
-              plan: '月付¥24/144GB起，支持VLESS协议，年付¥109（折月¥9.08）。',
-              line: 'IEPL（未独立验证）',
-              service: '提供客服工单；未见无条件退款条款，建议先月付体验。',
-              client: '提供官方客户端 V3.0.0（智能分流）及多平台支持。',
-              status: '含60节点与实测图',
-            },
-            {
-              rank: '09',
-              name: '梯子云',
-              url: '/brands/laddercloud/',
-              plan: '月付¥25/125GB起，年付¥89（折月¥7.42）门槛较低。',
-              line: 'IEPL（未独立验证）',
-              service: '工单渠道支持；未取得现行完整退款条款，请小额试单。',
-              client: '支持多客户端一键导入，兼容详情以账户帮助为准。',
-              status: '历史资料已整理',
-            },
-          ].map((row) => (
-            <tr>
-              <td style="white-space: nowrap; font-weight: 700;">
-                <span style="color: var(--primary); margin-right: 4px;">#{row.rank}</span>
-                <a href={row.url} style="text-decoration: none;">{row.name}</a>
-              </td>
-              <td>{row.plan}</td>
-              <td style="white-space: nowrap;">{row.line}</td>
-              <td>{row.service}</td>
-              <td>{row.client}</td>
-              <td style="white-space: nowrap;">{row.status}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
   <!-- 模块 11：最新文章 -->
   <section class="gazette-card">
     <div class="gazette-section-header">
       <div>
         <span class="gazette-section-header__kicker">模块 11 · 第一阶段 15 篇原创指南</span>
-        <h2>最新机场选购与测评指南文章</h2>
+        <h2>机场推荐指南：选购方法与测评文章</h2>
       </div>
       <a href="/articles/" class="gazette-section-header__more">阅读全部 15 篇文章 →</a>
     </div>
@@ -491,21 +598,317 @@ const homeListSchema = {
   </section>
 
   <!-- 模块 13：FAQ -->
-  <section class="gazette-card">
+  <section class="gazette-card" id="faq" aria-labelledby="faq-h2">
     <div class="gazette-section-header">
       <div>
-        <span class="gazette-section-header__kicker">模块 13 · 读者常见问题</span>
-        <h2>机场推荐与档案使用 FAQ</h2>
+        <span class="gazette-section-header__kicker">模块 13 · 读者常见问题（{homeFaqs.length} 问）</span>
+        <h2 id="faq-h2">机场推荐常见问题 FAQ</h2>
       </div>
     </div>
-    <div class="gazette-faq-list">
-      {homeFaqs.map((f, idx) => (
-        <div class="gazette-faq-item">
-          <div class="gazette-faq-item__q">Q{idx + 1}：{f.q}</div>
-          <p class="gazette-faq-item__a">{f.a}</p>
+    <nav class="home-faq-toc" aria-label="FAQ 分组目录">
+      {faqGroups.map((g) => (
+        <div class="home-faq-toc__group">
+          <strong>{g}</strong>
+          {homeFaqs.filter((f) => f.group === g).map((f) => (
+            <a href={`#${f.id}`}>{f.q}</a>
+          ))}
         </div>
       ))}
-    </div>
+    </nav>
+    {faqGroups.map((g) => (
+      <div class="home-faq-group">
+        <h3 class="home-faq-group__title">{g}</h3>
+        <div class="gazette-faq-list">
+          {homeFaqs.filter((f) => f.group === g).map((f) => (
+            <div class="gazette-faq-item" id={f.id}>
+              <h4 class="gazette-faq-item__q">Q{homeFaqs.indexOf(f) + 1}：{f.q}</h4>
+              <p class="gazette-faq-item__a">
+                {f.a}
+                {f.link && <> <a href={f.link.href}>{f.link.label} →</a></>}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
   </section>
   </Fragment>
 </GazetteLayout>
+
+<style>
+  /* 模块 10：九大核心推荐机场 · 卡片式评估列表 */
+  .core9-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .core9 {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    padding: 14px 16px 16px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .core9:nth-child(-n + 3) {
+    border-left-color: var(--primary);
+  }
+
+  .core9:hover {
+    border-color: #CFC8BB;
+    box-shadow: 0 2px 10px rgba(41, 41, 41, 0.06);
+  }
+
+  .core9__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  .core9__rank {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .core9__name {
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-main);
+    text-decoration: none;
+    margin-right: 4px;
+  }
+
+  .core9__name:hover {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+
+  .core9__lines {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .core9__tag {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    padding: 1px 7px;
+    color: #2B2D42;
+    background: var(--soft-bg);
+    border: 1px solid var(--border);
+  }
+
+  .core9__line-note {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .core9__status {
+    margin-left: auto;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    padding: 2px 9px;
+    white-space: nowrap;
+  }
+
+  .core9__status--verified {
+    color: #1B5E20;
+    background: #EDF7EE;
+    border: 1px solid #B7DFB9;
+  }
+
+  .core9__status--evidence {
+    color: var(--primary);
+    background: #FDF5F6;
+    border: 1px solid #E5C5CB;
+  }
+
+  .core9__status--neutral {
+    color: var(--text-secondary);
+    background: var(--page-bg);
+    border: 1px solid var(--border);
+  }
+
+  .core9__grid {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 14px;
+  }
+
+  .core9__cell dt {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+
+  .core9__cell dd {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--text-main);
+  }
+
+  .core9__cell--plan dd {
+    font-weight: 500;
+  }
+
+  .core9__title {
+    margin: 0;
+    font-size: inherit;
+    line-height: 1.3;
+  }
+
+  .core9__eval {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    background: var(--page-bg);
+    border: 1px solid var(--border);
+    display: grid;
+    gap: 6px;
+  }
+
+  .core9__row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .core9__row dt {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    padding-top: 2px;
+  }
+
+  .core9__row dd {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+
+  .core9__row--warn dt {
+    color: var(--primary);
+  }
+
+  .core9__actions {
+    margin-top: 10px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .core9-rest {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border: 1px dashed var(--border);
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+
+  .core9-rest__links {
+    display: inline;
+  }
+
+  .core9-rest__links a {
+    display: inline-block;
+    margin: 0 10px 0 0;
+  }
+
+  .core9-rest__more {
+    margin-top: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-weight: 600;
+  }
+
+  .home-faq-toc {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px 18px;
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    background: var(--page-bg);
+    border: 1px solid var(--border);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .home-faq-toc__group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .home-faq-group + .home-faq-group {
+    margin-top: 18px;
+  }
+
+  .home-faq-group__title {
+    font-size: 18px;
+    margin: 0 0 8px;
+    padding-left: 8px;
+    border-left: 3px solid var(--primary);
+  }
+
+  .home-faq-group :global(.gazette-faq-item__q) {
+    margin: 0 0 6px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .home-faq-group :global(.gazette-faq-item) {
+    scroll-margin-top: 72px;
+  }
+
+  @media (max-width: 760px) {
+    .core9 {
+      padding: 12px 14px 14px;
+    }
+
+    .core9__row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+
+    .core9__status {
+      margin-left: 0;
+    }
+
+    .core9__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .core9__cell {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .core9__cell dt {
+      margin: 3px 0 0;
+    }
+
+    .core9__cell dd {
+      font-size: 14px;
+    }
+  }
+</style>

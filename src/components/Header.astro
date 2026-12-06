@@ -11,8 +11,8 @@ const { currentPath } = Astro.props;
 <header>
   <div class="gazette-topbar">
     <div class="gazette-container gazette-topbar__inner">
-      <span><strong>独立内容声明：</strong>{SITE.announcement}</span>
-      <span><a href="/disclosure/">商业推广披露</a> · <a href="/methodology/">七维评选方法</a></span>
+      <span class="gazette-topbar__notice"><strong>独立内容声明：</strong>{SITE.announcement}</span>
+      <span class="gazette-topbar__links"><a href="/disclosure/">商业推广披露</a> · <a href="/methodology/">七维评选方法</a></span>
     </div>
   </div>
 
@@ -25,14 +25,17 @@ const { currentPath } = Astro.props;
       </a>
       <div class="gazette-masthead__meta">
         <span class="gazette-edition-badge">{SITE.edition}</span>
-        <span>官方域名：https://jichangtz.blog/</span>
+        <span class="gazette-masthead__domain">本站域名：https://jichangtz.blog/</span>
       </div>
     </div>
   </div>
+</header>
 
-  <nav class="gazette-nav" aria-label="全站主导航">
+<!-- 导航放在 header 之外，便于移动端 position: sticky 以 body 为容器全程吸顶 -->
+<nav class="gazette-nav" aria-label="全站主导航">
     <div class="gazette-container">
       <div class="gazette-nav__bar">
+        <a href="/" class="gazette-nav__home">{SITE.name} 2027</a>
         <button
           type="button"
           class="gazette-nav__toggle"
@@ -40,7 +43,8 @@ const { currentPath } = Astro.props;
           aria-expanded="false"
           aria-controls="primary-nav-list"
         >
-          <span>栏目导航菜单</span>
+          <span class="gazette-nav__burger" aria-hidden="true"><span></span></span>
+          <span class="gazette-nav__toggle-label">栏目导航</span>
         </button>
       </div>
       <ul class="gazette-nav__list" id="primary-nav-list">
@@ -63,16 +67,34 @@ const { currentPath } = Astro.props;
         })}
       </ul>
     </div>
-  </nav>
-</header>
+</nav>
 
 <script>
   const toggleBtn = document.getElementById('nav-toggle');
   const navList = document.getElementById('primary-nav-list');
   if (toggleBtn && navList) {
-    toggleBtn.addEventListener('click', () => {
-      const open = navList.classList.toggle('is-open');
+    const setOpen = (open: boolean) => {
+      navList.classList.toggle('is-open', open);
       toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    toggleBtn.addEventListener('click', () => {
+      setOpen(!navList.classList.contains('is-open'));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navList.classList.contains('is-open')) {
+        setOpen(false);
+        toggleBtn.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      const target = e.target as Node;
+      if (
+        navList.classList.contains('is-open') &&
+        !navList.contains(target) &&
+        !toggleBtn.contains(target)
+      ) {
+        setOpen(false);
+      }
     });
   }
 </script>

@@ -1,5 +1,9 @@
 ---
 import { FOOTER_LINKS, SITE } from '../lib/site';
+// 版权年份：建站年份 2026 起，按构建时的实际年份动态生成
+const startYear = 2026;
+const buildYear = new Date().getFullYear();
+const copyrightYears = buildYear > startYear ? `${startYear}–${buildYear}` : String(startYear);
 ---
 
 <footer class="gazette-footer">
@@ -41,7 +45,7 @@ import { FOOTER_LINKS, SITE } from '../lib/site';
     </div>
 
     <div class="gazette-footer__bottom">
-      <span>© 2027 {SITE.name}（jichangtz.blog）· 独立内容编辑部 · 资料基准日期 {SITE.archiveDate}</span>
+      <span>© {copyrightYears} {SITE.name}（jichangtz.blog）· 独立内容编辑部 · 资料基准日期 {SITE.archiveDate}</span>
       <span><a href="/sitemap.xml">Sitemap</a> · <a href="/robots.txt">Robots.txt</a> · <a href="/corrections/">纠错入口</a></span>
     </div>
   </div>

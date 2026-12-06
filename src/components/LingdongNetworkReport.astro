@@ -12,7 +12,8 @@ const { kpis, regionStats, nodes, broadbandTests, imageArchives, websiteHealthCh
     </div>
     <div style="font-size: 0.82rem; color: var(--text-muted); text-align: right;">
       <span>记录日期：{testsData.testDate}</span><br />
-      <span>数据来源：{testsData.testSource}</span>
+      <span>数据来源：{testsData.testSource}</span><br />
+      <span>来源等级：D 站长提供的测试截图（非本站独立测试）</span>
     </div>
   </div>
 
@@ -23,6 +24,9 @@ const { kpis, regionStats, nodes, broadbandTests, imageArchives, websiteHealthCh
       本模块收录的 60 个全球节点测试数据属于<strong>灵动云品牌官方客户端历史显示延迟记录</strong>（档案编号：{testsData.archiveId}，记录于 2026 年 11 月 29 日）。
       客户端显示延迟反映的是特定时间点客户端至接入网关的本地探测数值，<strong>不等于端到端实际下载速度、长期晚高峰可用率或真实物理往返时间</strong>。
       本站严格遵守客观评测原则，<strong>不将历史测试包装为当前实时监控，不虚构测速数据，亦不作为对未来网络稳定性的绝对保证</strong>。
+    </p>
+    <p style="margin: 6px 0 0 0; font-size: 0.88rem; line-height: 1.6; color: var(--text);">
+      <strong>两份节点记录分别保留：</strong>① 2026-10-21 面板截图公开核验 57 个在线节点（香港 20 / 台湾 10 / 美国 10 / 日本 9 / 新加坡 8），来源等级 C 第三方公开历史记录；② 2026-11-29 本报告 60 个节点延迟记录，来源等级 D 站长提供的测试截图。两份记录日期与来源不同，不合并为实时节点数量，实时数量请以账户面板为准。
     </p>
   </div>
 
@@ -257,9 +261,10 @@ const { kpis, regionStats, nodes, broadbandTests, imageArchives, websiteHealthCh
       <div style="border: 1px solid var(--border); background: #FFF; padding: 10px; display: flex; flex-direction: column;">
         <div style="position: relative; overflow: hidden; background: #F0EDE5; border: 1px solid #E2DED5; margin-bottom: 10px; cursor: pointer;" class="ldy-img-container" data-full-src={img.filePath}>
           <img
-            src={img.filePath}
+            src={(img as { thumbPath?: string }).thumbPath || img.filePath}
             alt={img.alt}
             loading="lazy"
+            decoding="async"
             style="width: 100%; height: 170px; object-fit: cover; display: block; transition: transform 0.2s ease;"
             class="ldy-thumb-img"
           />

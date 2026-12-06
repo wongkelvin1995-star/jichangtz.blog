@@ -24,7 +24,8 @@ const HOT_SHORT_COPY: Record<string, { displayName: string; blurb: string }> = {
 
 const airportById = new Map(airports.map((a) => [a.brandId, a]));
 
-const topHot = evaluation.rankings.overall.items.slice(0, 9).map((item) => {
+const HOT_VISIBLE = 9;
+const allRanked = evaluation.rankings.overall.items.map((item) => {
   const b = airportById.get(item.brandId);
   const custom = HOT_SHORT_COPY[item.brandId];
   const priceLabel =
@@ -43,7 +44,9 @@ const topHot = evaluation.rankings.overall.items.slice(0, 9).map((item) => {
   };
 });
 
-const latestArticles = getAllArticles().slice(0, 5);
+const topHot = allRanked.slice(0, HOT_VISIBLE);
+const restRanked = allRanked.slice(HOT_VISIBLE);
+const allArticles = getAllArticles();
 const recentBrands = airports.slice(0, 5).map((b) => {
   const custom = HOT_SHORT_COPY[b.brandId];
   return {
@@ -99,15 +102,37 @@ const recentBrands = airports.slice(0, 5).map((b) => {
           </li>
         ))}
       </ul>
+      {restRanked.length > 0 && (
+        <details class="sb-rank-more" open>
+          <summary class="sb-rank-more__summary">
+            <span class="sb-when-closed">展开全部 {allRanked.length} 家机场排名（另 {restRanked.length} 家）</span>
+            <span class="sb-when-open">收起第 {HOT_VISIBLE + 1}–{allRanked.length} 名</span>
+          </summary>
+          <ul class="sb-list sb-list--rest">
+            {restRanked.map((item) => (
+              <li class="sb-item">
+                <div class="sb-item__row">
+                  <span class="sb-item__left">
+                    <span class="sb-rank">#{item.rank}</span>
+                    <a href={item.url} class="sb-brand">{item.brandName}</a>
+                  </span>
+                  <span class="sb-price">{item.priceLabel}</span>
+                </div>
+                <p class="sb-blurb sb-blurb--clamp">{item.blurb}</p>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       <div class="sb-hot-footer">
         <a href="/brands/" class="sb-all-link">查看全部 {airports.length} 家品牌 →</a>
         <a href="/compare/" class="sb-all-link">全宽横向对比 →</a>
       </div>
     </section>
 
-    <!-- 2. 最新品牌测评 -->
+    <!-- 2. 重点品牌档案（按档案编号前 5 家，非按更新时间排序） -->
     <section class="gazette-widget sb-compact-widget">
-      <h3 class="gazette-widget__title">2. 最新品牌测评</h3>
+      <h3 class="gazette-widget__title">2. 重点品牌档案</h3>
       <ul class="sb-list">
         {recentBrands.map((b) => (
           <li class="sb-item sb-item--compact">
@@ -123,7 +148,7 @@ const recentBrands = airports.slice(0, 5).map((b) => {
     </section>
 
     <!-- 3. 折叠式更多栏目与声明（避免侧栏过高撑破 Sticky 视口） -->
-    <details class="gazette-widget sb-more-details">
+    <details class="gazette-widget sb-more-details" open>
       <summary class="sb-more-summary">更多榜单入口、指南与披露 ▾</summary>
       <div class="sb-more-body">
         <h4 class="sb-subhead">排行榜快速入口</h4>
@@ -139,10 +164,10 @@ const recentBrands = airports.slice(0, 5).map((b) => {
 
         <h4 class="sb-subhead">机场选购指南</h4>
         <ul class="sb-mini-links">
-          {latestArticles.map((art) => (
+          {allArticles.map((art) => (
             <li><a href={art.url}>{art.title}</a></li>
           ))}
-          <li><a href="/articles/">浏览全部 15 篇指南 →</a></li>
+          <li><a href="/articles/">进入指南栏目页（共 {allArticles.length} 篇）→</a></li>
         </ul>
 
         <h4 class="sb-subhead">评选方法与商业披露</h4>
@@ -310,6 +335,57 @@ const recentBrands = airports.slice(0, 5).map((b) => {
     text-decoration: underline;
   }
 
+  .sb-rank-more {
+    margin-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .sb-rank-more__summary {
+    padding: 8px 0 4px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .sb-rank-more__summary::-webkit-details-marker,
+  .sb-more-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sb-rank-more__summary:focus:not(:focus-visible),
+  .sb-more-summary:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  .sb-rank-more__summary::after {
+    content: " ▾";
+  }
+
+  .sb-rank-more[open] > .sb-rank-more__summary::after {
+    content: " ▴";
+  }
+
+  .sb-when-open {
+    display: none;
+  }
+
+  .sb-rank-more[open] .sb-when-open {
+    display: inline;
+  }
+
+  .sb-rank-more[open] .sb-when-closed {
+    display: none;
+  }
+
+  .sb-blurb--clamp {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
   .sb-more-details {
     padding: 12px 16px;
   }
@@ -392,18 +468,12 @@ const recentBrands = airports.slice(0, 5).map((b) => {
           track.classList.add('is-unstick');
           return;
         }
-        // Only keep sticky active if the hot widget fits comfortably in viewport
-        const hotWidget = track.querySelector('.sb-hot-widget');
+        // 只有整个侧栏完整放得进视口时才吸顶；放不下就随页面正常滚动，
+        // 避免“重点品牌档案”和折叠栏被视口底部截断、要滑到页底才看得到。
         const totalHeight = track.scrollHeight;
         const maxAllowed = window.innerHeight - 36;
         if (totalHeight > maxAllowed) {
-          // If expanded or tall viewport, keep hot widget sticky only if it alone fits, else unstick
-          if (hotWidget && hotWidget.offsetHeight <= maxAllowed) {
-            track.classList.remove('is-unstick');
-            track.style.top = '20px';
-          } else {
-            track.classList.add('is-unstick');
-          }
+          track.classList.add('is-unstick');
         } else {
           track.classList.remove('is-unstick');
           track.style.top = '20px';
@@ -413,7 +483,7 @@ const recentBrands = airports.slice(0, 5).map((b) => {
 
     syncStickySidebar();
     window.addEventListener('resize', syncStickySidebar, { passive: true });
-    document.querySelectorAll('.sb-more-details').forEach((d) => {
+    document.querySelectorAll('[data-sticky-sidebar] details').forEach((d) => {
       d.addEventListener('toggle', syncStickySidebar);
     });
   })();

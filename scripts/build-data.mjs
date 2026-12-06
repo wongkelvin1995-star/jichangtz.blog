@@ -406,14 +406,19 @@ function parsePlanRow(row, brandId, couponCode) {
   const isCustom = /定制/.test(name);
   const hasConflict = /冲突|不明|差异/.test(rawQuota) || isHistoricalAlt;
 
-  let priceStatusLabel = '第三方资料已核实';
+  // 来源等级：A 品牌方提供资料 / B 官方公开页面 / C 第三方公开历史记录 / D 站长测试截图 / E 本站独立测试 / F 尚未核实
+  // 历史报价均未在当期结算页复核；不同来源冲突时保留全部记录并标注“待核实”，不挑选较低价格。
+  let priceStatusLabel = 'C 第三方记录';
   let priceStatusTone = 'thirdparty';
-  if (brandId === 'lingdongyun' && !hasConflict) {
-    priceStatusLabel = '历史价格已核实';
-    priceStatusTone = 'verified';
-  } else if (hasConflict || isCustom) {
-    priceStatusLabel = '尚未复核';
+  if (hasConflict) {
+    priceStatusLabel = '待核实 · 口径冲突';
     priceStatusTone = 'unverified';
+  } else if (isCustom) {
+    priceStatusLabel = '待核实 · 定制';
+    priceStatusTone = 'unverified';
+  } else if (brandId === 'lingdongyun') {
+    priceStatusLabel = 'A + C 历史记录';
+    priceStatusTone = 'verified';
   }
 
   let couponShort = couponCode === '无可靠记录' ? '—' : couponCode;

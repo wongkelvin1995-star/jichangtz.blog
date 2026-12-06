@@ -1,0 +1,19 @@
+{
+  "_note": "sitemap lastmod 手动台账：仅在页面正文内容实际变动时更新对应日期，不随构建自动刷新。品牌页取本表与档案 updated_at 中较新的日期；文章页以文章 frontmatter updated_at 为准。",
+  "pages": {
+    "/": { "date": "2026-12-06", "change": "首页 title/H1/描述调整，年度推荐区去重为前 9 家，补充证据等级字段，FAQ 扩充为 15 问" },
+    "/reviews/": { "date": "2026-12-02", "change": "新增 7 大时段节点实测总览与 6 家品牌节点图" },
+    "/updates/": { "date": "2026-12-06", "change": "新增 2026-12-02 测速更新与 2026-12-06 SEO/资料修补记录" },
+    "/value/": { "date": "2026-12-06", "change": "优惠码状态改为“档案记录 · 未在结算页试券”" },
+    "/editorial-policy/": { "date": "2026-12-06", "change": "审核状态说明与 A–F 来源等级" }
+  },
+  "brandsAll": { "date": "2026-12-06", "change": "全部品牌页价格来源等级（A–F）与待核实标注、档案版本显示修正" },
+  "brands": {
+    "/brands/twilight/": { "date": "2026-12-02", "change": "收录站长节点实测图" },
+    "/brands/invisible/": { "date": "2026-12-02", "change": "收录站长节点实测图（更新资讯）" },
+    "/brands/flycat/": { "date": "2026-12-02", "change": "收录站长节点实测图（更新资讯）" },
+    "/brands/laddercloud/": { "date": "2026-12-02", "change": "收录站长节点实测图" },
+    "/brands/flyv/": { "date": "2026-12-02", "change": "收录站长节点实测图（更新资讯）" },
+    "/brands/lingdongyun/": { "date": "2026-12-02", "change": "节点图替换为新版 60 节点图" }
+  }
+}

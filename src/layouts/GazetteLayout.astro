@@ -36,6 +36,9 @@ const {
 } = Astro.props;
 
 const canonical = canonicalUrl(canonicalPath);
+// 全站默认分享图（scripts/generate-og-image.mjs 生成）
+const ogImageUrl = `${SITE.domain}/og/jichangtz-2027.png`;
+const ogImageAlt = '机场推荐 2027：34 家品牌档案、年度排行榜、横向比较与选购指南';
 
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -52,6 +55,7 @@ const organizationSchema = {
   name: `${SITE.name} 编辑部`,
   url: `${SITE.domain}/`,
   logo: `${SITE.domain}/favicon.svg`,
+  image: ogImageUrl,
 };
 
 const breadcrumbSchema =
@@ -88,7 +92,8 @@ const allSchemas = [
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#842C3B" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -102,18 +107,24 @@ const allSchemas = [
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={`${SITE.name} 2027`} />
-    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
-    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    {ogType === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {ogType === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
 
     {allSchemas.map((schema) => (
       <JsonLd data={schema} />
     ))}
   </head>
-  <body>
+  <body id="top">
+    <a href="#main-content" class="gazette-skip-link">跳到正文</a>
     <Header currentPath={canonicalPath} />
 
     <div class="gazette-container">
@@ -163,5 +174,26 @@ const allSchemas = [
     )}
 
     <Footer />
+
+    <a href="#top" class="gazette-backtop" id="back-to-top" aria-label="返回页面顶部">↑<span>顶部</span></a>
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById('back-to-top');
+        if (!btn) return;
+        var ticking = false;
+        function sync() {
+          ticking = false;
+          btn.classList.toggle('is-visible', window.scrollY > window.innerHeight * 1.5);
+        }
+        window.addEventListener('scroll', function () {
+          if (!ticking) { ticking = true; requestAnimationFrame(sync); }
+        }, { passive: true });
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        sync();
+      })();
+    </script>
   </body>
 </html>

@@ -1,6 +1,7 @@
 ---
 import GazetteLayout from '../layouts/GazetteLayout.astro';
 import airports from '../data/airports.json';
+import nodeTests from '../data/node-tests.json';
 import { getAllArticles } from '../lib/articles';
 
 const articles = getAllArticles().filter((a) => [2, 3, 7, 8, 12, 13].includes(a.order));
@@ -16,12 +17,21 @@ interface AuditRow {
   badgeTone: 'primary' | 'verified' | 'neutral' | 'warn';
   evidenceTitle: string;
   image?: string;
+  thumb?: string;
   imageCaption?: string;
   speedSummary: string;
   latencySummary: string;
+  update?: { slot: string; headline: string; href: string; image: string; caption: string };
 }
 
 const byId = new Map(airports.map((a) => [a.brandId, a]));
+
+// 与旧测速图差异较大的新节点图：保留旧记录，以“测速更新资讯”形式附加
+const nodeUpdates = new Map(
+  nodeTests.reports
+    .filter((r) => r.status === 'ready' && r.relation === 'update' && r.image)
+    .map((r) => [r.brandId, r])
+);
 
 // 固定前 9 位顺序：灵动云、暮光、微风、飞猫、大佬、FLYV、浪网、隐形人、梯子
 const TOP9_OVERRIDES: Record<string, Partial<AuditRow>> = {
@@ -31,21 +41,24 @@ const TOP9_OVERRIDES: Record<string, Partial<AuditRow>> = {
     badgeTone: 'primary',
     evidenceTitle: '具备官方客户端60节点延迟档案与分地区宽带历史测速（非本站实时测速）',
     image: '/images/tests/lingdongyun/lingdongyun-full-report-light.png',
+    thumb: '/images/tests/lingdongyun/lingdongyun-full-report-light-thumb.webp',
     imageCaption: '灵动云 · 全球节点与宽带性能实测汇总报告（历史记录）',
     speedSummary:
       '2026-10-23广州天河公开下午记录：香港24.10Mbps、日本24.92Mbps、美国18.25Mbps、新加坡18.14Mbps；另含2026-10-28/31联通宽带Cloudflare四组测速（香港10.8/16.0Mbps、新加坡13.2/18.7Mbps、美国7.07/9.06Mbps）。',
     latencySummary:
-      '2026-11-29官方客户端60节点档案：最低10ms、平均41.8ms（新加坡10–18ms、香港26–29ms、台湾34–39ms、日本46–52ms、美国96–103ms）。',
+      '2026-11-29 20:00–21:00 晚间核心高峰官方客户端60节点档案：100% 连通零超时，最低10ms、平均41.8ms（新加坡10–18ms、香港26–29ms、台湾34–39ms、日本46–52ms、美国96–103ms）。',
   },
   twilight: {
-    badgeText: '快照重合存疑',
-    badgeNote: '不予采信',
-    badgeTone: 'warn',
-    evidenceTitle: '外部快照存在跨品牌重合疑点（不采信为有效测速）',
+    badgeText: '站长节点实测图',
+    badgeNote: '2026-12-02 收录',
+    badgeTone: 'neutral',
+    evidenceTitle: '品牌站长提供的原套餐节点延迟图（北京时间 01:00 - 02:00，非本站独立实测）',
+    image: '/images/tests/node-reports/twilight-node-latency-0100-0200.webp',
+    imageCaption: '暮光加速 · 宽带节点实测图（北京时间 01:00 - 02:00 · 来自站长提供）',
     speedSummary:
-      '外部测评所列节点快照与其他品牌重合，本站按严谨编辑原则不予采信为该品牌性能证据。',
+      '本次节点图仅含客户端延迟，不含带宽吞吐测试，暂无可引用的下载/上传速率。此前外部测评中与其他品牌重合的 60 节点快照仍不采信。',
     latencySummary:
-      '因历史外部快照归属存疑，暂不引用延迟数值，建议首月小额自测本地运营商表现。',
+      '01:00 - 02:00 凌晨低峰：60 节点全通（100%），均延 71.8ms，最低 42ms；日本 44.5ms、台湾 61.2ms、香港 70.8ms、新加坡 80.4ms、美国 103.1ms。',
   },
   breezenet: {
     badgeText: '第三方单点快照',
@@ -120,14 +133,16 @@ const TOP9_OVERRIDES: Record<string, Partial<AuditRow>> = {
       '香港03 Ping 138.45 ms、抖动 4.19 ms；客户端 5 地区 60 节点实测：日本 43–47ms（均46ms）、台湾 60–68ms（均63ms）、香港 66–73ms（均69ms）、新加坡 76–84ms（1超时）、美国 98–106ms。',
   },
   laddercloud: {
-    badgeText: '快照重合存疑',
-    badgeNote: '不予采信',
-    badgeTone: 'warn',
-    evidenceTitle: '外部快照存在跨品牌重合疑点（不采信为有效测速）',
+    badgeText: '站长节点实测图',
+    badgeNote: '2026-12-02 收录',
+    badgeTone: 'neutral',
+    evidenceTitle: '品牌站长提供的原套餐节点延迟图（北京时间 14:00 - 15:00，非本站独立实测）',
+    image: '/images/tests/node-reports/laddercloud-node-latency-1400-1500.webp',
+    imageCaption: '梯子云 · 宽带节点实测图（北京时间 14:00 - 15:00 · 来自站长提供）',
     speedSummary:
-      '外部测评所列节点快照与其他品牌重合，本站按严谨编辑原则不予采信为该品牌性能证据。',
+      '本次节点图仅含客户端延迟，不含带宽吞吐测试，暂无可引用的下载/上传速率。此前外部测评中与其他品牌重合的 60 节点快照仍不采信。',
     latencySummary:
-      '因历史外部快照归属存疑，暂不引用延迟数值，建议首月小额自测本地运营商表现。',
+      '14:00 - 15:00 下午平稳期：49 个可识别节点响应 48（98.0%），均延 81.8ms；台湾 60.1ms、新加坡 78.9ms、香港 84.8ms（香港04/20 超 200ms）、美国 100.0ms，日本单节点超时。',
   },
 };
 
@@ -153,7 +168,17 @@ const auditRows: AuditRow[] = [
     const ov = TOP9_OVERRIDES[id] || {};
     const displayBrand = ov.brandName || b.brandName.replace(/（.*）/, '');
     const aliasMatch = b.brandName.match(/（(.*)）/);
+    const nu = nodeUpdates.get(id);
     return {
+      update: nu
+        ? {
+            slot: nu.slot,
+            headline: nu.headline,
+            href: `${b.url}#node-latency-report`,
+            image: nu.image!,
+            caption: `${displayBrand} · 宽带节点实测图（北京时间 ${nu.slot} · 来自站长提供）`,
+          }
+        : undefined,
       rankLabel: `#${String(idx + 1).padStart(2, '0')}`,
       brandId: b.brandId,
       brandName: displayBrand,
@@ -188,8 +213,20 @@ const auditRows: AuditRow[] = [
   }),
 ];
 
+const nodeReports = nodeTests.reports.map((r) => ({
+  ...r,
+  url: byId.get(r.brandId)?.url || '/brands/',
+}));
+const readyNodeReports = nodeReports.filter((r) => r.status === 'ready').length;
+
 const withValidEvidenceCount = auditRows.filter((r) => r.badgeTone !== 'warn').length;
-const overlapSuspectedCount = airports.filter((a) => a.testInfo.evidenceLevel.includes('重合')).length;
+// 已有站长节点图的品牌不再计入“仅有重合快照、无有效证据”
+const brandsWithNodeChart = new Set(
+  nodeTests.reports.filter((r) => r.status === 'ready').map((r) => r.brandId)
+);
+const overlapSuspectedCount = airports.filter(
+  (a) => a.testInfo.evidenceLevel.includes('重合') && !brandsWithNodeChart.has(a.brandId)
+).length;
 ---
 
 <GazetteLayout
@@ -203,8 +240,59 @@ const overlapSuspectedCount = airports.filter((a) => a.testInfo.evidenceLevel.in
     <span class="gazette-section-header__kicker">测评与证据审计专栏</span>
     <h1>2027 机场测评专题：历史测试证据分级与深度报告</h1>
     <p>
-      机场推荐 2027 编辑部坚持“不把他人测试写成自己实测，不把重合快照当作独立成绩”。在全部 34 家档案中，具备可归属历史测速、站长实测报告或 RTT 快照线索的品牌共 <strong>{withValidEvidenceCount}</strong> 家；另有 <strong>{overlapSuspectedCount}</strong> 家因外部 60 节点快照与其他品牌重合而不予采信；其余品牌当前缺少可比较的独立实测样本。
+      机场推荐 2027 编辑部坚持“不把他人测试写成自己实测，不把重合快照当作独立成绩”。在全部 34 家档案中，具备可归属历史测速、站长实测报告、站长节点延迟图或 RTT 快照线索的品牌共 <strong>{withValidEvidenceCount}</strong> 家；{overlapSuspectedCount > 0 ? <>另有 <strong>{overlapSuspectedCount}</strong> 家因外部 60 节点快照与其他品牌重合而不予采信；</> : <>暮光加速、梯子云此前的外部重合快照仍不采信，现以站长提供的节点图为准；</>}其余品牌当前缺少可比较的独立实测样本。
     </p>
+  </section>
+
+  <section class="gazette-card" id="node-timeslots" style="border-top:3px solid var(--primary);">
+    <div class="gazette-section-header">
+      <div>
+        <span class="gazette-section-header__kicker">宽带节点实测图 · 全时段整理（来自站长提供）</span>
+        <h2>7 大时段机场节点实测总览与适用人群</h2>
+      </div>
+      <div style="font-size: 13px; color: var(--text-muted);">
+        已出图 {readyNodeReports} / {nodeReports.length} · {nodeTests.timezone}
+      </div>
+    </div>
+    <p class="gazette-meta">
+      测试定位：{nodeTests.location}。同一品牌只对应一个测试时段，不同时段之间的网络负载不同，<strong>不同品牌的数值不能直接横向排名</strong>。{nodeTests.notice}
+    </p>
+
+    <ol class="nt-grid">
+      {nodeReports.map((r) => (
+        <li class={`nt-card ${r.status !== 'ready' ? 'nt-card--pending' : ''}`}>
+          <div class="nt-card__head">
+            <span class="nt-slot">{String(r.order).padStart(2, '0')} · {r.slot}</span>
+            <span class="nt-slot-label">{r.slotLabel}</span>
+          </div>
+          <h3 class="nt-brand"><a href={r.url}>{r.brandName}</a>{r.testDate && <small>（{r.testDate}）</small>}</h3>
+          <div class="nt-card__body">
+            <div>
+              <p class="nt-headline">{r.headline}</p>
+              <p class="nt-window"><strong>推荐时段：</strong>{r.recommendedWindow}</p>
+              <p class="nt-aud"><strong>适合人群：</strong>{r.audienceSummary}</p>
+            </div>
+            {r.image ? (
+              <button
+                type="button"
+                class="nt-thumb"
+                data-lightbox-src={r.image}
+                data-lightbox-caption={`${r.brandName} · 宽带节点实测图（北京时间 ${r.slot}）`}
+                aria-label={`放大查看 ${r.brandName} 节点实测图`}
+              >
+                <img src={r.image} width={r.width} height={r.height} loading="lazy" decoding="async" alt={`${r.brandName}宽带节点实测图 ${r.slot}`} />
+                <span>点击放大</span>
+              </button>
+            ) : (
+              <span class="nt-pending">待补原图</span>
+            )}
+          </div>
+          <a href={r.status === 'ready' ? `${r.url}#node-latency-report` : r.url} class="nt-more">
+            {r.status === 'ready' ? '查看完整地区数据 →' : '查看品牌档案 →'}
+          </a>
+        </li>
+      ))}
+    </ol>
   </section>
 
   <section class="gazette-card">
@@ -273,7 +361,7 @@ const overlapSuspectedCount = airports.filter((a) => a.testInfo.evidenceLevel.in
                     data-lightbox-caption={row.imageCaption || `${row.brandName} 实测图`}
                     aria-label={`放大查看 ${row.brandName} 测试图`}
                   >
-                    <img src={row.image} alt={`${row.brandName} 实测报告图`} loading="lazy" />
+                    <img src={row.thumb || row.image} alt={`${row.brandName} 实测报告图`} loading="lazy" decoding="async" />
                     <span class="ra-thumb-hint">点击放大</span>
                   </button>
                 ) : (
@@ -281,7 +369,22 @@ const overlapSuspectedCount = airports.filter((a) => a.testInfo.evidenceLevel.in
                 )}
               </td>
               <td class="col-speed">{row.speedSummary}</td>
-              <td class="col-latency">{row.latencySummary}</td>
+              <td class="col-latency">
+                {row.latencySummary}
+                {row.update && (
+                  <div class="ra-update">
+                    <span class="ra-update__tag">测速更新资讯 · {nodeTests.archivedAt}</span>
+                    北京时间 {row.update.slot} 节点图：{row.update.headline}。
+                    <button
+                      type="button"
+                      class="ra-update__btn"
+                      data-lightbox-src={row.update.image}
+                      data-lightbox-caption={row.update.caption}
+                    >看新图</button>
+                    · <a href={row.update.href}>地区明细 →</a>
+                  </div>
+                )}
+              </td>
             </tr>
           ))}
         </tbody>
@@ -308,6 +411,139 @@ const overlapSuspectedCount = airports.filter((a) => a.testInfo.evidenceLevel.in
 </GazetteLayout>
 
 <style>
+  .nt-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+  }
+
+  .nt-card {
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    background: var(--page-bg);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .nt-card--pending {
+    border-top-color: var(--border);
+    background: #FBFAF7;
+  }
+
+  .nt-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 10px;
+  }
+
+  .nt-slot {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nt-slot-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .nt-brand {
+    font-size: 19px;
+    margin: 0;
+  }
+
+  .nt-brand a {
+    text-decoration: none;
+    color: var(--text-main);
+  }
+
+  .nt-brand a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+  }
+
+  .nt-brand small {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-left: 4px;
+  }
+
+  .nt-card__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 92px;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .nt-card__body p {
+    font-size: 14px;
+    line-height: 1.65;
+    margin-bottom: 6px;
+  }
+
+  .nt-headline {
+    font-weight: 600;
+  }
+
+  .nt-thumb {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 3px;
+    background: #FFF;
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  .nt-thumb:hover {
+    border-color: var(--primary);
+  }
+
+  .nt-thumb img {
+    width: 84px;
+    height: 120px;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .nt-thumb span {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .nt-pending {
+    display: block;
+    padding: 34px 4px;
+    font-size: 12px;
+    text-align: center;
+    color: var(--text-muted);
+    border: 1px dashed var(--border);
+  }
+
+  .nt-more {
+    margin-top: auto;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  @media (max-width: 480px) {
+    .nt-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
   .review-audit-table {
     width: 100%;
     min-width: 1040px;
@@ -468,6 +704,34 @@ const overlapSuspectedCount = airports.filter((a) => a.testInfo.evidenceLevel.in
     color: var(--primary);
     font-weight: 600;
     line-height: 1.2;
+  }
+
+  .ra-update {
+    margin-top: 8px;
+    padding: 7px 9px;
+    font-size: 13px;
+    line-height: 1.6;
+    background: #FFFDF5;
+    border: 1px solid #E5D4A1;
+    border-left: 3px solid #C08A1E;
+  }
+
+  .ra-update__tag {
+    display: inline-block;
+    margin-right: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #7A5C1E;
+  }
+
+  .ra-update__btn {
+    padding: 0 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--primary);
+    background: #FFF;
+    border: 1px solid var(--primary);
+    cursor: pointer;
   }
 
   .ra-no-shot {

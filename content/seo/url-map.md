@@ -77,8 +77,8 @@
 ## 四、第一阶段原创深度文章（15 篇 + 文章总目录 1 个 = 16 个）
 
 - `/articles/` — 深度指南与原创测评文章总目录
-01. `/articles/2027-airport-recommendation/` — 2027机场推荐：如何选择适合自己的机场
-02. `/articles/2027-airport-ranking/` — 2027机场排行榜：品牌评选方法与比较标准
+01. `/articles/2027-airport-recommendation/` — 如何选择适合自己的机场：预算、流量与设备选购方法
+02. `/articles/2027-airport-ranking/` — 机场推荐榜单评选标准：七大维度、证据等级与佣金隔离
 03. `/articles/stable-airport-selection/` — 稳定机场推荐：应该关注哪些实际指标
 04. `/articles/value-airport-guide/` — 高性价比机场推荐：如何比较套餐价值
 05. `/articles/budget-airport-guide/` — 便宜机场推荐：低价套餐是否值得选择
@@ -91,6 +91,6 @@
 12. `/articles/peak-hour-performance/` — 机场晚高峰表现：如何判断线路稳定性
 13. `/articles/airport-speed-test-authenticity/` — 机场测速真实性：如何分辨宣传图与实测数据
 14. `/articles/airport-use-cases/` — 游戏、视频与 AI 场景的机场选择标准
-15. `/articles/airport-buying-checklist/` — 2027机场推荐避坑指南：购买前检查清单
+15. `/articles/airport-buying-checklist/` — 机场购买避坑指南：付款前 12 项检查清单
 
 **全站可收录规范 URL 合计：73 个页面（0 空白页、0 重复页、0 外部站群链接）。**

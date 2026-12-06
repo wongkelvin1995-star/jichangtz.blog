@@ -53,9 +53,17 @@ const priorityFor = (r) => {
   return '0.7';
 };
 
+// 页面内容实际变动台账（content/data/page-updates.json），不使用构建当天日期
+const pageUpdatesFile = path.join(ROOT, 'content', 'data', 'page-updates.json');
+const pageUpdates = fs.existsSync(pageUpdatesFile) ? JSON.parse(fs.readFileSync(pageUpdatesFile, 'utf8')) : {};
+const maxDate = (...dates) => dates.filter(Boolean).sort().at(-1);
+
 const lastmodFor = (r) => {
-  if (brandDates[r]) return brandDates[r];
+  if (brandDates[r]) {
+    return maxDate(brandDates[r], pageUpdates.brands?.[r]?.date, pageUpdates.brandsAll?.date);
+  }
   if (articleDates[r]) return articleDates[r];
+  if (pageUpdates.pages?.[r]) return pageUpdates.pages[r].date;
   if (r === '/brands/') return '2026-11-28';
   return '2026-11-30';
 };

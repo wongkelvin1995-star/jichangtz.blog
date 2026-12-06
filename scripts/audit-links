@@ -74,7 +74,12 @@ for (const p of pages) {
     } else if (href.startsWith('/')) {
       internalChecked++;
       const cleanPath = href.split('#')[0].split('?')[0];
-      if (cleanPath === '/sitemap.xml' || cleanPath === '/robots.txt' || cleanPath.startsWith('/favicon')) {
+      if (
+        cleanPath === '/sitemap.xml' ||
+        cleanPath === '/robots.txt' ||
+        cleanPath.startsWith('/favicon') ||
+        cleanPath.startsWith('/images/')
+      ) {
         const assetFile = path.join(DIST, cleanPath.slice(1));
         if (!fs.existsSync(assetFile)) errors.push(`${p.route}: missing static link ${cleanPath}`);
       } else {

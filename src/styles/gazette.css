@@ -1,8 +1,9 @@
+/* 字重：正文 400 / 导航与卡片标题 600 / H1–H2 700。
+   2026-12-06 移除 sans 500 与 serif 600 两组 @font-face（使用极少），阻塞渲染的 CSS 约减少三分之一；
+   这两档字重会由浏览器回退到相邻字重，字体家族不变。 */
 @import "@fontsource/noto-sans-sc/400.css";
-@import "@fontsource/noto-sans-sc/500.css";
 @import "@fontsource/noto-sans-sc/600.css";
 @import "@fontsource/noto-sans-sc/700.css";
-@import "@fontsource/noto-serif-sc/600.css";
 @import "@fontsource/noto-serif-sc/700.css";
 
 :root {
@@ -17,11 +18,14 @@
   --accent: #A68B62;
   --soft-bg: #F0EDE6;
 
+  /* 正文字体栈：Inter 仅在本机已安装时用于拉丁字符（不加载网络字体）；
+     系统中文字体（苹方 / 微软雅黑）排在 Noto Sans SC 网络字体之前——实测若 Noto 在前，
+     Windows 移动端 /value/ 字体替换导致 CLS 由 0.001 升至 0.18，故 Noto 仅作无系统中文字体时的后备。 */
   --font-body:
-    "Microsoft YaHei",
+    Inter,
     "PingFang SC",
+    "Microsoft YaHei",
     "Noto Sans SC",
-    "Source Han Sans SC",
     system-ui,
     sans-serif;
 
@@ -59,7 +63,7 @@ body {
   margin: 0;
   background-color: var(--page-bg);
   color: var(--text-main);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 400;
   line-height: 1.8;
   overflow-x: clip;
@@ -94,7 +98,7 @@ h2 {
 }
 
 h3 {
-  font-size: 22px;
+  font-size: 20px;
   line-height: 1.4;
   margin-bottom: 10px;
 }
@@ -304,7 +308,8 @@ img {
   display: none;
   align-items: center;
   gap: 8px;
-  padding: 10px 14px;
+  min-height: 40px;
+  padding: 8px 12px;
   margin: 6px 0;
   background-color: var(--soft-bg);
   border: 1px solid var(--border);
@@ -312,6 +317,130 @@ img {
   font-size: 15px;
   font-weight: 500;
   cursor: pointer;
+}
+
+.gazette-nav__home {
+  display: none;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.gazette-nav__home:hover {
+  color: var(--primary);
+}
+
+/* 三横线汉堡图标，展开时变为 × */
+.gazette-nav__burger {
+  position: relative;
+  width: 18px;
+  height: 14px;
+  display: inline-block;
+}
+
+.gazette-nav__burger::before,
+.gazette-nav__burger::after,
+.gazette-nav__burger span {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: currentColor;
+  transition: transform 0.2s ease, opacity 0.2s ease, top 0.2s ease;
+}
+
+.gazette-nav__burger::before { top: 0; }
+.gazette-nav__burger span { top: 6px; }
+.gazette-nav__burger::after { top: 12px; }
+
+.gazette-nav__toggle[aria-expanded="true"] .gazette-nav__burger::before {
+  top: 6px;
+  transform: rotate(45deg);
+}
+
+.gazette-nav__toggle[aria-expanded="true"] .gazette-nav__burger span {
+  opacity: 0;
+}
+
+.gazette-nav__toggle[aria-expanded="true"] .gazette-nav__burger::after {
+  top: 6px;
+  transform: rotate(-45deg);
+}
+
+/* Skip link & back-to-top */
+.gazette-skip-link {
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  z-index: 100;
+  padding: 8px 14px;
+  background-color: var(--primary);
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.gazette-skip-link:focus {
+  top: 8px;
+  color: #FFFFFF;
+}
+
+.gazette-backtop {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 40;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+  background-color: var(--surface);
+  border: 1px solid var(--primary);
+  box-shadow: 0 2px 8px rgba(41, 41, 41, 0.15);
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.gazette-backtop span {
+  font-size: 11px;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.gazette-backtop.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.gazette-backtop:hover {
+  color: #FFFFFF;
+  background-color: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .gazette-backtop,
+  .gazette-nav__burger::before,
+  .gazette-nav__burger::after,
+  .gazette-nav__burger span {
+    transition: none;
+  }
 }
 
 /* Breadcrumb */
@@ -697,7 +826,7 @@ img {
 
 /* Article Prose */
 .gazette-prose {
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.85;
   color: var(--text-main);
 }
@@ -887,6 +1016,140 @@ img {
   }
 }
 
+/* 平板（769–1080px）：侧栏落到正文下方后改为两列，减少纵向长度 */
+@media (min-width: 769px) and (max-width: 1080px) {
+  .gazette-sidebar .sb-sticky-track[data-sticky-sidebar] {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .gazette-sidebar .sb-more-details {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 64px;
+  }
+
+  /* 顶部声明条：压缩为两行，不再占据半屏 */
+  .gazette-topbar {
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+
+  .gazette-topbar__inner {
+    padding: 6px 0;
+    gap: 2px 12px;
+  }
+
+  .gazette-topbar__notice {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* 报头：隐藏英文 kicker、副标题与域名行，保留品牌名与版次 */
+  .gazette-masthead__inner {
+    padding: 14px 0 12px;
+    gap: 8px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  /* 手机端品牌名由吸顶导航承担，报头只保留版次与资料基准 */
+  .gazette-brand,
+  .gazette-masthead__domain {
+    display: none;
+  }
+
+  .gazette-masthead {
+    border-bottom-width: 3px;
+  }
+
+  .gazette-masthead__inner {
+    padding: 8px 0;
+  }
+
+  .gazette-edition-badge {
+    font-size: 12px;
+    padding: 2px 8px;
+  }
+
+  /* 导航：吸顶 + 品牌名 + 汉堡按钮 */
+  .gazette-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 1px 0 var(--border), 0 2px 6px rgba(41, 41, 41, 0.06);
+  }
+
+  .gazette-nav__home {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .gazette-nav__list.is-open {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+    max-height: calc(100vh - 60px);
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .gazette-nav__link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .gazette-nav__link.is-active {
+    border-bottom: 2px solid var(--primary);
+  }
+
+  .gazette-breadcrumb {
+    font-size: 13px;
+    padding-top: 10px;
+  }
+
+  .gazette-grid {
+    padding: 16px 0 32px;
+    gap: 20px;
+  }
+
+  .gazette-hero .gazette-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .gazette-disclosure-bar {
+    padding: 10px 12px;
+  }
+
+  .gazette-section-header {
+    margin-bottom: 14px;
+  }
+
+  .gazette-footer {
+    padding: 28px 0 88px; /* 给返回顶部按钮留出空间 */
+  }
+
+  .gazette-footer__links a {
+    display: inline-block;
+    padding: 3px 0;
+  }
+}
+
 @media (max-width: 768px) {
   body {
     font-size: 16px;
@@ -933,10 +1196,6 @@ img {
     padding: 6px 0 10px;
   }
 
-  .gazette-nav__list.is-open {
-    display: flex;
-  }
-
   .gazette-nav__link {
     padding: 10px 4px;
     border-bottom: 1px dashed var(--border);
@@ -954,11 +1213,42 @@ img {
     padding: 18px 16px;
   }
 
-  .gazette-portals,
   .gazette-grid-2,
-  .gazette-grid-3,
-  .gazette-footer__grid {
+  .gazette-grid-3 {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 四大入口与页脚链接在手机上保持两列，缩短页面 */
+  .gazette-portals,
+  .gazette-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .gazette-footer__grid > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .gazette-portal-card {
+    padding: 12px;
+  }
+
+  .gazette-portal-card__title {
+    font-size: 16px;
+  }
+
+  .gazette-portal-card__desc {
+    font-size: 13px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .gazette-prose table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .gazette-table {

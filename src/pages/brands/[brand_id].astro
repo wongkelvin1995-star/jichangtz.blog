@@ -2,7 +2,9 @@
 import GazetteLayout from '../../layouts/GazetteLayout.astro';
 import AffiliateLink from '../../components/AffiliateLink.astro';
 import LingdongNetworkReport from '../../components/LingdongNetworkReport.astro';
+import NodeTestReport from '../../components/NodeTestReport.astro';
 import airports from '../../data/airports.json';
+import nodeTests from '../../data/node-tests.json';
 import evaluation from '../../data/evaluation.json';
 import { canonicalUrl } from '../../lib/site';
 
@@ -16,6 +18,7 @@ export function getStaticPaths() {
 const { airport } = Astro.props;
 const brandEval = evaluation.brandEvaluations.find((e) => e.brandId === airport.brandId);
 const isLingdong = airport.brandId === 'lingdongyun';
+const nodeReport = nodeTests.reports.find((r) => r.brandId === airport.brandId && r.status === 'ready');
 
 const seoDescription = isLingdong
   ? `灵动云怎么样？2027套餐价格、线路节点与风险评估档案：收录29条历史套餐报价，新增2026-11-29官方客户端60个全球节点实测延迟档案（最低10ms/平均41.8ms）、Cloudflare宽带测速对比图、地区筛选与客观评测。`
@@ -86,6 +89,11 @@ const relatedBrands = airports
           brandName={airport.brandName}
           label={`访问 ${airport.brandName} 指定推广入口`}
         />
+        {nodeReport && (
+          <a href="#node-latency-report" class="gazette-btn gazette-btn--outline">
+            查看节点实测图（{nodeReport.slot}）
+          </a>
+        )}
         {isLingdong && (
           <a href="#network-performance" class="gazette-btn gazette-btn--outline">
             查看 60 节点测速报告 📊
@@ -130,6 +138,11 @@ const relatedBrands = airports
       <span class="gazette-meta">共收录 <strong>{airport.planCount}</strong> 条公开套餐记录</span>
     </div>
 
+    <p class="gazette-meta bp-source-legend">
+      <strong>来源等级说明：</strong>A 品牌方提供资料 · B 官方公开页面 · C 第三方公开历史记录 · D 站长提供的测试截图 · E 本站独立测试 · F 尚未核实。
+      以下价格均为 2026-10/11 整理的历史参考价，未在当期结算页复核；品牌方提供 ≠ 独立核验。不同来源口径冲突的档位标注“待核实”，全部保留，不择低价采用。
+    </p>
+
     <!-- 桌面端全宽套餐表（>= 1025px） -->
     <div class="bp-table-view">
       <table class="bp-table">
@@ -148,13 +161,13 @@ const relatedBrands = airports
           <tr>
             <th>套餐名称</th>
             <th class="center">付款周期</th>
-            <th class="num">实际付款价格</th>
+            <th class="num">历史付款价格</th>
             <th class="num">流量额度</th>
             <th>流量重置周期</th>
             <th class="num">周期折月价格</th>
             <th class="num">每 GB 成本</th>
             <th class="center">优惠码</th>
-            <th class="center">价格状态</th>
+            <th class="center">来源等级</th>
           </tr>
         </thead>
         <tbody>
@@ -176,7 +189,7 @@ const relatedBrands = airports
               </td>
               <td class="center">
                 <span class={`bp-status bp-status--${p.priceStatusTone || 'thirdparty'}`}>
-                  {p.priceStatusLabel || '历史价格已核实'}
+                  {p.priceStatusLabel || 'F 尚未核实'}
                 </span>
               </td>
             </tr>
@@ -195,12 +208,12 @@ const relatedBrands = airports
               <span class="bp-cycle" style="margin-left: 8px;">{p.cycle}</span>
             </div>
             <span class={`bp-status bp-status--${p.priceStatusTone || 'thirdparty'}`}>
-              {p.priceStatusLabel || '历史价格已核实'}
+              {p.priceStatusLabel || 'F 尚未核实'}
             </span>
           </div>
           <div class="bp-card__grid">
             <div class="bp-card__item">
-              <span class="bp-card__label">实际付款价格</span>
+              <span class="bp-card__label">历史付款价格</span>
               <strong class="bp-price">{p.priceDisplay}</strong>
             </div>
             <div class="bp-card__item">
@@ -384,6 +397,8 @@ const relatedBrands = airports
       </div>
     </section>
 
+    <NodeTestReport brandId={airport.brandId} />
+
     {isLingdong && <LingdongNetworkReport />}
 
     <!-- 13-16. 优势、不足、适用场景、风险说明与服务条款 -->
@@ -467,7 +482,10 @@ const relatedBrands = airports
         </div>
       </div>
 
-      <p><strong>最后更新日期：</strong>{airport.updatedAt} · <strong>档案版本：</strong>{airport.schemaVersion}</p>
+      <p><strong>最后更新日期：</strong>{airport.updatedAt} · <strong>档案版本：</strong>V{airport.revision} · <span class="gazette-meta">资料结构规范 schema {airport.schemaVersion}</span></p>
+      <p class="gazette-meta" style="margin-bottom:8px;">
+        <strong>来源等级：</strong>A 品牌方提供资料 · B 官方公开页面 · C 第三方公开历史记录 · D 站长提供的测试截图 · E 本站独立测试 · F 尚未核实。各来源可能来自同一上游整理，不视为多个独立验证；“已核实”审核标记不等于每项事实均经本站独立复测。
+      </p>
       <ul style="padding-left:20px;">
         {airport.sourcesList.map((s) => (
           <li>{s}</li>
