@@ -46,14 +46,14 @@ const browser = await chromium.launch({ headless: true });
 const errors = [];
 
 try {
-  // 1. Verify HTTP 200 on every single route (all 73 pages)
+  // 1. Verify HTTP 200 on every sitemap route
   for (const r of routes) {
     const res = await fetch(`${BASE}${r}`);
     if (res.status !== 200) {
       errors.push(`HTTP ${res.status} on ${r}`);
     }
   }
-  console.log(`HTTP 200 check passed for all ${routes.length} routes.`);
+  console.log(`HTTP status: ${routes.length - errors.length} of ${routes.length} sitemap routes returned 200.`);
 
   // 2. Desktop interactive & layout check (1440x900)
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -72,10 +72,10 @@ try {
   if (totalBefore !== 34 || visibleAfter !== 1) {
     errors.push(`/compare/ interactive search failed: total=${totalBefore}, visible=${visibleAfter}`);
   }
-  console.log(`[Desktop] /compare/ interactive filter check passed (${totalBefore} -> ${visibleAfter}).`);
+  console.log(`[Desktop] /compare/ search: ${totalBefore} rows before, ${visibleAfter} after.`);
 
   // Check classic palette variables & zero horizontal overflow on core routes
-  for (const r of ['/', '/ranking/', '/best-airports/', '/brands/lingdongyun/', '/articles/2027-airport-recommendation/']) {
+  for (const r of ['/', '/ranking/', '/best-airports/', '/brands/lingdongyun/', '/articles/2027-airport-recommendation/', '/articles/airport-data-usage-budget/', '/articles/airport-connection-troubleshooting/', '/404.html']) {
     await page.goto(`${BASE}${r}`, { waitUntil: 'networkidle' });
     const check = await page.evaluate(() => {
       const bg = getComputedStyle(document.body).backgroundColor;
@@ -88,7 +88,7 @@ try {
 
   // 3. Mobile check (390x844) across representative routes + menu toggle
   await page.setViewportSize({ width: 390, height: 844 });
-  const mobileRoutes = ['/', '/ranking/', '/compare/', '/brands/lingdongyun/', '/brands/jilianyun/', '/articles/airport-buying-checklist/', '/about/'];
+  const mobileRoutes = ['/', '/ranking/', '/compare/', '/brands/lingdongyun/', '/brands/jilianyun/', '/articles/', '/articles/airport-buying-checklist/', '/articles/airport-data-usage-budget/', '/articles/airport-connection-troubleshooting/', '/about/', '/disclosure/', '/404.html'];
 
   for (const r of mobileRoutes) {
     await page.goto(`${BASE}${r}`, { waitUntil: 'networkidle' });
@@ -102,14 +102,21 @@ try {
     }
   }
 
-  // Test mobile nav toggle button
+  // 页首声明含推广披露：手机上最多显示两行，超出的部分会被隐藏，所以要量它是否完整可见
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  for (const w of [320, 360, 390]) {
+    await page.setViewportSize({ width: w, height: 844 });
+    const hidden = await page.$eval('.gazette-topbar__notice', (n) => n.scrollHeight - n.clientHeight);
+    if (hidden > 0) errors.push(`[Mobile ${w}px] Header disclosure notice is cut off by ${hidden}px`);
+  }
+
+  // Test mobile nav toggle button
   await page.click('#nav-toggle');
   const navOpen = await page.locator('#primary-nav-list.is-open').count();
   if (navOpen !== 1) {
     errors.push('[Mobile] Navigation toggle failed to open menu');
   }
-  console.log('[Mobile 390px] Nav toggle & 0 horizontal overflow check passed.');
+  console.log(`[Mobile 390px] Horizontal overflow checked on ${mobileRoutes.length} routes; menu button tested on the home page only.`);
 
   if (consoleErrors.length > 0) {
     errors.push(`Console errors detected: ${consoleErrors.join('; ')}`);
@@ -124,4 +131,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log('MOBILE & TECH AUDIT PASSED: All 73 routes returned 200, interactive compare & mobile menu verified, zero console errors, zero horizontal overflow.');
+console.log(`MOBILE & TECH AUDIT PASSED: All ${routes.length} routes returned 200, interactive compare & mobile menu verified, zero console errors, zero horizontal overflow.`);

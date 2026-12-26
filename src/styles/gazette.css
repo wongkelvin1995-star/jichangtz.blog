@@ -863,12 +863,43 @@ img {
   color: var(--text-main);
 }
 
+/* 可复制模板（如客服反馈模板）：保留换行，窄屏自动折行 */
+.gazette-prose pre {
+  margin: 18px 0;
+  padding: 14px 16px;
+  background-color: var(--page-bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.gazette-prose pre code {
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  color: inherit;
+}
+
 .gazette-prose table {
   width: 100%;
   border-collapse: collapse;
   margin: 18px 0;
   font-size: 15px;
   line-height: 1.6;
+}
+
+/* 表格外框自带边距，内部表格不再叠加，避免表头上方出现空白条 */
+.gazette-prose .gazette-table-wrap {
+  margin: 18px 0;
+}
+
+.gazette-prose .gazette-table-wrap > table {
+  margin: 0;
 }
 
 .gazette-prose th,
@@ -881,6 +912,13 @@ img {
 .gazette-prose th {
   background-color: var(--soft-bg);
   font-weight: 600;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+/* 首列多为品牌名或步骤名：列宽再挤也不把短词拆成两行 */
+.gazette-prose td:first-child {
+  min-width: 5.5em;
 }
 
 /* FAQ Accordion / Blocks */

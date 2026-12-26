@@ -20,6 +20,8 @@ interface Props {
   modifiedTime?: string;
   breadcrumbs?: BreadcrumbItem[];
   showSidebar?: boolean;
+  /** 仅用于 404 等不应收录的页面：输出 noindex，并省略 canonical 与 og:url */
+  noindex?: boolean;
   jsonLd?: Array<Record<string, unknown>>;
 }
 
@@ -32,10 +34,16 @@ const {
   modifiedTime = SITE.updatedAt,
   breadcrumbs = [],
   showSidebar = true,
+  noindex = false,
   jsonLd = [],
 } = Astro.props;
 
 const canonical = canonicalUrl(canonicalPath);
+// 首页、比较页和品牌页的价格表、测试与问答在全宽区和它后面，这些页面由 <main> 包住整段正文；
+// 其他页面的 <main> 只包正文栏，侧栏留在外面
+const hasWideBand = Astro.slots.has('fullwidth') || Astro.slots.has('after-fullwidth');
+const BodyTag = hasWideBand ? 'main' : Fragment;
+const ColumnTag = hasWideBand ? 'div' : 'main';
 // 全站默认分享图（scripts/generate-og-image.mjs 生成）
 const ogImageUrl = `${SITE.domain}/og/jichangtz-2027.png`;
 const ogImageAlt = '机场推荐 2027：34 家品牌档案、年度排行榜、横向比较与选购指南';
@@ -44,7 +52,8 @@ const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: SITE.name,
-  alternateName: SITE.fullTitle,
+  // 按优先顺序写站名的其他叫法，域名放最后；宣传语不是站名
+  alternateName: [`${SITE.name} 2027`, new URL(SITE.domain).host],
   url: `${SITE.domain}/`,
   inLanguage: 'zh-CN',
 };
@@ -52,7 +61,7 @@ const websiteSchema = {
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: `${SITE.name} 编辑部`,
+  name: `${SITE.name} 2027`,
   url: `${SITE.domain}/`,
   logo: `${SITE.domain}/favicon.svg`,
   image: ogImageUrl,
@@ -96,8 +105,8 @@ const allSchemas = [
     <meta name="theme-color" content="#842C3B" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
-    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large'} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" href="/favicon.ico" />
 
@@ -105,7 +114,7 @@ const allSchemas = [
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:site_name" content={`${SITE.name} 2027`} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
@@ -127,8 +136,8 @@ const allSchemas = [
     <a href="#main-content" class="gazette-skip-link">跳到正文</a>
     <Header currentPath={canonicalPath} />
 
-    <div class="gazette-container">
-      {breadcrumbs.length > 0 && (
+    {breadcrumbs.length > 0 && (
+      <div class="gazette-container">
         <nav class="gazette-breadcrumb" aria-label="面包屑导航">
           <ol>
             <li><a href="/">首页</a></li>
@@ -146,32 +155,36 @@ const allSchemas = [
             ))}
           </ol>
         </nav>
-      )}
-
-      <div class={`gazette-grid ${showSidebar ? '' : 'gazette-grid--single'}`}>
-        <main class="gazette-main" id="main-content">
-          <slot />
-        </main>
-        {showSidebar && <Sidebar />}
-      </div>
-    </div>
-
-    {Astro.slots.has('fullwidth') && (
-      <div class="gazette-fullwidth-band">
-        <slot name="fullwidth" />
       </div>
     )}
 
-    {Astro.slots.has('after-fullwidth') && (
+    <BodyTag id={hasWideBand ? 'main-content' : undefined}>
       <div class="gazette-container">
-        <div class={`gazette-grid ${showSidebar ? '' : 'gazette-grid--single'}`} style="padding-top: 8px;">
-          <div class="gazette-main">
-            <slot name="after-fullwidth" />
-          </div>
+        <div class={`gazette-grid ${showSidebar ? '' : 'gazette-grid--single'}`}>
+          <ColumnTag class="gazette-main" id={hasWideBand ? undefined : 'main-content'}>
+            <slot />
+          </ColumnTag>
           {showSidebar && <Sidebar />}
         </div>
       </div>
-    )}
+
+      {Astro.slots.has('fullwidth') && (
+        <div class="gazette-fullwidth-band">
+          <slot name="fullwidth" />
+        </div>
+      )}
+
+      {Astro.slots.has('after-fullwidth') && (
+        <div class="gazette-container">
+          <div class={`gazette-grid ${showSidebar ? '' : 'gazette-grid--single'}`} style="padding-top: 8px;">
+            <div class="gazette-main">
+              <slot name="after-fullwidth" />
+            </div>
+            {showSidebar && <Sidebar />}
+          </div>
+        </div>
+      )}
+    </BodyTag>
 
     <Footer />
 

@@ -1,9 +1,10 @@
 ---
 import GazetteLayout from '../layouts/GazetteLayout.astro';
+import { SITE } from '../lib/site';
 ---
 
 <GazetteLayout
-  title="内容纠错与档案修订｜机场推荐 2027 - 机场推荐"
+  title="内容纠错与档案修订 - 机场推荐"
   description="如发现34家机场档案存在套餐调价、优惠码失效、口径冲突或页面排版问题，请通过本页规范渠道向机场推荐2027编辑部反馈核实。"
   canonicalPath="/corrections/"
   breadcrumbs={[{ name: '内容纠错', href: '/corrections/' }]}
@@ -22,7 +23,7 @@ import GazetteLayout from '../layouts/GazetteLayout.astro';
     </ul>
     <h2>修订处理原则</h2>
     <p>
-      编辑部核实新证据后，将保留历史版本变更日志，更新页面内容与真实的 <code>updated_at</code> 时间戳，并通过 IndexNow 仅向搜索引擎推送实际发生变更的 URL；未经核实或缺乏日期依据的口头变更请求不予采纳。联系邮箱：<code>editorial@jichangtz.blog</code>。
+      编辑部核实新证据后，会更新页面内容与修订日期，并在<a href="/updates/">更新日志</a>中保留变更记录；未经核实或缺乏日期依据的变更请求不予采纳。联系邮箱：<a href={`mailto:${SITE.email}`}>{SITE.email}</a>。
     </p>
   </section>
 </GazetteLayout>

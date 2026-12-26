@@ -20,8 +20,10 @@ for (const b of airports) {
     continue;
   }
   const html = fs.readFileSync(htmlPath, 'utf8');
-  if (html.length < 15000) {
-    errors.push(`Brand page too thin: ${b.brandId} (${html.length} bytes)`);
+  // 页眉、侧栏和页脚本身就有约 4 万字符，看总长度发现不了缺失的价格表；每条报价在桌面表格和手机卡片中各出现一次
+  const shownPrices = (html.match(/class="bp-price"/g) || []).length;
+  if (shownPrices !== b.plans.length * 2) {
+    errors.push(`Brand page ${b.brandId} shows ${shownPrices / 2} price records, data has ${b.plans.length}`);
   }
   if (!html.includes(b.brandName)) {
     errors.push(`Brand page missing brandName: ${b.brandId}`);
@@ -37,15 +39,51 @@ for (const b of airports) {
   }
 }
 
-// Check all 15 articles exist, built, and meet 1200+ Chinese character depth
-const articleFiles = fs.readdirSync(articlesDir).filter((f) => f.endsWith('.md')).sort();
-if (articleFiles.length !== 15) {
-  errors.push(`Expected 15 articles, found ${articleFiles.length}`);
+// 新增文章时同步修改此数；用于发现文章被误删或漏建
+const EXPECTED_ARTICLES = 17;
+const EXPECTED_PLANS = 491;
+
+const planTotal = airports.reduce((sum, b) => sum + b.plans.length, 0);
+if (planTotal !== EXPECTED_PLANS) {
+  errors.push(`Expected ${EXPECTED_PLANS} historical plan records, got ${planTotal}`);
 }
 
+// 刷新口径不明或来源有冲突的报价不能算每 GB 单价
+for (const b of airports) {
+  for (const p of b.plans) {
+    if (/不明|未公开|冲突|差异/.test(p.quotaRaw) && p.numericCostPerGb !== null) {
+      errors.push(`${b.brandId} / ${p.name}（${p.cycle}）: reset rule unknown or in dispute, but a cost per GB is shown`);
+    }
+  }
+}
+
+// 榜单文字里写到的“N元/NGB”必须能在该品牌的报价里找到，防止写出不存在的套餐
+const { rankings } = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'data', 'evaluation.json'), 'utf8'));
+for (const list of Object.values(rankings)) {
+  for (const item of list.items) {
+    const { plans } = airports.find((b) => b.brandId === item.brandId);
+    const text = `${item.reason} ${item.limitation} ${item.scenarioFit}`.replace(/\s/g, '');
+    for (const [pair, price, gb] of text.matchAll(/(\d+(?:\.\d+)?)元\/(\d+)GB/g)) {
+      if (!plans.some((p) => p.price === Number(price) && p.quotaDisplay.startsWith(`${gb}GB`))) {
+        errors.push(`${list.url} ${item.brandId}: "${pair}" is not in the price records`);
+      }
+    }
+  }
+}
+
+// Check all articles exist, built, and meet 1100+ Chinese character depth
+const articleFiles = fs.readdirSync(articlesDir).filter((f) => f.endsWith('.md')).sort();
+if (articleFiles.length !== EXPECTED_ARTICLES) {
+  errors.push(`Expected ${EXPECTED_ARTICLES} articles, found ${articleFiles.length}`);
+}
+
+const slugFiles = new Map();
 for (const file of articleFiles) {
   const raw = fs.readFileSync(path.join(articlesDir, file), 'utf8');
   const slug = (raw.match(/^slug:\s*"?([^"\r\n]+)"?/m) || [])[1];
+  // 两篇文章共用一个 slug 时只会留下一个页面
+  if (slugFiles.has(slug)) errors.push(`Articles ${slugFiles.get(slug)} and ${file} share the slug ${slug}`);
+  slugFiles.set(slug, file);
   const body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n*/, '');
   const cjkCount = (body.match(/[\u4e00-\u9fff]/g) || []).length;
   if (cjkCount < 1100) {
@@ -54,6 +92,11 @@ for (const file of articleFiles) {
   const builtArticle = path.join(DIST, 'articles', slug, 'index.html');
   if (!fs.existsSync(builtArticle)) {
     errors.push(`Missing built HTML for article ${slug}`);
+  } else {
+    // 页面里的汉字不应少于源文件，否则正文没有渲染出来，或者 dist 还是旧的
+    const main = (fs.readFileSync(builtArticle, 'utf8').match(/<main[\s\S]*?<\/main>/i) || [''])[0];
+    const builtCjk = (main.match(/[\u4e00-\u9fff]/g) || []).length;
+    if (builtCjk < cjkCount) errors.push(`Article page ${slug} shows ${builtCjk} CJK chars, source has ${cjkCount}`);
   }
 }
 
@@ -89,8 +132,13 @@ for (const r of requiredRoutes) {
   const file = path.join(DIST, r === '/' ? 'index.html' : path.join(r.slice(1), 'index.html'));
   if (!fs.existsSync(file)) {
     errors.push(`Missing required route: ${r}`);
-  } else if (fs.statSync(file).size < 4000) {
-    errors.push(`Route looks blank/thin: ${r}`);
+  } else {
+    // 空白页面也有 1 万字节以上的页眉和页脚，按文件大小判断不会触发；改看 <main> 到页脚之间的可见文字
+    const text = (fs.readFileSync(file, 'utf8').match(/<main[\s\S]*?(?=<footer class="gazette-footer")/i) || [''])[0]
+      .replace(/<aside class="gazette-sidebar"[\s\S]*?<\/aside>/gi, '')
+      .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '')
+      .replace(/<[^>]+>|\s+/g, '');
+    if (text.length < 200) errors.push(`Route looks blank/thin: ${r} (${text.length} visible characters)`);
   }
 }
 
@@ -99,4 +147,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`CONTENT AUDIT PASSED: 34 brand pages, 15 original articles, and ${requiredRoutes.length} core portal routes verified.`);
+console.log(`CONTENT AUDIT PASSED: 34 brand pages, ${planTotal} plan records, ${articleFiles.length} original articles, and ${requiredRoutes.length} core portal routes verified.`);

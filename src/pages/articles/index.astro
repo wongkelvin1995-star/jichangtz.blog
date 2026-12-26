@@ -1,9 +1,10 @@
 ---
 import GazetteLayout from '../../layouts/GazetteLayout.astro';
-import { getAllArticles } from '../../lib/articles';
+import { getAllArticles, getLatestArticles } from '../../lib/articles';
 import { canonicalUrl } from '../../lib/site';
 
 const articles = getAllArticles();
+const latestArticles = getLatestArticles(2);
 
 const PRIORITY_9_BRANDS = [
   {
@@ -11,63 +12,63 @@ const PRIORITY_9_BRANDS = [
     name: '灵动云',
     url: '/brands/lingdongyun/',
     summary:
-      '灵动云适合希望在价格、流量梯度与节点资料之间取得平衡的用户，品牌信息结构较完整，适合做综合比较与长期观察。',
+      '月付 20 元/100GB 至 180 元/1500GB 四档，同一档可选月付到三年付。收录的节点与测速资料最多，适合先拿来对照容量和周期。',
   },
   {
     rank: 2,
     name: '暮光加速',
     url: '/brands/twilight/',
     summary:
-      '暮光加速适合关注月付门槛、多档容量与周期价格差异的用户，比较适合预算明确、希望控制成本的人群。',
+      '月付 20 元/120GB 至 180 元/1500GB 四档，另有年付轻量版和三种不限时总量包，适合预算明确、想比较周期价格的用户。',
   },
   {
     rank: 3,
     name: '微风网络',
     url: '/brands/breezenet/',
     summary:
-      '微风网络适合低门槛起步与较大流量需求用户，适合重视价格与容量组合、希望快速筛选套餐的人群。',
+      '入门档就有 200GB，10 月记录为 27 元、11 月记录为 25 元，另有年付档与总量包，适合每月用量在 200GB 以上的用户。',
   },
   {
     rank: 4,
     name: '飞猫云',
     url: '/brands/flycat/',
     summary:
-      '飞猫云适合偏好结构直观、流量分层明确的用户，适合希望快速选定基础套餐与中等容量方案的人。',
+      '月付 150GB、300GB、600GB、1000GB 四档，另有每月 50GB 的年付学生版，适合想快速选定容量档位的用户。',
   },
   {
     rank: 5,
     name: '大佬云',
     url: '/brands/dalaoyun/',
     summary:
-      '大佬云更适合看重容量成本平衡与长期使用成本的用户，适合作为追求实用型套餐的比较对象。',
+      '月付 25 元/150GB 至 73 元/600GB，容量越大单价越低。目前没有可归属的测速记录，适合愿意先小额自测的用户。',
   },
   {
     rank: 6,
     name: 'FLYV',
     url: '/brands/flyv/',
     summary:
-      'FLYV 适合希望在标准订阅结构中寻找常规方案的用户，适合作为中价位区间的基础对比品牌。',
+      '月付 25 元/150GB 至 190 元/1800GB 四档，另有年付 99 元的轻量版，适合需要比较中高容量档位的用户。',
   },
   {
     rank: 7,
     name: '浪网',
     url: '/brands/wavenet/',
     summary:
-      '浪网适合关注价格与容量平衡关系的人群，整体便于快速做品牌横向比较，适合作为综合筛选候选项。',
+      '月付 30 元/150GB 至 200 元/2000GB 四档，适合每月下载量很大的用户。各线路的流量倍率没有完整公开，下单前要先问清。',
   },
   {
     rank: 8,
     name: '隐形人',
     url: '/brands/invisible/',
     summary:
-      '隐形人适合希望兼顾稳定订阅逻辑与基础容量方案的用户，适合偏稳健型需求的人群。',
+      '月付 24 元/144GB 至 185 元/1600GB 四档，资料列有 VLESS 协议，适合需要对照中高容量档位的用户。',
   },
   {
     rank: 9,
     name: '梯子云',
     url: '/brands/laddercloud/',
     summary:
-      '梯子云适合预算敏感型用户参考，适合作为低门槛与基础年付方案的比较品牌。',
+      '月付 25 元/125GB 至 190 元/1600GB 四档，另有年付 89 元的轻量档（60GB 是每月还是全年，待核实）。',
   },
 ];
 
@@ -90,24 +91,30 @@ const collectionSchema = {
 ---
 
 <GazetteLayout
-  title="2027机场选购指南与原创深度测评文章目录（15篇） - 机场推荐"
-  description="机场推荐2027第一阶段15篇原创专题文章总目录：覆盖机场选择方法、排行榜标准、稳定性测试、每GB成本测算、晚高峰判断、测速真伪识别及购买避坑清单。"
+  title={`2027机场选购指南与原创深度测评文章目录（${articles.length}篇） - 机场推荐`}
+  description={`机场推荐2027原创专题文章总目录，共${articles.length}篇：覆盖机场选择方法、排行榜标准、稳定性测试、每GB成本测算、晚高峰判断、测速真伪识别、购买避坑清单，以及流量预算与连接故障排查。`}
   canonicalPath="/articles/"
   breadcrumbs={[{ name: '选购指南', href: '/articles/' }]}
   jsonLd={[collectionSchema]}
 >
   <section class="gazette-card" style="border-top:4px solid var(--primary);">
-    <span class="gazette-section-header__kicker">第一阶段原创专栏 · 共 {articles.length} 篇</span>
+    <span class="gazette-section-header__kicker">原创专栏 · 共 {articles.length} 篇</span>
     <h1>2027 机场选购指南与深度测评文章目录</h1>
     <div class="art-intro">
       <p>
-        本专栏围绕 2027 年机场选择、价格核算、套餐结构、稳定性判断、节点测速线索、客户端使用与不同需求场景展开系统整理。
+        本专栏围绕 2027 年机场选择、价格核算、套餐结构、稳定性判断、节点测速线索、连接故障排查与不同需求场景展开整理。
       </p>
       <p>
-        对于希望在众多机场品牌中快速找到合适方案的用户，本站重点推荐灵动云、暮光加速、微风网络、飞猫云、大佬云、FLYV、浪网、隐形人与梯子云 9 家重点品牌，并结合价格结构、流量梯度、资料完整度与历史测试线索进行持续梳理。
+        <strong>最新发布：</strong>
+        {latestArticles.map((art, i) => (
+          <>{i > 0 && '；'}<a href={art.url}>{art.title}</a>（{art.publishedAt}）</>
+        ))}
+      </p>
+      <p>
+        如果想先从少数几家看起，可以参考编辑推荐顺序的前 9 家：灵动云、暮光加速、微风网络、飞猫云、大佬云、FLYV、浪网、隐形人与梯子云。
       </p>
       <p style="margin-bottom: 0;">
-        这些品牌之所以被重点推荐，主要因为它们在套餐结构清晰度、用户选择空间、基础价格门槛、流量组合、客户端路径或历史节点资料方面，具备更适合用户做横向比较与实际决策的参考价值。
+        这个顺序沿用资料库编号，第 02–09 位在原始档案中注明由资料委托方指定，不是测速名次；各品牌入口均为推广链接。除灵动云有 29 条历史报价外，其余 8 家各有 6–9 条，选购前请对照档案里的不足与来源等级。
       </p>
     </div>
   </section>

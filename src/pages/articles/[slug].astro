@@ -1,19 +1,20 @@
 ---
 import GazetteLayout from '../../layouts/GazetteLayout.astro';
 import AuthorByline from '../../components/AuthorByline.astro';
-import { getAllArticles } from '../../lib/articles';
+import { getAdjacentArticles, getAllArticles, getRelatedArticles } from '../../lib/articles';
 import { canonicalUrl, SITE } from '../../lib/site';
 
 export function getStaticPaths() {
   const all = getAllArticles();
   return all.map((article) => ({
     params: { slug: article.slug },
-    props: { article, allArticles: all },
+    props: { article, totalArticles: all.length },
   }));
 }
 
-const { article, allArticles } = Astro.props;
-const related = allArticles.filter((a) => a.slug !== article.slug).slice(0, 4);
+const { article, totalArticles } = Astro.props;
+const related = getRelatedArticles(article.slug, 4);
+const { prev, next } = getAdjacentArticles(article.slug);
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -34,7 +35,7 @@ const articleSchema = {
   },
   publisher: {
     '@type': 'Organization',
-    name: `${SITE.name} 编辑部`,
+    name: `${SITE.name} 2027`,
     url: `${SITE.domain}/`,
     logo: { '@type': 'ImageObject', url: `${SITE.domain}/favicon.svg` },
   },
@@ -67,7 +68,7 @@ const articleSchema = {
         <strong>资料与条件说明：</strong>{article.testCondition} · 正文约 {article.charCount} 汉字
       </p>
       <div class="gazette-disclosure-bar" style="margin-bottom:0;">
-        <strong>编辑声明：</strong>本文依据 34 家机场 2026-11-28 归档资料撰写，不虚构实时测速或用户口碑。文中提及的推广链接均包含佣金披露且不影响客观分析。
+        <strong>编辑声明：</strong>{article.basisNote}本站品牌页含推广链接，可能因此获得佣金，详见<a href="/disclosure/">商业推广披露</a>。
       </div>
     </header>
 
@@ -76,8 +77,22 @@ const articleSchema = {
     <div class="gazette-prose" set:html={article.html} />
 
     <footer style="margin-top:28px; padding-top:18px; border-top:2px solid var(--border);">
+      <nav class="article-pager" aria-label="上一篇与下一篇">
+        {prev && (
+          <a href={prev.url} class="article-pager__link">
+            <span class="article-pager__label">← 上一篇 · 第 {String(prev.order).padStart(2, '0')} 篇</span>
+            <span class="article-pager__title">{prev.title}</span>
+          </a>
+        )}
+        {next && (
+          <a href={next.url} class="article-pager__link article-pager__link--next">
+            <span class="article-pager__label">下一篇 · 第 {String(next.order).padStart(2, '0')} 篇 →</span>
+            <span class="article-pager__title">{next.title}</span>
+          </a>
+        )}
+      </nav>
       <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;">
-        <a href="/articles/" class="gazette-btn gazette-btn--outline gazette-btn--sm">← 返回全部 15 篇指南</a>
+        <a href="/articles/" class="gazette-btn gazette-btn--outline gazette-btn--sm">← 返回全部 {totalArticles} 篇指南</a>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <a href="/compare/" class="gazette-btn gazette-btn--outline gazette-btn--sm">34 家横向比较</a>
           <a href="/ranking/" class="gazette-btn gazette-btn--sm">查看 2027 排行榜</a>
@@ -106,3 +121,54 @@ const articleSchema = {
     </div>
   </section>
 </GazetteLayout>
+
+<style>
+  .article-pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .article-pager__link {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    background: var(--page-bg);
+    color: var(--text-main);
+    text-decoration: none;
+  }
+
+  .article-pager__link:hover {
+    border-color: var(--primary);
+  }
+
+  .article-pager__link--next {
+    grid-column: 2;
+    text-align: right;
+  }
+
+  .article-pager__label {
+    font-size: 13px;
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .article-pager__title {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 600px) {
+    .article-pager {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .article-pager__link--next {
+      grid-column: 1;
+      text-align: left;
+    }
+  }
+</style>

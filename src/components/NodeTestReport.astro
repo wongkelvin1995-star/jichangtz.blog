@@ -11,8 +11,8 @@ const report = nodeTests.reports.find((r) => r.brandId === brandId && r.status =
 const fmt = (v: number | null | undefined) => (v == null ? '—' : `${v} ms`);
 const isUpdate = report?.relation === 'update';
 const kicker = isUpdate
-  ? `测速更新资讯 · ${nodeTests.archivedAt} 收录 · 来自站长提供`
-  : `宽带节点实测图 · ${nodeTests.archivedAt} 收录 · 来自站长提供`;
+  ? `测试图更新 · ${nodeTests.archivedAt} 收录 · 来自站长提供`
+  : `宽带节点延迟图 · ${nodeTests.archivedAt} 收录 · 来自站长提供`;
 ---
 
 {report && report.kpis && (
@@ -20,7 +20,7 @@ const kicker = isUpdate
     <div class="gazette-section-header">
       <div>
         <span class="gazette-section-header__kicker">{kicker}</span>
-        <h2 id="ntr-title">{report.brandName}节点延迟实测（北京时间 {report.slot}）</h2>
+        <h2 id="ntr-title">{report.brandName}节点延迟记录（北京时间 {report.slot}）</h2>
       </div>
       <span class="gazette-badge gazette-badge--verified">{report.slotLabel}</span>
     </div>
@@ -38,7 +38,7 @@ const kicker = isUpdate
         {report.relationNote}
         {report.previous && (
           <>
-            {' '}<a href={report.previous.image} target="_blank" rel="noopener">查看 {report.previous.date} 历史记录图 →</a>
+            {' '}<a href={report.previous.image} target="_blank" rel="noopener">查看{report.previous.date ? ` ${report.previous.date} ` : ""}历史记录图 →</a>
           </>
         )}
       </div>
@@ -94,12 +94,13 @@ const kicker = isUpdate
           </p>
         )}
         {report.countNote && <p class="ntr-note"><strong>统计口径：</strong>{report.countNote}</p>}
+        {report.latencyNote && <p class="ntr-note"><strong>读数提示：</strong>{report.latencyNote}</p>}
 
-        <h3 class="ntr-h3">时段使用建议</h3>
+        <h3 class="ntr-h3">读图说明</h3>
         <p>{report.advice}</p>
-        <p class="ntr-window"><strong>推荐主力时段：</strong>{report.recommendedWindow}</p>
+        <p class="ntr-window"><strong>参考时段：</strong>{report.recommendedWindow}</p>
 
-        <h3 class="ntr-h3">适合购买人群</h3>
+        <h3 class="ntr-h3">可能适合的人群</h3>
         <ol class="ntr-aud">
           {report.audiences.map((a) => (
             <li><strong>{a.name}</strong>：{a.desc}</li>
@@ -108,24 +109,24 @@ const kicker = isUpdate
       </div>
 
       <figure class="ntr-figure">
-        <a href={report.image} target="_blank" rel="noopener" class="ntr-img-link" aria-label={`查看 ${report.brandName} 节点实测图原图`}>
+        <a href={report.image} target="_blank" rel="noopener" class="ntr-img-link" aria-label={`查看 ${report.brandName} 节点延迟图原图`}>
           <img
             src={report.image}
             width={report.width}
             height={report.height}
             loading="lazy"
             decoding="async"
-            alt={`${report.brandName}宽带节点实测图：北京时间 ${report.slot}，${report.headline}`}
+            alt={`${report.brandName}宽带节点延迟图：北京时间 ${report.slot}，${report.headline}`}
           />
         </a>
         <figcaption>
-          {report.brandName} · 宽带节点实测图（{report.testDate ? `${report.testDate} ` : ''}{report.slot}）· 点击查看原图
+          {report.brandName} · 宽带节点延迟图（{report.testDate ? `${report.testDate} ` : ''}{report.slot}）· 点击查看原图
         </figcaption>
       </figure>
     </div>
 
     <p class="ntr-disclaimer">
-      * {nodeTests.notice} 全部 7 个时段对照见 <a href="/reviews/#node-timeslots">机场测评 · 7 大时段节点实测总览</a>。
+      * {nodeTests.notice} 全部 7 个时段对照见 <a href="/reviews/#node-timeslots">机场测评 · 7 大时段节点延迟总览</a>。
     </p>
   </section>
 )}

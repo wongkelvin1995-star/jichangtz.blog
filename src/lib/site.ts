@@ -5,8 +5,9 @@ export const SITE = {
   domain: 'https://jichangtz.blog',
   year: '2027',
   edition: '2027 年度档案版 · 第 01 卷 · 资料基准 2026-11-28',
-  announcement: '全站基于 34 家机场独立档案与 491 条历史报价整理；价格仅供参考，不以历史报价代替当期结算，商业推广入口均已标示。',
-  email: 'editorial@jichangtz.blog',
+  // 手机页首只显示两行，推广披露要放在最前面，整句不超过 40 个字
+  announcement: '品牌入口均为推广链接，可能产生佣金；套餐报价为历史整理，以服务商当期结算为准。',
+  email: 'wongkelvin1995@gmail.com',
   updatedAt: '2026-11-30',
   archiveDate: '2026-11-28',
   indexNowKey: '7b4e9a2c8d1f4e6a9b3c5d7e8f0a1b2c',
@@ -34,6 +35,7 @@ export const FOOTER_LINKS = {
     { label: '高速机场推荐', href: '/high-speed/' },
   ],
   guides: [
+    { label: '选购指南文章目录', href: '/articles/' },
     { label: '品牌横向比较', href: '/compare/' },
     { label: '34家品牌目录', href: '/brands/' },
     { label: '机场测评专题', href: '/reviews/' },

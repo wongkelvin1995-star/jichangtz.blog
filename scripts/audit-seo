@@ -60,6 +60,15 @@ for (const p of pages) {
     errors.push(`${p.route}: expected 1 H1, found ${h1Count}`);
   }
 
+  // 只有一个 <main>，而且正文都在里面：</main> 到页脚之间除了侧栏不应再有文字
+  const afterMain = (html.match(/<\/main>([\s\S]*?)<footer class="gazette-footer"/i) || ['', ''])[1]
+    .replace(/<aside class="gazette-sidebar"[\s\S]*?<\/aside>/gi, '')
+    .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '')
+    .replace(/<[^>]+>|\s+/g, '');
+  if ((html.match(/<main[\s>]/gi) || []).length !== 1 || afterMain) {
+    errors.push(`${p.route}: all content must be inside one <main> (${afterMain.length} characters after it)`);
+  }
+
   if (!/<meta\s+property="og:title"/i.test(html) || !/<meta\s+property="og:description"/i.test(html)) {
     errors.push(`${p.route}: missing OG tags`);
   }
@@ -68,14 +77,38 @@ for (const p of pages) {
   if (ldScripts.length === 0) {
     errors.push(`${p.route}: missing JSON-LD structured data`);
   } else {
+    const nodes = [];
     for (const s of ldScripts) {
       try {
-        JSON.parse(s[1]);
+        const data = JSON.parse(s[1]);
+        nodes.push(...(Array.isArray(data) ? data : data['@graph'] || [data]));
       } catch (e) {
         errors.push(`${p.route}: invalid JSON-LD (${e.message})`);
       }
     }
+    // 站内没有用户评分或评论，结构化数据里也不能出现
+    if (/"(?:AggregateRating|Review|Rating)"/.test(JSON.stringify(nodes))) {
+      errors.push(`${p.route}: JSON-LD must not contain ratings or reviews`);
+    }
+    if (/^\/articles\/[^/]+\/$/.test(p.route)) {
+      const article = nodes.find((n) => n['@type'] === 'Article' || n['@type'] === 'BlogPosting');
+      const isDate = (v) => /^\d{4}-\d{2}-\d{2}/.test(v || '');
+      if (!article || !article.author?.name || !isDate(article.datePublished) || !isDate(article.dateModified)) {
+        errors.push(`${p.route}: Article JSON-LD needs author, datePublished and dateModified`);
+      }
+      if (!nodes.some((n) => n['@type'] === 'BreadcrumbList')) errors.push(`${p.route}: missing BreadcrumbList JSON-LD`);
+    }
   }
+}
+
+// 404 页必须存在且不可收录，否则静态托管会对不存在的地址返回首页和 200
+const notFoundPath = path.join(DIST, '404.html');
+if (!fs.existsSync(notFoundPath)) {
+  errors.push('Missing dist/404.html (unknown URLs would return the home page with HTTP 200)');
+} else {
+  const nf = fs.readFileSync(notFoundPath, 'utf8');
+  if (!/<meta\s+name="robots"\s+content="noindex/i.test(nf)) errors.push('404.html must be noindex');
+  if (/rel="canonical"/i.test(nf)) errors.push('404.html must not declare a canonical');
 }
 
 // Check sitemap.xml, robots.txt, IndexNow key
@@ -84,15 +117,40 @@ const robotsPath = path.join(DIST, 'robots.txt');
 const indexNowPath = path.join(DIST, '7b4e9a2c8d1f4e6a9b3c5d7e8f0a1b2c.txt');
 
 if (!fs.existsSync(sitemapPath)) errors.push('Missing dist/sitemap.xml');
-if (!fs.existsSync(robotsPath)) errors.push('Missing dist/robots.txt');
-if (!fs.existsSync(indexNowPath)) errors.push('Missing IndexNow verification txt file');
+if (!fs.existsSync(robotsPath)) {
+  errors.push('Missing dist/robots.txt');
+} else {
+  const robots = fs.readFileSync(robotsPath, 'utf8');
+  if (/^Disallow:\s*\/\s*$/im.test(robots)) errors.push('robots.txt blocks the whole site (Disallow: /)');
+  if (!robots.includes(`Sitemap: ${DOMAIN}/sitemap.xml`)) errors.push('robots.txt does not name the sitemap');
+}
+if (!fs.existsSync(indexNowPath)) {
+  errors.push('Missing IndexNow verification txt file');
+} else if (fs.readFileSync(indexNowPath, 'utf8').trim() !== path.basename(indexNowPath, '.txt')) {
+  errors.push('IndexNow verification file does not contain its own key');
+}
 
 if (fs.existsSync(sitemapPath)) {
   const xml = fs.readFileSync(sitemapPath, 'utf8');
   const locs = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g)).map((m) => m[1]);
-  if (locs.length !== pages.length) {
-    errors.push(`Sitemap URL count (${locs.length}) != built HTML page count (${pages.length})`);
+  const builtUrls = new Set(pages.map((p) => `${DOMAIN}${p.route}`));
+  const sitemapUrls = new Set(locs);
+  if (locs.length !== sitemapUrls.size) errors.push('Sitemap contains duplicate URLs');
+  // 每个网址都要有 lastmod，格式正确且不晚于今天（北京时间）；没有日期的网址 submit-indexnow.mjs 会漏掉
+  const lastmods = Array.from(xml.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)).map((m) => m[1]);
+  const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+  if (lastmods.length !== locs.length) errors.push(`Sitemap has ${locs.length} URLs but ${lastmods.length} lastmod dates`);
+  for (const d of new Set(lastmods)) {
+    const day = new Date(`${d}T00:00:00Z`); // 2026-02-31 这类不存在的日期也算错
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== d || d > today) errors.push(`Invalid or future lastmod in sitemap: ${d}`);
   }
+  // 品牌页和文章的日期取自各自的源文件，其他页面都要登记，否则 lastmod 只是默认值
+  const ledger = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'data', 'page-updates.json'), 'utf8')).pages || {};
+  for (const p of pages) {
+    if (!/^\/(brands|articles)\/./.test(p.route) && !ledger[p.route]) errors.push(`${p.route}: no date in content/data/page-updates.json`);
+  }
+  for (const u of builtUrls) if (!sitemapUrls.has(u)) errors.push(`Built page missing from sitemap: ${u}`);
+  for (const u of sitemapUrls) if (!builtUrls.has(u)) errors.push(`Sitemap lists a page that was not built: ${u}`);
   for (const l of locs) {
     if (!l.startsWith(DOMAIN) || l.includes('aff.com') || l.includes('feijichang2027')) {
       errors.push(`Invalid URL in sitemap: ${l}`);
@@ -113,4 +171,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`SEO AUDIT PASSED: ${pages.length} built pages verified (unique titles, unique descriptions, single H1, valid canonicals, JSON-LD, sitemap.xml, robots.txt, IndexNow key, 80 keywords).`);
+console.log(`SEO AUDIT PASSED: ${pages.length} built pages verified (unique titles, unique descriptions, single H1, content inside <main>, valid canonicals, JSON-LD, sitemap.xml, robots.txt, IndexNow key, 80 keywords).`);

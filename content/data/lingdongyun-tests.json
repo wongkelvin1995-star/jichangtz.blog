@@ -3,7 +3,7 @@
   "brandName": "灵动云",
   "archiveId": "LDY-LAT-20261129-01",
   "testDate": "2026-11-29",
-  "testSource": "灵动云官方客户端历史截图",
+  "testSource": "灵动云客户端截图（站长提供）",
   "testEnvironment": "官方客户端本地网络探测；统计口径：去除重复截图、自动选择、故障转移和 DIRECT，仅统计可读延迟的实际节点。",
   "notice": "客户端延迟不等于下载速度、长期可用率或真实跨境往返延迟；测试方法及环境未独立核实。不能将该数据描述为当前实时状态、独立第三方检测或长期稳定性证明。",
   "kpis": {
@@ -21,7 +21,7 @@
       "minLatency": 10,
       "maxLatency": 18,
       "avgLatency": 11.7,
-      "highlight": "延迟极低 · 响应最优"
+      "highlight": "10 个节点，相差 8ms"
     },
     {
       "region": "香港",
@@ -30,7 +30,7 @@
       "minLatency": 26,
       "maxLatency": 29,
       "avgLatency": 27.1,
-      "highlight": "节点最多 · 稳定低延"
+      "highlight": "20 个节点，相差 3ms"
     },
     {
       "region": "台湾",
@@ -39,7 +39,7 @@
       "minLatency": 34,
       "maxLatency": 39,
       "avgLatency": 36.6,
-      "highlight": "流媒体友好 · 均衡适中"
+      "highlight": "10 个节点，相差 5ms"
     },
     {
       "region": "日本",
@@ -48,7 +48,7 @@
       "minLatency": 46,
       "maxLatency": 52,
       "avgLatency": 48.8,
-      "highlight": "亚太枢纽 · 丢包率低"
+      "highlight": "10 个节点，相差 6ms"
     },
     {
       "region": "美国",
@@ -57,7 +57,7 @@
       "minLatency": 96,
       "maxLatency": 103,
       "avgLatency": 99.5,
-      "highlight": "北美专线 · 大带宽出口"
+      "highlight": "10 个节点，相差 7ms"
     }
   ],
   "nodes": [
@@ -132,7 +132,7 @@
       "latencyMs": 84.1,
       "jitterMs": 6.25,
       "environment": "中国联通宽带 · 电脑浏览器 · Cloudflare 网页测速",
-      "notes": "单次测试，空载延迟 84.1ms，抖动表现较好"
+      "notes": "单次测试，空载延迟 84.1ms，抖动 6.25ms"
     },
     {
       "region": "新加坡",
@@ -154,7 +154,7 @@
       "latencyMs": 101.0,
       "jitterMs": 22.5,
       "environment": "中国联通宽带 · 电脑浏览器 · Cloudflare 网页测速",
-      "notes": "跨洋公网路由，抖动 22.5ms"
+      "notes": "单次测试，下载 7.07Mbps，抖动 22.5ms"
     },
     {
       "region": "新加坡",
@@ -165,7 +165,7 @@
       "latencyMs": 135.0,
       "jitterMs": 18.27,
       "environment": "中国联通宽带 · 电脑浏览器 · Cloudflare 网页测速",
-      "notes": "晚高峰复测，上传速率受时段负载影响有所下降"
+      "notes": "晚间再测一次，上传 4.02Mbps，低于 10-28 的 18.7Mbps，原因未知"
     }
   ],
   "imageArchives": [
@@ -173,56 +173,56 @@
       "id": "img-01",
       "fileName": "lingdongyun-node-latency-2000-2100-2026-11-29.webp",
       "filePath": "/images/tests/node-reports/lingdongyun-node-latency-2000-2100-2026-11-29.webp",
-      "title": "灵动云宽带节点实测图（60 节点 · 20:00 - 21:00 晚间核心高峰）",
+      "title": "灵动云节点延迟图（60 节点 · 2026-11-29 20:00–21:00）",
       "date": "2026-11-29",
       "region": "新加坡 · 香港 · 台湾 · 日本 · 美国",
-      "source": "灵动云官方客户端历史截图",
-      "caption": "2026-11-29 北京时间 20:00 - 21:00 官方客户端截图整理（来自站长提供），5 大地区 60 个节点 100% 连通零超时，最低 10ms，平均 41.8ms；与原全节点延迟报告为同一组数据。",
-      "alt": "灵动云2026年11月29日20:00-21:00晚高峰五大地区60个节点延迟实测图"
+      "source": "灵动云客户端截图（站长提供）",
+      "caption": "2026-11-29 北京时间 20:00–21:00 客户端截图整理（站长提供）：5 个地区 60 个节点都有读数，最低 10ms，平均 41.8ms；与原全节点延迟报告为同一组数据。",
+      "alt": "灵动云2026年11月29日20:00-21:00五个地区60个节点的客户端延迟图"
     },
     {
       "id": "img-02",
       "fileName": "lingdongyun-cloudflare-4nodes.png",
       "filePath": "/images/tests/lingdongyun/lingdongyun-cloudflare-4nodes.png",
       "thumbPath": "/images/tests/lingdongyun/lingdongyun-cloudflare-4nodes-thumb.webp",
-      "title": "四大核心节点 Cloudflare Speed Test 深度测速报告",
-      "date": "2026-10-31",
+      "title": "四地区 Cloudflare 网页测速汇总图（凌晨 01:08–01:15）",
+      "date": "图中未标日期",
       "region": "新加坡 · 日本 · 美国 · 香港",
-      "source": "Cloudflare 网页测速实测",
-      "caption": "包含下载与上传带宽曲线、延迟与抖动指标及丢包率综合评估（新加坡峰值下载 104 Mbps，香港 94.7 Mbps）。",
-      "alt": "灵动云四大核心节点Cloudflare Speed Test下载上传带宽与延迟对比图"
+      "source": "站长提供的 Cloudflare 网页测速汇总图",
+      "caption": "站长提供的汇总图，只标出时段 01:08–01:15，没有日期。下载：新加坡 104、香港 94.7、日本 81.4、美国 57.5 Mbps；延迟 23.2–203 ms；香港丢包率未测出。凌晨结果远高于上表的晚间记录，不能代表晚高峰。",
+      "alt": "灵动云新加坡、日本、美国、香港四地区Cloudflare网页测速的下载、上传与延迟汇总图"
     },
     {
       "id": "img-03",
       "fileName": "lingdongyun-bandwidth-infographic.png",
       "filePath": "/images/tests/lingdongyun/lingdongyun-bandwidth-infographic.png",
       "thumbPath": "/images/tests/lingdongyun/lingdongyun-bandwidth-infographic-thumb.webp",
-      "title": "宽带测速报告与主流网络服务连通性实测图",
-      "date": "2026-11-30",
+      "title": "新加坡出口测速与网站连通性汇总图",
+      "date": "2026-11-30 10:40",
       "region": "新加坡出口",
-      "source": "自动化测速与连通性检测",
-      "caption": "节点延迟汇总（新加坡 11-63ms、香港 25-38ms）及主流平台（YouTube、ChatGPT、Claude、GitHub）连通性测试。",
-      "alt": "灵动云宽带测速报告与主流平台连通性实测信息图"
+      "source": "站长提供的测速与连通性汇总图",
+      "caption": "站长提供的汇总图，上午单次测得下载 897.49 Mbps、上传 493.71 Mbps、延迟 23.05 ms；同图节点延迟为新加坡 11–63ms、香港 25–38ms、美国 98–109ms。图中 YouTube、ChatGPT 等网站显示可连通，不等于账号可用。",
+      "alt": "灵动云新加坡出口宽带测速、节点延迟与网站连通性汇总图"
     },
     {
       "id": "img-04",
       "fileName": "lingdongyun-full-report-light.png",
       "filePath": "/images/tests/lingdongyun/lingdongyun-full-report-light.png",
       "thumbPath": "/images/tests/lingdongyun/lingdongyun-full-report-light-thumb.webp",
-      "title": "灵动云全维度综合实测评测长图（档案版）",
-      "date": "2026-11",
-      "region": "全球五大地区",
-      "source": "综合测试数据整理",
-      "caption": "涵盖全节点覆盖、套餐单价折算、协议支持及晚高峰稳定性综合评定长图。",
-      "alt": "灵动云全维度综合实测评测档案长图"
+      "title": "日本5 节点 IPCheck.ing 测试汇总图",
+      "date": "2026-11-10 10:54",
+      "region": "日本5 测速 · 五个地区延迟",
+      "source": "站长提供的 IPCheck.ing 与客户端截图汇总",
+      "caption": "站长提供的汇总图（穿云套餐）：下载 191.43 Mbps、上传 2.17 Mbps、延迟 107.85 ms、抖动 121.6 ms；工具对在线视频评为“良好”、在线游戏“较差”、视频会议“差”。同图 55 个节点的延迟中，新加坡4 超时，香港最高 221 ms。",
+      "alt": "灵动云2026年11月10日10:54日本5节点IPCheck.ing测速与五个地区节点延迟汇总图"
     }
   ],
   "websiteHealthCheck": {
     "targetDomain": "lingdongyun.site",
     "accessGateway": "https://varnexa.lingdongaff.com/",
-    "detectedStatus": "线路检测页在线（HTTP 200）",
-    "lastCheckDate": "2026-11-30",
-    "checkType": "静态建站期定期真实性复核",
-    "explanation": "静态博客未部署动态高频探针。依据 2026-11-30 真实复核，指定入口可正常建立 TLS 握手并返回检测网关。请注意网页可达不等于所有代理节点可用，实际连接请以客户端订阅为准。"
+    "detectedStatus": "返回线路检测页，没有可读取的价目表",
+    "lastCheckDate": "2026-11-28",
+    "checkType": "单次访问记录",
+    "explanation": "这是一次访问的记录，本站不做持续监测。网页能打开不等于代理节点可用，实际连接请以客户端为准。"
   }
 }

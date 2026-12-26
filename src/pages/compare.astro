@@ -6,7 +6,7 @@ import airports from '../data/airports.json';
 
 <GazetteLayout
   title="2027机场品牌横向比较｜34家套餐价格、折月与线路对比 - 机场推荐"
-  description="支持搜索与多条件筛选的34家机场品牌横向比较系统：同屏对比月付门槛、年付折月、最高月流量、理论每GB成本、线路资料、历史优惠码与更新日期。"
+  description="支持搜索与多条件筛选的34家机场品牌横向比较系统：同屏对比月付门槛、年付折月、年付总价、最高月流量、线路资料、历史优惠码与更新日期。"
   canonicalPath="/compare/"
   breadcrumbs={[{ name: '品牌比较', href: '/compare/' }]}
   showSidebar={false}
@@ -15,7 +15,7 @@ import airports from '../data/airports.json';
     <span class="gazette-section-header__kicker">全站核心工具 · 34 家机场全量对照</span>
     <h1>2027 机场品牌横向比较系统（34 家完整档案）</h1>
     <p style="margin-bottom: 0;">
-      本页采用全宽报刊对比布局（最大宽度 1600px），完整呈现 34 家机场的核心参数，支持按品牌名称、付款周期、入门预算及核心线路实时筛选；在 1024px 及移动设备上自动切换为完整资料卡片，无需左右拖动即可查阅全部字段。
+      本页并列 34 家机场的历史参考价、最高月流量与线路资料，可按品牌名称、付款周期、入门预算和线路类型筛选。价格整理自 2026 年 10–11 月的历史记录，优惠码都没有在结算页试用过，请以服务商结算页为准；表中的注册入口均为推广链接，本站可能获得佣金。
     </p>
   </section>
 
@@ -23,7 +23,7 @@ import airports from '../data/airports.json';
     <CompareTable tableId="full-compare" showExtendedColumns={true} />
   </section>
 
-  <section slot="after-fullwidth" class="gazette-card">
+  <section slot="after-fullwidth" class="gazette-card" id="client-policy">
     <div class="gazette-section-header">
       <div>
         <span class="gazette-section-header__kicker">服务条款与售后透明度横比</span>

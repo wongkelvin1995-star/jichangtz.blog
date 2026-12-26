@@ -10,7 +10,7 @@ const budgetBrands = airports
 
 <GazetteLayout
   title="2027便宜机场推荐｜20元内月付及轻量年付档案对比 - 机场推荐"
-  description="筛选34家机场档案中入门月付20元及以下、或百元内轻量年付的历史参考方案，剖析低价套餐流量口径冲突、设备限制与学生预算选择要点。"
+  description="筛选34家机场档案中入门月付20元及以下、或年付109元及以下的历史参考方案，剖析低价套餐流量口径冲突、设备限制与学生预算选择要点。"
   canonicalPath="/budget/"
   breadcrumbs={[{ name: '便宜机场', href: '/budget/' }]}
 >
@@ -18,7 +18,7 @@ const budgetBrands = airports
     <span class="gazette-section-header__kicker">低预算与轻量年付专题</span>
     <h1>2027 便宜机场推荐：低门槛月付与轻量年付对照</h1>
     <p>
-      预算控制在每月 15–20 元或每年百元以内的学生党、轻量检索用户，在挑选低价套餐时最容易遇到两类陷阱：一是“年付折月”误以为可以按月单买，二是轻量年付档在“每月刷新”与“全年总量”之间存在来源口径冲突。以下整理档案中符合低门槛条件（月付 ≤20 元或年付 ≤109 元）的品牌清单。
+      预算控制在每月 15–20 元或每年百元上下的学生党、轻量检索用户，在挑选低价套餐时最容易遇到两类陷阱：一是“年付折月”误以为可以按月单买，二是轻量年付档在“每月刷新”与“全年总量”之间存在来源口径冲突。以下整理档案中符合低门槛条件（月付 ≤20 元或年付 ≤109 元）的品牌清单。
     </p>
     <p class="gazette-meta">延伸阅读：<a href="/articles/budget-airport-guide/">《便宜机场推荐：低价套餐是否值得选择》</a></p>
   </section>
@@ -47,7 +47,7 @@ const budgetBrands = airports
             <tr>
               <td><strong><a href={b.url}>{b.brandName}</a></strong></td>
               <td>{b.entryMonthlyDisplay}</td>
-              <td>{b.entryAnnualDisplay}</td>
+              <td>{b.entryAnnualDisplay.replace('见说明', '见品牌档案')}</td>
               <td>{b.lineInfo.summary}</td>
               <td>{b.cons[0] || '确认退款与流量刷新口径'}</td>
               <td>

@@ -5,7 +5,7 @@ import evaluation from '../data/evaluation.json';
 
 <GazetteLayout
   title="2027机场品牌评选方法｜七大评估维度与证据分级标准 - 机场推荐"
-  description="公开机场推荐2027的七大评估维度（合计100%权重）、排行榜准入原则、历史数据与实时表现界线及商业推广独立隔离规范。"
+  description="公开机场推荐2027的七大评估维度与权重、综合榜顺序的由来、专项榜收录范围、历史数据与实时表现的界线，以及推广关系说明。"
   canonicalPath="/methodology/"
   breadcrumbs={[{ name: '评选方法', href: '/methodology/' }]}
 >
@@ -13,6 +13,9 @@ import evaluation from '../data/evaluation.json';
     <span class="gazette-section-header__kicker">编辑部核心方法论</span>
     <h1>2027 机场推荐七大评估维度与评选标准</h1>
     <p>{evaluation.editorialNotice}</p>
+    <p>
+      <strong>名次从哪里来：</strong>综合榜列出全部 34 家，沿用资料库的目录编号；原始档案注明，第 02–18 号的名次由资料委托方指定，不是性能测试结论。稳定性关注榜收录综合榜前 9 家并逐家说明证据缺口，性价比、新手与大流量榜由编辑从 34 家中选入 {evaluation.rankings.value.items.length}、{evaluation.rankings.beginners.items.length} 与 {evaluation.rankings.highTraffic.items.length} 家。每份资料的来源分为 A–F 六级，划分标准见<a href="/editorial-policy/">编辑原则</a>。
+    </p>
   </section>
 
   <section class="gazette-card">
@@ -21,9 +24,9 @@ import evaluation from '../data/evaluation.json';
       <table class="gazette-table">
         <thead>
           <tr>
-            <th>维度编号</th>
+            <th>编号</th>
             <th>评估维度</th>
-            <th>权重比例</th>
+            <th>权重</th>
             <th>核查标准与数据依据</th>
           </tr>
         </thead>
@@ -38,9 +41,9 @@ import evaluation from '../data/evaluation.json';
           ))}
           <tr>
             <td><strong>合计</strong></td>
-            <td><strong>全维度资料评估框</strong></td>
+            <td><strong>全部维度</strong></td>
             <td><strong>100%</strong></td>
-            <td><strong>严格依据原始 MD 档案记录，缺项不补填数值</strong></td>
+            <td><strong>依据各品牌归档资料，缺项不补填数值</strong></td>
           </tr>
         </tbody>
       </table>
@@ -48,13 +51,13 @@ import evaluation from '../data/evaluation.json';
   </section>
 
   <section class="gazette-card">
-    <h2>二、五项绝不妥协的编辑红线</h2>
+    <h2>二、五项编辑规则</h2>
     <ul>
-      <li><strong>绝不把编辑权重写成虚构实测分数：</strong>在未完成多运营商统一设备连续测试前，不制造“9.8分/99.9%稳定率”等虚假数字。</li>
-      <li><strong>绝不把历史报价包装成当期结算价：</strong>所有套餐金额统一标注来源日期与 <code>historical_reference</code> 状态。</li>
-      <li><strong>绝不把重合快照当作独立测速：</strong>外部 60 节点快照若发现跨品牌数值完全重合，一律标记存疑并排除出稳定性关注榜。</li>
-      <li><strong>绝不因商业佣金影响榜单准入：</strong>推广返佣链接仅作为访问入口存在，不影响档案优缺点揭示与风险警示。</li>
-      <li><strong>资料不足时不强行排名：</strong>报价条目过少且无测试线索的品牌仅纳入 <a href="/brands/">品牌目录</a> 与 <a href="/compare/">横向比较表</a>，不强行排入推荐榜单。</li>
+      <li><strong>不把编辑权重写成实测分数：</strong>在未完成多运营商统一设备连续测试前，不制造“9.8分/99.9%稳定率”等虚假数字。</li>
+      <li><strong>不把历史报价写成当期结算价：</strong>套餐金额一律按历史报价列出，品牌页注明整理月份，并写明未在当期结算页复核。</li>
+      <li><strong>不把重合快照当作独立测速：</strong>外部 60 节点快照若发现跨品牌数值重合，一律标记存疑，不作为稳定性的依据。</li>
+      <li><strong>不隐瞒推广关系：</strong>34 家的注册入口都是推广链接，佣金不在七个维度之内；可能影响推荐顺序的关系写在<a href="/disclosure/">商业推广披露</a>页。</li>
+      <li><strong>不把名次说成测评成绩：</strong>资料较少的品牌同样列在综合榜、<a href="/brands/">品牌目录</a> 与 <a href="/compare/">横向比较表</a> 中，并注明缺少哪些资料；名次靠前不代表更快或更稳定。</li>
     </ul>
   </section>
 </GazetteLayout>

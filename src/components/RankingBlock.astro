@@ -1,11 +1,13 @@
 ---
 import AffiliateLink from './AffiliateLink.astro';
+import ldyTests from '../data/lingdongyun-tests.json';
 
 interface RankItem {
   rank: number;
   brandId: string;
   brandName: string;
   brandNameEn: string;
+  nameLabel: string;
   url: string;
   affiliateUrl: string;
   updatedAt: string;
@@ -48,12 +50,17 @@ const displayItems = limit ? ranking.items.slice(0, limit) : ranking.items;
       <span class="gazette-section-header__kicker">排行榜榜单 · 更新日期 {ranking.updatedAt}</span>
       <h2 id={`heading-${ranking.id}`}>{ranking.title}</h2>
     </div>
-    <a href="/methodology/" class="gazette-section-header__more">查看七维评选方法 →</a>
+    <div style="display:flex; flex-wrap:wrap; gap:4px 16px;">
+      {ranking.url !== Astro.url.pathname && (
+        <a href={ranking.url} class="gazette-section-header__more">{ranking.id === 'overall' ? '查看全部五个榜单 →' : '查看本榜专题页 →'}</a>
+      )}
+      <a href="/methodology/" class="gazette-section-header__more">查看七维评选方法 →</a>
+    </div>
   </div>
 
   <div class="gazette-disclosure-bar">
     <p style="margin-bottom:6px;"><strong>评选依据：</strong>{ranking.basis}</p>
-    <p style="margin-bottom:0;"><strong>评估与准入方法：</strong>{ranking.method}</p>
+    <p style="margin-bottom:0;"><strong>收录方法：</strong>{ranking.method}</p>
   </div>
 
   <div style="display:flex; flex-direction:column; gap:16px;">
@@ -62,10 +69,10 @@ const displayItems = limit ? ranking.items.slice(0, limit) : ranking.items;
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:10px;">
           <div>
             <span class="gazette-badge gazette-badge--primary">第 {String(item.rank).padStart(2, '0')} 位</span>
-            <span class="gazette-badge" style="margin-left:6px;">{item.reviewStatus}</span>
+            <span class="gazette-badge" style="margin-left:6px;">{item.reviewStatus === '已核实' ? '档案已核实' : item.reviewStatus}</span>
             <h3 style="margin-top:8px; margin-bottom:4px;">
               <a href={item.url} style="text-decoration:none; color:var(--text-main);">
-                {item.brandName}（{item.brandNameEn}）
+                {item.nameLabel}
               </a>
             </h3>
             <div class="gazette-meta">
@@ -80,7 +87,7 @@ const displayItems = limit ? ranking.items.slice(0, limit) : ranking.items;
 
         <div class="gazette-grid-2" style="gap:10px; background:var(--surface); border:1px solid var(--border); padding:12px 14px; font-size:14px;">
           <div><strong>历史入门月付：</strong>{item.entryMonthlyDisplay}</div>
-          <div><strong>年付折月参考：</strong>{item.entryAnnualDisplay}</div>
+          <div><strong>年付参考（总价与折月）：</strong>{item.entryAnnualDisplay.replace('见说明', '见品牌档案')}</div>
           <div><strong>线路资料：</strong>{item.lineSummary}</div>
           <div><strong>节点覆盖线索：</strong>{item.nodeSummary}</div>
         </div>
@@ -89,11 +96,11 @@ const displayItems = limit ? ranking.items.slice(0, limit) : ranking.items;
           <div style="background: rgba(132, 44, 59, 0.05); border: 1px solid rgba(132, 44, 59, 0.2); padding: 8px 12px; margin: 10px 0; font-size: 0.85rem; border-radius: 2px;">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
               <span>
-                <strong style="color:var(--primary);">网络性能摘要（2026-11-29 官方客户端记录）：</strong>
-                <span>60 个历史记录节点</span> · <span>5 个覆盖地区</span> · <span>最低显示延迟 10ms</span> · <span>平均显示延迟 41.8ms</span>
+                <strong style="color:var(--primary);">延迟摘要（{ldyTests.testDate} 客户端截图，站长提供）：</strong>
+                <span>{ldyTests.kpis.totalNodes} 个有读数的节点</span> · <span>{ldyTests.kpis.totalRegions} 个地区</span> · <span>最低 {ldyTests.kpis.minLatency}</span> · <span>平均 {ldyTests.kpis.avgLatency}</span>
               </span>
               <a href="/brands/lingdongyun/#network-performance" style="color: var(--primary); font-weight: bold; text-decoration: underline;">
-                查看完整节点测速报告 →
+                查看完整节点延迟记录 →
               </a>
             </div>
           </div>

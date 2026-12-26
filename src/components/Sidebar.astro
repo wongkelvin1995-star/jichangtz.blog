@@ -11,15 +11,15 @@ const { showAuthorProfile } = Astro.props;
 const isAbout = showAuthorProfile ?? (Astro.url.pathname.includes('/about'));
 
 const HOT_SHORT_COPY: Record<string, { displayName: string; blurb: string }> = {
-  lingdongyun: { displayName: '灵动云', blurb: '适合多预算梯度筛选与容量比较' },
-  twilight: { displayName: '暮光加速', blurb: '适合关注月付门槛与多档流量选择' },
-  breezenet: { displayName: '微风网络', blurb: '适合低起步月付与大流量需求比较' },
-  flycat: { displayName: '飞猫云', blurb: '适合偏好整型套餐结构的用户' },
-  dalaoyun: { displayName: '大佬云', blurb: '适合重视容量与单价平衡的人群' },
-  flyv: { displayName: 'FLYV', blurb: '适合基础订阅与常规使用对比' },
-  wavenet: { displayName: '浪网', blurb: '适合快速比较容量与价格组合' },
-  invisible: { displayName: '隐形人', blurb: '适合稳健型基础需求用户' },
-  laddercloud: { displayName: '梯子云', blurb: '适合低门槛年付对比用户' },
+  lingdongyun: { displayName: '灵动云', blurb: '月付 20–180 元四档，可选月付到三年付' },
+  twilight: { displayName: '暮光加速', blurb: '月付 20 元起，另有三种不限时总量包' },
+  breezenet: { displayName: '微风网络', blurb: '月付 200GB 起，另有年付档与总量包' },
+  flycat: { displayName: '飞猫云', blurb: '月付 150GB–1000GB 四档，另有年付学生版' },
+  dalaoyun: { displayName: '大佬云', blurb: '月付 25–73 元，暂无可归属测速记录' },
+  flyv: { displayName: 'FLYV', blurb: '月付 150GB–1800GB 四档，另有年付轻量版' },
+  wavenet: { displayName: '浪网', blurb: '月付 150GB–2000GB 四档，倍率未完整公开' },
+  invisible: { displayName: '隐形人', blurb: '月付 144GB–1600GB 四档，另有年付档' },
+  laddercloud: { displayName: '梯子云', blurb: '月付 125GB–1600GB 四档，年付 89 元' },
 };
 
 const airportById = new Map(airports.map((a) => [a.brandId, a]));
@@ -30,7 +30,7 @@ const allRanked = evaluation.rankings.overall.items.map((item) => {
   const custom = HOT_SHORT_COPY[item.brandId];
   const priceLabel =
     b?.entryAnnualMonthlyAvg != null
-      ? `折月 ¥${b.entryAnnualMonthlyAvg.toFixed(2)}`
+      ? `折月 ¥${b.entryAnnualMonthlyAvg.toFixed(2)}${b.annualRefreshUnclear ? '*' : ''}`
       : b?.entryMonthlyPrice != null
         ? `月付 ¥${b.entryMonthlyPrice}`
         : '历史参考';
@@ -53,7 +53,7 @@ const recentBrands = airports.slice(0, 5).map((b) => {
     brandName: custom?.displayName || b.brandName,
     url: b.url,
     planCount: b.planCount,
-    shortStatus: b.reviewStatus === '已核实' ? '已核实档案' : '历史整理档案',
+    shortStatus: b.reviewStatus === '已核实' ? '档案已核实' : '历史整理档案',
   };
 });
 ---
@@ -85,7 +85,7 @@ const recentBrands = airports.slice(0, 5).map((b) => {
     <!-- 1. 2027 热门推荐（前9名固定顺序 · Sticky 跟随） -->
     <section class="gazette-widget sb-hot-widget">
       <div class="sb-widget-head">
-        <h3 class="gazette-widget__title" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">1. 2027 热门推荐</h3>
+        <h3 class="gazette-widget__title" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">1. 2027 编辑推荐</h3>
         <span class="sb-head-note">年付折月参考</span>
       </div>
       <ul class="sb-list">
@@ -124,6 +124,7 @@ const recentBrands = airports.slice(0, 5).map((b) => {
           </ul>
         </details>
       )}
+      <p class="sb-mini-note" style="margin: 8px 0 0;">* 该年付档的流量按月还是按年刷新，待核实。</p>
       <div class="sb-hot-footer">
         <a href="/brands/" class="sb-all-link">查看全部 {airports.length} 家品牌 →</a>
         <a href="/compare/" class="sb-all-link">全宽横向对比 →</a>
@@ -172,7 +173,7 @@ const recentBrands = airports.slice(0, 5).map((b) => {
 
         <h4 class="sb-subhead">评选方法与商业披露</h4>
         <p class="sb-mini-note">
-          本站采用七维公开评估体系，推荐顺序属于编辑推荐，不代表统一环境实测排名。部分链接含推广参数并标注 <code>rel="sponsored nofollow"</code>。
+          七个维度用于核查档案，推荐顺序属于编辑推荐，不代表统一环境实测排名。各品牌注册入口均为推广链接，并标注 <code>rel="sponsored nofollow"</code>。
         </p>
         <div class="sb-more-links">
           <a href="/methodology/">评选体系</a>

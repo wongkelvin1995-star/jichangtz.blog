@@ -10,6 +10,7 @@ const airports = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'data', '
 const brandDates = Object.fromEntries(airports.map((a) => [a.url, a.updatedAt]));
 
 const articleDates = {};
+const publishedDates = [];
 const articlesDir = path.join(ROOT, 'content', 'articles', 'published');
 if (fs.existsSync(articlesDir)) {
   for (const file of fs.readdirSync(articlesDir).filter((f) => f.endsWith('.md'))) {
@@ -17,6 +18,7 @@ if (fs.existsSync(articlesDir)) {
     const slug = (raw.match(/^slug:\s*"?([^"\r\n]+)"?/m) || [])[1];
     const updated = (raw.match(/^updated_at:\s*"?([^"\r\n]+)"?/m) || [])[1] || '2026-11-30';
     if (slug) articleDates[`/articles/${slug}/`] = updated;
+    publishedDates.push((raw.match(/^published_at:\s*"?([^"\r\n]+)"?/m) || [])[1]);
   }
 }
 
@@ -58,13 +60,17 @@ const pageUpdatesFile = path.join(ROOT, 'content', 'data', 'page-updates.json');
 const pageUpdates = fs.existsSync(pageUpdatesFile) ? JSON.parse(fs.readFileSync(pageUpdatesFile, 'utf8')) : {};
 const maxDate = (...dates) => dates.filter(Boolean).sort().at(-1);
 
+// 没有登记日期的页面：沿用默认日期，并在构建结束时提示
+const missingDates = [];
 const lastmodFor = (r) => {
   if (brandDates[r]) {
     return maxDate(brandDates[r], pageUpdates.brands?.[r]?.date, pageUpdates.brandsAll?.date);
   }
   if (articleDates[r]) return articleDates[r];
+  // 首页和文章目录会列出新文章，日期不早于最新一篇的发布日
+  if (r === '/' || r === '/articles/') return maxDate(pageUpdates.pages?.[r]?.date, ...publishedDates);
   if (pageUpdates.pages?.[r]) return pageUpdates.pages[r].date;
-  if (r === '/brands/') return '2026-11-28';
+  missingDates.push(r);
   return '2026-11-30';
 };
 
@@ -89,3 +95,6 @@ fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
 fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml, 'utf8');
 
 console.log(`Generated sitemap.xml with ${routes.length} canonical URLs.`);
+if (missingDates.length) {
+  console.warn(`提示：以下页面没有登记修订日期，lastmod 使用默认值 2026-11-30，请补到 content/data/page-updates.json：${missingDates.join(' ')}`);
+}

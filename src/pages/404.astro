@@ -1,0 +1,24 @@
+---
+// 构建输出 dist/404.html。缺少这个文件时，静态托管会对不存在的地址返回首页内容和 200 状态码（软 404）。
+import GazetteLayout from '../layouts/GazetteLayout.astro';
+---
+
+<GazetteLayout
+  title="页面不存在（404） - 机场推荐"
+  description="您访问的页面不存在或地址有误。可以从首页、34家机场品牌目录、横向比较或选购指南文章目录继续查找。"
+  canonicalPath="/404/"
+  noindex={true}
+>
+  <section class="gazette-card" style="border-top:4px solid var(--primary);">
+    <span class="gazette-section-header__kicker">错误代码 404</span>
+    <h1>没有找到这个页面</h1>
+    <p>地址可能输入有误，或者页面从未发布过。可以从下面几个入口继续查找：</p>
+    <ul class="gazette-feature-list" style="margin-bottom:18px;">
+      <li><strong><a href="/ranking/">2027 机场排行榜</a></strong>：综合、稳定、性价比、新手与大流量五个榜单。</li>
+      <li><strong><a href="/brands/">34 家品牌目录</a></strong>：按品牌名称查找独立档案。</li>
+      <li><strong><a href="/compare/">品牌横向比较</a></strong>：按付款周期、入门预算和线路类型筛选。</li>
+      <li><strong><a href="/articles/">选购指南文章目录</a></strong>：全部原创文章。</li>
+    </ul>
+    <a href="/" class="gazette-btn">返回首页</a>
+  </section>
+</GazetteLayout>

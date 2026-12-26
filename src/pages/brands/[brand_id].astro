@@ -6,6 +6,7 @@ import NodeTestReport from '../../components/NodeTestReport.astro';
 import airports from '../../data/airports.json';
 import nodeTests from '../../data/node-tests.json';
 import evaluation from '../../data/evaluation.json';
+import pageUpdates from '../../../content/data/page-updates.json';
 import { canonicalUrl } from '../../lib/site';
 
 export function getStaticPaths() {
@@ -19,10 +20,14 @@ const { airport } = Astro.props;
 const brandEval = evaluation.brandEvaluations.find((e) => e.brandId === airport.brandId);
 const isLingdong = airport.brandId === 'lingdongyun';
 const nodeReport = nodeTests.reports.find((r) => r.brandId === airport.brandId && r.status === 'ready');
+const speedShot = nodeTests.speedScreenshots.find((s) => s.brandId === airport.brandId);
 
-const seoDescription = isLingdong
-  ? `灵动云怎么样？2027套餐价格、线路节点与风险评估档案：收录29条历史套餐报价，新增2026-11-29官方客户端60个全球节点实测延迟档案（最低10ms/平均41.8ms）、Cloudflare宽带测速对比图、地区筛选与客观评测。`
-  : airport.seoDescription;
+// 页面文字的最近修订日期，与 sitemap lastmod 取自同一份台账；档案更新日期 airport.updatedAt 不随页面改写而变
+const pageRevisedAt = [
+  airport.updatedAt,
+  pageUpdates.brandsAll?.date,
+  (pageUpdates.brands as Record<string, { date: string }>)[airport.url]?.date,
+].filter(Boolean).sort().at(-1) as string;
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -41,22 +46,28 @@ const webPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   name: airport.seoTitle,
-  description: seoDescription,
+  description: airport.seoDescription,
   url: canonicalUrl(airport.url),
-  dateModified: airport.updatedAt,
+  dateModified: pageRevisedAt,
   inLanguage: 'zh-CN',
 };
 
-const relatedBrands = airports
-  .filter((b) => b.brandId !== airport.brandId)
-  .slice(Math.max(0, airport.editorOrder - 2), Math.max(0, airport.editorOrder - 2) + 4);
+// 相邻编号的 4 家；排在末尾的品牌往前取，保证凑满 4 张卡片
+const otherBrands = airports.filter((b) => b.brandId !== airport.brandId);
+const relatedStart = Math.min(Math.max(0, airport.editorOrder - 2), otherBrands.length - 4);
+const relatedBrands = otherBrands.slice(relatedStart, relatedStart + 4);
+
+// 表内有比入门参考更低、但口径待核实的月付旧记录时，写明没有采用（档案问答引用的可能是那一条）
+const lowerMonthly = airport.plans.find(
+  (p) => p.cycle === '月付' && !p.isCustom && p.price !== null && airport.entryMonthlyPrice !== null && p.price < airport.entryMonthlyPrice
+);
 ---
 
 <GazetteLayout
   title={airport.seoTitle}
   description={airport.seoDescription}
   canonicalPath={airport.url}
-  modifiedTime={airport.updatedAt}
+  modifiedTime={pageRevisedAt}
   breadcrumbs={[
     { name: '品牌目录', href: '/brands/' },
     { name: airport.brandName, href: airport.url },
@@ -70,17 +81,18 @@ const relatedBrands = airports
         <span class="gazette-badge gazette-badge--primary">品牌档案 #{airport.orderCode}</span>
         <span class="gazette-badge gazette-badge--verified">{airport.reviewStatus}</span>
         <span class="gazette-badge">版本 V{airport.revision}</span>
-        <span class="gazette-badge">更新日期：{airport.updatedAt}</span>
+        <span class="gazette-badge">档案更新：{airport.updatedAt}</span>
+        <span class="gazette-badge">页面修订：{pageRevisedAt}</span>
       </div>
 
       <h1>{airport.h1}</h1>
 
       <p class="gazette-meta" style="margin-bottom:14px;">
-        <strong>资料状态说明：</strong>{airport.reviewStatusBasis}。所有价格均为 <code>historical_reference</code>（历史公开参考），不代表本日实时结算页售价；历史测试记录不等于本站实时测速。
+        <strong>资料状态说明：</strong>{airport.reviewStatusBasis}。所有价格均为 <code>historical_reference</code>（历史公开参考），不代表本日实时结算页售价；页面若列有测试记录，均为第三方或站长提供的历史资料，本站没有自行测速。
       </p>
 
       <div class="gazette-disclosure-bar" style="margin-bottom:16px;">
-        <strong>商业推广披露：</strong>下方“推广入口”为 {airport.brandName} 唯一指定推广链接（可能产生佣金，已标记 <code>rel="sponsored nofollow"</code>），非服务商独立官网认证。购买前请核对跳转域名与结算金额。
+        <strong>商业推广披露：</strong>下方“推广入口”是本站使用的 {airport.brandName} 推广链接（可能产生佣金，已标记 <code>rel="sponsored nofollow"</code>），不代表品牌官网认证。购买前请核对跳转域名与结算金额。
       </div>
 
       <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
@@ -91,12 +103,12 @@ const relatedBrands = airports
         />
         {nodeReport && (
           <a href="#node-latency-report" class="gazette-btn gazette-btn--outline">
-            查看节点实测图（{nodeReport.slot}）
+            查看节点延迟图（{nodeReport.slot}）
           </a>
         )}
         {isLingdong && (
           <a href="#network-performance" class="gazette-btn gazette-btn--outline">
-            查看 60 节点测速报告 📊
+            查看 60 节点延迟与测速记录 📊
           </a>
         )}
         <a href="/compare/" class="gazette-btn gazette-btn--outline">放入 34 家横向比较</a>
@@ -113,15 +125,15 @@ const relatedBrands = airports
         </div>
       </div>
       <p><strong>品牌介绍：</strong>{airport.intro}</p>
-      <p><strong>品牌定位：</strong>{airport.positioning}</p>
+      {airport.positioning && <p><strong>品牌定位：</strong>{airport.positioning}</p>}
       {airport.specialNotes && (
         <p><strong>专项档案记录：</strong>{airport.specialNotes}</p>
       )}
       <div class="gazette-grid-2" style="background:var(--page-bg); border:1px solid var(--border); padding:14px 16px; font-size:15px;">
         <div><strong>档案完整度：</strong>{brandEval?.docCompleteness}</div>
         <div><strong>入门月付参考：</strong>{airport.entryMonthlyDisplay}</div>
-        <div><strong>年付折月参考：</strong>{airport.entryAnnualDisplay}</div>
-        <div><strong>最低理论单位成本：</strong>{airport.minCostPerGbDisplay}</div>
+        <div><strong>年付参考（总价与折月）：</strong>{airport.entryAnnualDisplay}</div>
+        <div><strong>最低理论单位成本（含长周期与高容量档，不计“待核实”档位与一次性包）：</strong>{airport.minCostPerGbDisplay}</div>
         <div><strong>可用付款周期：</strong>{airport.cyclesAvailable.join('、')}</div>
         <div><strong>证据状态：</strong>{airport.testInfo.evidenceLevel}</div>
       </div>
@@ -140,7 +152,7 @@ const relatedBrands = airports
 
     <p class="gazette-meta bp-source-legend">
       <strong>来源等级说明：</strong>A 品牌方提供资料 · B 官方公开页面 · C 第三方公开历史记录 · D 站长提供的测试截图 · E 本站独立测试 · F 尚未核实。
-      以下价格均为 2026-10/11 整理的历史参考价，未在当期结算页复核；品牌方提供 ≠ 独立核验。不同来源口径冲突的档位标注“待核实”，全部保留，不择低价采用。
+      以下价格均为 2026-10/11 整理的历史参考价，未在当期结算页复核；品牌方提供 ≠ 独立核验。不同来源口径冲突的档位标注“待核实”，另一组记录写在该档位的备注里、单列一行，或写在下方“流量规则与付款周期说明”里；本站不把其中任何一个当作当期价格。
     </p>
 
     <!-- 桌面端全宽套餐表（>= 1025px） -->
@@ -150,12 +162,12 @@ const relatedBrands = airports
           <col style="width: 14%;" />
           <col style="width: 8%;" />
           <col style="width: 10%;" />
+          <col style="width: 11.5%;" />
+          <col style="width: 13.5%;" />
           <col style="width: 12%;" />
-          <col style="width: 17%;" />
-          <col style="width: 13%;" />
-          <col style="width: 9%;" />
-          <col style="width: 8%;" />
-          <col style="width: 9%;" />
+          <col style="width: 10%;" />
+          <col style="width: 10%;" />
+          <col style="width: 11%;" />
         </colgroup>
         <thead>
           <tr>
@@ -173,7 +185,10 @@ const relatedBrands = airports
         <tbody>
           {airport.plans.map((p) => (
             <tr>
-              <td><strong class="bp-plan-name">{p.name}</strong></td>
+              <td>
+                <strong class="bp-plan-name">{p.name}</strong>
+                {p.planNote && <span class="bp-note">{p.planNote}</span>}
+              </td>
               <td class="center"><span class="bp-cycle">{p.cycle}</span></td>
               <td class="num"><strong class="bp-price">{p.priceDisplay}</strong></td>
               <td class="num"><span class="bp-quota">{p.quotaDisplay}</span></td>
@@ -230,15 +245,16 @@ const relatedBrands = airports
             </div>
           </div>
           <div class="bp-card__foot">
-            <span><strong>重置规则：</strong>{p.resetRule}</span>
+            <span><strong>流量重置周期：</strong>{p.resetRule}</span>
             <span><strong>优惠码：</strong>{p.couponShort || '—'}</span>
+            {p.planNote && <span class="bp-note"><strong>来源出入：</strong>{p.planNote}</span>}
           </div>
         </div>
       ))}
     </div>
 
     <div class="gazette-disclosure-bar" style="margin-top: 14px; margin-bottom: 22px;">
-      <strong>价格核验与计算口径说明：</strong>以上价格均为 2026-10/11 期间采集的历史公开记录（非实时登录结算页报价）；年付折月 = 年付总价 ÷ 12，每 GB 成本 = 实付价格 ÷ 对应可用流量，一次性总量包与月度重置套餐严格区分。最终成交价与优惠码适用范围请以服务商结算页面为准。
+      <strong>价格来源与计算口径说明：</strong>以上价格均为 2026-10/11 期间采集的历史公开记录（非实时登录结算页报价）；年付折月 = 年付总价 ÷ 12，每 GB 成本 = 实付价格 ÷ 对应可用流量，一次性总量包与月度重置套餐严格区分。{lowerMonthly && `表中另有 ${lowerMonthly.priceDisplay} 的更低月付记录（${lowerMonthly.name}），口径待核实，未作为入门月付参考。`}最终成交价与优惠码适用范围请以服务商结算页面为准。
     </div>
 
     <div class="bp-archive-subsection">
@@ -268,12 +284,12 @@ const relatedBrands = airports
       </div>
 
       <div class="gazette-grid-2" style="margin-bottom:16px;">
-        <div class="gazette-brand-box">
+        <div class="gazette-brand-box" style="justify-content:flex-start;">
           <h3 style="margin-bottom:6px;">线路资料</h3>
           <p style="margin-bottom:6px;"><strong>摘要：</strong>{airport.lineInfo.summary}</p>
           <p class="gazette-meta" style="margin-bottom:0;">{airport.lineInfo.detail}</p>
         </div>
-        <div class="gazette-brand-box">
+        <div class="gazette-brand-box" style="justify-content:flex-start;">
           <h3 style="margin-bottom:6px;">节点地区分布</h3>
           <p style="margin-bottom:6px;"><strong>摘要：</strong>{airport.nodeInfo.summary}</p>
           <p class="gazette-meta" style="margin-bottom:0;">{airport.nodeInfo.detail}</p>
@@ -307,7 +323,7 @@ const relatedBrands = airports
       <h3>客户端与多平台兼容边界</h3>
       {isLingdong && (
         <div class="gazette-disclosure-bar">
-          <strong>灵动云 Clash 与第三方订阅统一口径：</strong>关于 Clash、Clash Meta 及相关第三方客户端的最新服务情报，请通过灵动云官方客服渠道咨询。
+          <strong>灵动云 Clash 与第三方订阅说明：</strong>关于 Clash、Clash Meta 及相关第三方客户端的最新服务情报，请通过灵动云官方客服渠道咨询。
         </div>
       )}
       <p>{airport.clientSummary}</p>
@@ -316,6 +332,7 @@ const relatedBrands = airports
         <li><strong>macOS：</strong>{airport.macosText}</li>
         <li><strong>Android：</strong>{airport.androidText}</li>
         <li><strong>iOS：</strong>{airport.iosText}</li>
+        {airport.platformNote && <li><strong>各系统共同说明：</strong>{airport.platformNote}</li>}
         <li><strong>Clash / 第三方订阅：</strong>{airport.clashText}</li>
       </ul>
     </section>
@@ -333,10 +350,15 @@ const relatedBrands = airports
       <p><strong>速度记录：</strong>{airport.testInfo.speedSummary}</p>
       <p><strong>延迟与抖动记录：</strong>{airport.testInfo.latencySummary}</p>
       <p><strong>晚高峰表现边界：</strong>{airport.testInfo.peakSummary}</p>
+      {speedShot && (
+        <p>
+          <strong>站长截图补充说明：</strong>测试工具为 {speedShot.tool}，对在线视频评为“{speedShot.video}”、在线游戏“{speedShot.gaming}”、视频会议“{speedShot.meeting}”。截图属 D 级来源，测试环境未经独立核实，单次结果不代表其他时段。<a href={speedShot.image} target="_blank" rel="noopener">查看截图 →</a>
+        </p>
+      )}
 
       {airport.testInfo.speedTable && airport.testInfo.speedTable.length > 0 && (
         <div>
-          <h3>2026-10-23 广州天河历史单次公开测速与延迟记录（非本站实时测速）</h3>
+          <h3>2026-10-23 广州天河第三方测速与延迟记录（单次，非本站测试；发布站点有推广关系）</h3>
           <div class="gazette-grid-2">
             <div class="gazette-table-wrap">
               <table class="gazette-table">
@@ -411,7 +433,7 @@ const relatedBrands = airports
       </div>
 
       <div class="gazette-grid-2" style="margin-bottom:18px;">
-        <div class="gazette-brand-box">
+        <div class="gazette-brand-box" style="justify-content:flex-start;">
           <h3>品牌结构优势</h3>
           <ul style="padding-left:18px; margin-bottom:0;">
             {airport.pros.map((item) => (
@@ -419,7 +441,7 @@ const relatedBrands = airports
             ))}
           </ul>
         </div>
-        <div class="gazette-brand-box">
+        <div class="gazette-brand-box" style="justify-content:flex-start;">
           <h3>不足与资料局限</h3>
           <ul style="padding-left:18px; margin-bottom:0;">
             {airport.cons.map((item) => (
@@ -482,9 +504,9 @@ const relatedBrands = airports
         </div>
       </div>
 
-      <p><strong>最后更新日期：</strong>{airport.updatedAt} · <strong>档案版本：</strong>V{airport.revision} · <span class="gazette-meta">资料结构规范 schema {airport.schemaVersion}</span></p>
+      <p><strong>档案更新日期：</strong>{airport.updatedAt} · <strong>页面最近修订：</strong>{pageRevisedAt}（修订页面文字与证据标注，不代表重新核价） · <strong>档案版本：</strong>V{airport.revision}</p>
       <p class="gazette-meta" style="margin-bottom:8px;">
-        <strong>来源等级：</strong>A 品牌方提供资料 · B 官方公开页面 · C 第三方公开历史记录 · D 站长提供的测试截图 · E 本站独立测试 · F 尚未核实。各来源可能来自同一上游整理，不视为多个独立验证；“已核实”审核标记不等于每项事实均经本站独立复测。
+        <strong>来源等级：</strong>A 品牌方提供资料 · B 官方公开页面 · C 第三方公开历史记录 · D 站长提供的测试截图 · E 本站独立测试 · F 尚未核实。各来源可能来自同一上游整理，不视为多个独立验证；“已核实”是审核标记，不代表经过本站复测。
       </p>
       <ul style="padding-left:20px;">
         {airport.sourcesList.map((s) => (
@@ -609,7 +631,7 @@ const relatedBrands = airports
   }
 
   .bp-unit {
-    white-space: nowrap;
+    word-break: keep-all;
     font-weight: 600;
     color: var(--text-main);
   }
@@ -617,7 +639,20 @@ const relatedBrands = airports
   .bp-avg {
     font-size: 13.5px;
     color: var(--text-main);
-    white-space: nowrap;
+    word-break: keep-all;
+  }
+
+  .bp-note {
+    display: block;
+    margin-top: 2px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #7A5C1E;
+  }
+
+  .bp-table .bp-status {
+    white-space: normal;
+    word-break: keep-all;
   }
 
   .bp-reset {

@@ -16,6 +16,17 @@ const FORBIDDEN_DOMAINS = [
   'tztuijian.blog',
 ];
 
+// 文章“资料来源”允许引用的官方文档与标准站点；其余外链只能是档案指定的推广链接
+const REFERENCE_HOSTS = new Set([
+  'help.netflix.com',
+  'support.google.com',
+  'support.zoom.com',
+  'support.microsoft.com',
+  'support.apple.com',
+  'www.v2fly.org',
+  'www.rfc-editor.org',
+]);
+
 function findHtml(dir, base = '') {
   const res = [];
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -31,10 +42,17 @@ function findHtml(dir, base = '') {
 }
 
 const pages = findHtml(DIST);
+// 404 页输出为 dist/404.html，不是目录路由，单独加入检查
+const notFoundFile = path.join(DIST, '404.html');
+if (fs.existsSync(notFoundFile)) pages.push({ route: '/404.html', file: notFoundFile });
 const builtRoutes = new Set(pages.map((p) => p.route));
+const idsByRoute = new Map(
+  pages.map((p) => [p.route, new Set(Array.from(fs.readFileSync(p.file, 'utf8').matchAll(/\sid="([^"]+)"/g)).map((m) => m[1]))])
+);
 const errors = [];
 let internalChecked = 0;
 let externalChecked = 0;
+let referenceChecked = 0;
 
 for (const p of pages) {
   const html = fs.readFileSync(p.file, 'utf8');
@@ -53,13 +71,19 @@ for (const p of pages) {
     const attrs = am[1];
     const hrefM = attrs.match(/href="([^"]*)"/i);
     if (!hrefM) continue;
-    const href = hrefM[1];
+    // 写成完整网址的本站链接按站内链接检查
+    const href = hrefM[1].replace(/^https:\/\/jichangtz\.blog(?=\/)/, '');
     if (!href || href === '#') {
       errors.push(`${p.route}: dead/empty anchor href="${href}"`);
       continue;
     }
 
-    if (href.startsWith('http://') || href.startsWith('https://')) {
+    if (href.startsWith('https://') && REFERENCE_HOSTS.has(new URL(href.replace(/&amp;/g, '&')).hostname)) {
+      referenceChecked++;
+      if (!p.route.startsWith('/articles/')) {
+        errors.push(`${p.route}: reference link outside articles: ${href}`);
+      }
+    } else if (href.startsWith('http://') || href.startsWith('https://')) {
       externalChecked++;
       if (!href.startsWith('https://jichangtz.blog')) {
         if (!validAffUrls.has(href)) {
@@ -86,8 +110,16 @@ for (const p of pages) {
         const normalized = cleanPath.endsWith('/') ? cleanPath : `${cleanPath}/`;
         if (!builtRoutes.has(normalized)) {
           errors.push(`${p.route}: broken internal link "${href}" (expected route ${normalized})`);
+        } else if (href.includes('#') && !idsByRoute.get(normalized).has(decodeURIComponent(href.split('#')[1]))) {
+          errors.push(`${p.route}: link "${href}" points to a missing anchor`);
         }
       }
+    } else if (href.startsWith('#')) {
+      if (!idsByRoute.get(p.route).has(decodeURIComponent(href.slice(1)))) {
+        errors.push(`${p.route}: in-page link "${href}" points to a missing anchor`);
+      }
+    } else if (!href.startsWith('mailto:')) {
+      errors.push(`${p.route}: relative or unsupported link "${href}" (write site links as /path/)`);
     }
   }
 
@@ -115,4 +147,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`LINK AUDIT PASSED: ${pages.length} pages, ${internalChecked} internal links, ${externalChecked} external affiliate links verified. Zero dead links, zero forbidden cross-blog links.`);
+console.log(`LINK AUDIT PASSED: ${pages.length} pages, ${internalChecked} internal links, ${externalChecked} external affiliate links, ${referenceChecked} reference links on allowed hosts (not requested, check them by hand). Zero dead internal links, zero forbidden cross-blog links.`);

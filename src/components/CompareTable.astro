@@ -24,7 +24,7 @@ function parseMonthlyParts(b: (typeof airports)[number]) {
   }
   const parts = b.entryMonthlyDisplay.split(' / ');
   const quota = (parts[1] || '详见档案')
-    .replace(/（刷新口径不明）/g, '')
+    .replace(/（刷新口径不明）/g, ' (口径待核)')
     .replace(/\/周期月/g, '/月')
     .trim();
   return {
@@ -37,15 +37,7 @@ function parseAnnualParts(b: (typeof airports)[number]) {
   if (b.entryAnnualPrice == null) {
     return { monthly: '无年付', total: '—', quota: '详见档案' };
   }
-  const annualPlans = b.plans.filter((p) => p.cycle === '年付');
-  const minPlan =
-    annualPlans.length > 0
-      ? annualPlans.reduce((m, p) => (p.price < m.price ? p : m), annualPlans[0])
-      : null;
-
-  let rawQuota = minPlan?.quotaDisplay || '';
-  rawQuota = rawQuota
-    .replace(/^(\d+(?:\.\d+)?)(?=（)/, '$1GB')
+  const rawQuota = b.entryAnnualQuotaDisplay
     .replace(/（来源冲突，见说明）/g, ' (口径见档案)')
     .replace(/（刷新口径有差异）/g, ' (口径见档案)')
     .replace(/（重置口径未公开）/g, ' (口径未公开)')
@@ -114,9 +106,9 @@ function parseLineTags(summary: string) {
 
   <div class="cmp-status-bar">
     <p class="cmp-count" data-filter-count>
-      当前展示全部 <strong>{airports.length}</strong> 家机场品牌档案（资料基准：2026-11-28；最高月流量对应高阶档位，非最低入门价套餐）。
+      当前展示全部 <strong>{airports.length}</strong> 家机场品牌档案（资料基准：2026-11-28；最高月流量对应高阶档位，非最低入门价套餐；各来源额度有出入的以品牌档案为准）。
     </p>
-    <a href="/methodology/" class="cmp-note-link">价格与线路核验说明 →</a>
+    <a href="/disclosure/" class="cmp-note-link">注册入口均为推广链接 · 查看披露 →</a>
   </div>
 
   <!-- 桌面宽屏（>= 1200px）：完整全宽比较表，零横向滚动 -->
@@ -167,7 +159,8 @@ function parseLineTags(summary: string) {
                   <span class={`cmp-rank ${Number(b.orderCode) <= 3 ? 'cmp-rank--top' : ''}`}>#{b.orderCode}</span>
                   <a href={b.url} class="cmp-brand-name">{brandName}</a>
                 </div>
-                <div class="cmp-sub">{b.planCount} 条套餐 · {b.reviewStatus === '已核实' ? '已核实' : '历史参考'}</div>
+                <div class="cmp-sub">{b.planCount} 条历史报价</div>
+                {b.reviewStatus === '已核实' && <div class="cmp-sub">档案已核实</div>}
               </td>
               <td>
                 <div class="cmp-price-main">{monthly.price}</div>
@@ -214,7 +207,7 @@ function parseLineTags(summary: string) {
                   <AffiliateLink
                     href={b.affiliateUrl}
                     brandName={brandName}
-                    label="直达官网注册"
+                    label="前往注册"
                     className="cmp-btn cmp-btn--primary"
                   />
                 </div>
@@ -271,7 +264,7 @@ function parseLineTags(summary: string) {
             <div class="cmp-card__cell">
               <span class="cmp-card__label">最高月流量（高阶档）</span>
               <strong class="cmp-num">{b.maxMonthlyQuotaGb ? `${b.maxMonthlyQuotaGb} GB/月` : '待核实'}</strong>
-              <span class="cmp-sub">{b.planCount} 条套餐</span>
+              <span class="cmp-sub">{b.planCount} 条历史报价</span>
             </div>
           </div>
 
@@ -294,7 +287,7 @@ function parseLineTags(summary: string) {
                 {hasCoupon ? (
                   <span class="cmp-coupon">{b.couponCode}</span>
                 ) : (
-                  <span class="cmp-sub">暂无公开记录</span>
+                  <span class="cmp-sub">暂无可靠记录</span>
                 )}
               </div>
             )}
@@ -305,7 +298,7 @@ function parseLineTags(summary: string) {
             <AffiliateLink
               href={b.affiliateUrl}
               brandName={brandName}
-              label="直达官网注册"
+              label="前往注册"
               className="cmp-btn cmp-btn--primary"
             />
           </div>
@@ -828,7 +821,7 @@ function parseLineTags(summary: string) {
             visible +
             '</strong> / ' +
             rows.length +
-            ' 家机场品牌档案（资料基准：2026-11-28；最高月流量对应高阶档位，非最低入门价套餐）。';
+            ' 家机场品牌档案（资料基准：2026-11-28；最高月流量对应高阶档位，非最低入门价套餐；各来源额度有出入的以品牌档案为准）。';
         }
       }
 

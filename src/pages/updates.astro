@@ -5,19 +5,33 @@ import airports from '../data/airports.json';
 
 <GazetteLayout
   title="档案更新日志与版本记录｜2027机场资料追踪 - 机场推荐"
-  description="记录机场推荐2027全站34家机场品牌档案的版本变更、历史报价基准日期、第一阶段15篇指南上线及后续复核计划。"
+  description="记录机场推荐2027全站34家机场品牌档案的版本与历史报价基准日期，以及页面修订、测速资料收录和新文章发布的实际日期。"
   canonicalPath="/updates/"
   breadcrumbs={[{ name: '更新日志', href: '/updates/' }]}
 >
   <section class="gazette-card" style="border-top:4px solid var(--primary);">
     <span class="gazette-section-header__kicker">变更台账 · 真实日期记录</span>
     <h1>全站档案与内容更新日志</h1>
-    <p>本站所有页面 `lastmod` 与档案更新时间均与下方实际版本变动保持一致。</p>
+    <p>本页记录主要改动及其日期。下表的“档案更新日期”是品牌资料本身的日期，网页文字的修订日期可能更晚。</p>
   </section>
 
   <section class="gazette-card">
     <h2>重要里程碑记录</h2>
     <ul>
+      <li>
+        <strong>2026-12-26 · 新文章与资料一致性修订：</strong>
+        <ul>
+          <li><strong>新文章：</strong>发布第 16 篇<a href="/articles/airport-data-usage-budget/">《机场流量为什么不够用？》</a>与第 17 篇<a href="/articles/airport-connection-troubleshooting/">《机场突然无法连接怎么办？》</a>。首页、文章目录与文章页的篇数和“上一篇 / 下一篇”改为按文章数据计算。</li>
+          <li><strong>评选标准：</strong>关于本站页改为与<a href="/methodology/">评选方法</a>页相同的七个维度和权重，并写明权重不换算总分、不决定名次。推荐顺序没有改动。</li>
+          <li><strong>价格与流量口径：</strong>刷新规则不明的套餐不再计算每 GB 单价，改标“待核实”。13 家品牌共 24 条报价在档案里另有不同记录，现在写在该档位的备注里；例如微风网络 200GB 档 10 月记 27 元、11 月记 25 元。大佬云、光速云与可信云的最低月付是旧记录或来源冲突的档位，常见问题里同时写出它和本页的入门参考档。宇宙云、飞猫云与无忧的优惠码不再标在档案所写适用范围以外的档位上；性价比页给 11 家品牌的优惠码补上适用范围或来源出入。491 条历史报价全部保留。</li>
+          <li><strong>榜单文字：</strong>五个榜单与首页推荐卡片的推荐理由、不足和适用需求按原始档案重写，删去档案里没有的套餐名称、价格与功能说法。</li>
+          <li><strong>测速资料：</strong>站长提供的截图不再称作“实测报告”。灵动云补充 2026-11-10 日本节点截图中的上传 2.17 Mbps、抖动 121.6 ms；飞猫云两份来源不同的旧快照分开说明。灵动云与 FLYV 的节点图加注：新加坡节点的读数低于从中国大陆测试的理论值。</li>
+          <li><strong>品牌档案：</strong>品牌页的“证据状态”改按 A–F 来源等级标注，并写入站长截图的数值；常见问题与正文里原先指向内部章号的句子，改为本页栏目名或直接作答；推广入口一题不再显示原始链接代码。第 19–34 号品牌的客户端、设备、付款、客服与退款说明改写为档案里实际记到的内容，没有记录的直接写明；第 02–18 号的设备与订阅说明去掉混入的价格备注；同一页里重复的整段文字也已删减。灵动云的报价来源改标 C（原标“A + C”），因为档案里的价格只来自第三方资料站。页面分开显示“档案更新”和“页面修订”两个日期，档案日期没有改动。</li>
+          <li><strong>旧文章：</strong>15 篇旧文章中有 14 篇改正了没有依据的说法，例如“避开 90% 以上”之类的效果承诺，以及把“没有查到退款条款”写成“不退款”；改过正文的文章，更新日期改为当天。</li>
+          <li><strong>推广披露：</strong><a href="/disclosure/">披露页</a>写明 34 家注册入口都是推广链接、综合榜顺序的由来，以及灵动云档案的委托方为品牌客服。</li>
+          <li><strong>页面错误：</strong>新增 404 页面，找不到的网址会显示“没有找到这个页面”和常用入口。</li>
+        </ul>
+      </li>
       <li>
         <strong>2026-12-06 · 资料修补与 SEO 定向优化：</strong>
         <ul>
@@ -26,20 +40,21 @@ import airports from '../data/airports.json';
           <li><strong>灵动云：</strong>品牌页“档案版本”改为显示档案修订版 V2.2（此前误显示资料结构 schema 2.0）；2026-10-21 的 57 节点面板截图与 2026-11-29 的 60 节点延迟记录分别标注日期与来源。</li>
           <li><strong>文章：</strong>第 01 篇改为“机场选购方法”、第 02 篇改为“机场推荐榜单评选标准”、第 15 篇改为“机场购买避坑指南”，URL 不变。</li>
           <li><strong>性价比页：</strong>优惠码状态改为“档案记录 · 未在结算页试券”。</li>
+          <li><strong>审核标记：</strong>第 02–09 号档案的审核标记改为“已核实”，由站长给出，不代表逐项独立复测。</li>
         </ul>
       </li>
       <li>
-        <strong>2026-12-02 · 测速更新资讯：</strong>收录 6 家品牌站长提供的宽带节点实测图（中国测试 · 北京时间 UTC+8），并发布 <a href="/reviews/#node-timeslots">7 大时段节点实测总览</a>：
+        <strong>2026-12-02 · 测速更新资讯：</strong>收录 6 家品牌的宽带节点延迟图（站长提供，中国测试 · 北京时间 UTC+8；除灵动云外，原图没有标注测试日期），并发布 <a href="/reviews/#node-timeslots">7 大时段节点延迟总览</a>：
         <ul>
-          <li><strong>首次收录：</strong><a href="/brands/twilight/#node-latency-report">暮光加速</a>（01:00–02:00，60 节点全通，均延 71.8ms）、<a href="/brands/laddercloud/#node-latency-report">梯子云</a>（14:00–15:00，49 节点响应 48，均延 81.8ms）。两家此前与其他品牌重合的外部快照仍不采信。</li>
-          <li><strong>替换旧图：</strong><a href="/brands/lingdongyun/#node-latency-report">灵动云</a> 新版节点图与 2026-11-29 全节点延迟报告为同一组 60 节点数据，已替换旧图，并补充 20:00–21:00 晚间核心高峰时段说明。</li>
+          <li><strong>首次收录：</strong><a href="/brands/twilight/#node-latency-report">暮光加速</a>（01:00–02:00，60 节点都有读数，均延 71.8ms）、<a href="/brands/laddercloud/#node-latency-report">梯子云</a>（14:00–15:00，49 节点响应 48，均延 81.8ms）。两家此前与其他品牌重合的外部快照仍不采信。</li>
+          <li><strong>替换旧图：</strong><a href="/brands/lingdongyun/#node-latency-report">灵动云</a> 新版节点图与 2026-11-29 全节点延迟报告为同一组 60 节点数据，已替换旧图；原档案只记日期，20:00–21:00 这个时段按站长提供的资料补充。</li>
           <li><strong>更新资讯（旧记录保留）：</strong><a href="/brands/invisible/#node-latency-report">隐形人</a>（07:00–08:00，60 节点响应 57，均延 74.0ms）、<a href="/brands/flycat/#node-latency-report">飞猫云</a>（11:00–12:00，19 节点响应 18，均延 73.1ms）、<a href="/brands/flyv/#node-latency-report">FLYV</a>（17:00–18:00，60 节点响应 59，均延 39.6ms）。与此前收录的测试图在测试类型或数值上差异较大，作为新时段数据发布，旧测试图保留为历史记录。</li>
           <li><strong>待补：</strong>浪网（22:00–23:00）原图尚未提供，暂不引用任何延迟数值。</li>
         </ul>
       </li>
-      <li><strong>2026-11-30：</strong>正式发布 <code>jichangtz.blog</code> Classic Recommendation Gazette PRO 门户；完成 34 家独立品牌页面、五大排行榜、横向比较系统、80 个 SEO 关键词映射及第一阶段 15 篇原创文章上线。</li>
-      <li><strong>2026-11-28：</strong>完成 <code>01_灵动云_全维度资料档案.md</code> V2.2 归档（含委托方审核标记与 Clash 客服统一口径），完成 02–18 号历史档案迁移与 19–34 号公开资料建档，全量校对 34 家指定推广链接。</li>
-      <li><strong>2026-10 至 2026-11：</strong>各品牌原始档案采集外部公开套餐价格表（共 491 条历史报价记录）与部分历史测速快照线索。</li>
+      <li><strong>2026-11-30：</strong>正式发布 <code>jichangtz.blog</code> Classic Recommendation Gazette PRO 门户；上线 34 家品牌页面、五个排行榜、横向比较表与第一阶段 15 篇原创文章。</li>
+      <li><strong>2026-11-28：</strong>完成灵动云档案 V2.2 归档（审核标记由委托方指定，委托方为品牌客服），完成 02–18 号历史档案迁移与 19–34 号公开资料建档，并校对 34 家指定推广链接。</li>
+      <li><strong>2026-10 至 2026-11：</strong>整理第三方资料站等来源的公开套餐价格（共 491 条历史报价记录）与部分历史测速快照线索。</li>
     </ul>
   </section>
 

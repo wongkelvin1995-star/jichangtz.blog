@@ -7,7 +7,7 @@ import evaluation from '../data/evaluation.json';
 
 <GazetteLayout
   title="2027高性价比机场推荐｜每GB成本核算与历史优惠码汇总 - 机场推荐"
-  description="按套餐实付价格与周期可用流量计算2027高性价比机场理论每GB成本，对比年付折月与边际扩容成本，并汇总34家品牌历史优惠活动标识。"
+  description="按套餐实付价格与周期可用流量计算2027高性价比机场理论每GB成本，对照年付总价与折月，并汇总34家品牌历史优惠活动标识。"
   canonicalPath="/value/"
   breadcrumbs={[{ name: '性价比推荐', href: '/value/' }]}
 >
@@ -29,7 +29,7 @@ import evaluation from '../data/evaluation.json';
       </div>
     </div>
     <div class="gazette-disclosure-bar">
-      <strong>温馨提示：</strong>以下优惠码信息按品牌最新档案整理，实际优惠幅度与生效条件请以各服务商结算页面为准；暂无公开优惠码的品牌建议直接通过官方客服渠道咨询获取最新活动码。
+      <strong>温馨提示：</strong>以下优惠码信息按品牌最新档案整理，实际优惠幅度与生效条件请以各服务商结算页面为准；暂无公开优惠码的品牌建议直接通过官方客服渠道咨询获取最新活动码。“最低理论元/GB”取各品牌口径明确档位中的最低值（不计“待核实”档位与一次性包），可能来自年付、多年付或高容量档，不等于入门档单价。
     </div>
     <div class="gazette-table-wrap">
       <table class="gazette-table value-coupon-table">
@@ -63,7 +63,10 @@ import evaluation from '../data/evaluation.json';
                   {hasCoupon ? (
                     <span class="vc-status vc-status--valid">档案记录优惠码 · 未在结算页试券</span>
                   ) : (
-                    <span class="vc-status vc-status--contact">需要服务商的客服渠道联系客服并提问相关的优惠码</span>
+                    <span class="vc-status vc-status--contact">请通过服务商的客服渠道询问有没有优惠码</span>
+                  )}
+                  {!/^(历史活动标识，未试券|无可靠公开优惠码记录)/.test(b.couponNote) && (
+                    <span class="vc-status vc-status--note">{b.couponNote}。</span>
                   )}
                 </td>
               </tr>
@@ -100,6 +103,12 @@ import evaluation from '../data/evaluation.json';
     border-radius: 2px;
     font-weight: 600;
     white-space: nowrap;
+  }
+
+  .vc-status--note {
+    display: block;
+    min-width: 230px;
+    margin-top: 4px;
   }
 
   .vc-status--contact {

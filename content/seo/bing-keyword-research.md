@@ -11,7 +11,7 @@
    - 榜单比较词（`2027机场排行榜`、`机场排名`）集中于 `/ranking/`；
    - 参数筛选词（`机场横向评测`、`机场品牌对比`、`机场套餐对比`）集中于 `/compare/`；
    - 细分属性词分别由 `/stable/`、`/value/`、`/budget/`、`/high-speed/`、`/beginners/`、`/high-traffic/`、`/gaming/`、`/streaming/`、`/ai-tools/` 独立承接；
-   - 方法论与防坑长尾词由 15 篇 1200–2000 字原创文章深度解答，并通过内链向栏目页和 34 家品牌档案输送上下文权重。
+   - 方法论与防坑长尾词由 17 篇原创文章解答，并通过内链向栏目页和 34 家品牌档案输送上下文权重。
 4. **品牌词长尾自然覆盖**：34 家独立页面 `/brands/{brand_id}/` 完整承载各品牌的套餐、年付折月、每 GB 成本、线路说明、客户端边界与 20 条 FAQ，无需拆分几百个薄页即可覆盖“品牌名 + 怎么样/价格/优惠码/节点/Clash”等复合检索意图。
 
 ## 二、独立站边界与反垃圾规范
@@ -22,5 +22,5 @@
 
 ## 三、Bing Webmaster Tools 与 IndexNow 协同机制
 
-1. **Sitemap 自动同步**：每次执行 `npm run build` 自动生成精确包含全部 73 个规范页面的 `/sitemap.xml`，`lastmod` 严格读取真实档案或文章修订日期。
-2. **IndexNow 按需推送**：仓库内置 `public/{key}.txt` 验证文件占位与 `scripts/submit-indexnow.mjs` 增量提交脚本，基于本地 SHA-256 内容指纹缓存（`.indexnow-cache.json`）仅推送新增或内容发生实质变更的 URL，杜绝无效重复刷接口。
+1. **Sitemap 自动同步**：每次执行 `npm run build` 自动生成包含全部规范页面（2026-12-26 为 75 个）的 `/sitemap.xml`，`lastmod` 取自品牌档案日期、文章的 `updated_at` 与 `content/data/page-updates.json` 里登记的页面修订日期，不使用构建当天的日期。
+2. **IndexNow 按需推送**：仓库内置 `public/{key}.txt` 验证文件占位与 `scripts/submit-indexnow.mjs` 增量提交脚本，基于本地 SHA-256 内容指纹缓存（`.indexnow-cache.json`）仅推送新增或内容发生实质变更的 URL。首次提交没有缓存，须加 `--since=YYYY-MM-DD` 限定范围；脚本会先核对线上 sitemap 与 HTTP 状态，未部署的 URL 不会提交。

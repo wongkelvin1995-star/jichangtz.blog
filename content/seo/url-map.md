@@ -8,8 +8,8 @@
 |---|---|---|
 | 首页 | `/` | 2027机场推荐排行榜与品牌比较门户总览 |
 | 年度排行榜 | `/ranking/` | 五大细分推荐榜单（综合/稳定/性价比/新手/大流量） |
-| 综合推荐 | `/best-airports/` | 资料完整、套餐梯度清晰的年度主力候选品牌 |
-| 稳定机场 | `/stable/` | 具备历史延迟、快照线索的稳定性关注品牌与选购指标 |
+| 综合推荐 | `/best-airports/` | 按编辑推荐顺序列出全部 34 家，逐家写明推荐理由与不足 |
+| 稳定机场 | `/stable/` | 综合榜前 9 家的历史测速、延迟线索与证据缺口，附选购指标 |
 | 性价比推荐 | `/value/` | 每 GB 理论成本、多周期折扣与历史优惠标识对比 |
 | 便宜机场 | `/budget/` | 15–20 元低门槛月付与百元内轻量年付方案分析 |
 | 高速机场 | `/high-speed/` | 专线表述、吞吐速率历史记录与大带宽场景参考 |
@@ -20,7 +20,7 @@
 | 游戏场景 | `/gaming/` | 游戏下载容量预算与实时对战 RTT/UDP 边界说明 |
 | 视频场景 | `/streaming/` | YouTube / Netflix / Disney+ 访问、播放与码率流量规划 |
 | AI 场景 | `/ai-tools/` | ChatGPT / Claude / Gemini 连通边界与账号地区规则 |
-| 评选方法 | `/methodology/` | 七大评估维度（100%权重）、准入门槛与不虚构原则 |
+| 评选方法 | `/methodology/` | 七大评估维度（100%权重）、综合榜顺序的由来与不虚构原则 |
 | 品牌目录 | `/brands/` | 34 家机场完整独立档案索引（按编辑管理编号 01–34） |
 | 更新日志 | `/updates/` | 档案版本记录、价格状态核查日志与站点变更说明 |
 
@@ -28,9 +28,9 @@
 
 | 页面名称 | 规范 URL | 页面定位 |
 |---|---|---|
-| 关于本站 | `/about/` | 机场推荐 2027 编辑部定位、独立站声明与资料边界 |
-| 编辑原则 | `/editorial-policy/` | 事实核查标准、历史报价标注规范与商业独立性承诺 |
-| 商业推广披露 | `/disclosure/` | Affiliate 推广链接机制、`rel="sponsored nofollow"` 声明 |
+| 关于本站 | `/about/` | 机场推荐 2027 编辑部定位、资料来源、推广关系与资料边界 |
+| 编辑原则 | `/editorial-policy/` | 事实核查标准、历史报价标注规范与来源等级 |
+| 商业推广披露 | `/disclosure/` | Affiliate 推广链接机制、`rel="sponsored nofollow"` 声明、可能影响推荐顺序的利益关系 |
 | 内容纠错 | `/corrections/` | 价格变动、冲突口径反馈与档案修订流程 |
 | 隐私政策 | `/privacy/` | 站点访问日志、Cookie 最小化及第三方跳转风险说明 |
 | 使用条款 | `/terms/` | 资料参考性质声明、合法合规使用边界与免责声明 |
@@ -74,11 +74,11 @@
 33. `/brands/shenxingyun/` — 神行云
 34. `/brands/yunjieyun/` — 云界云
 
-## 四、第一阶段原创深度文章（15 篇 + 文章总目录 1 个 = 16 个）
+## 四、原创选购指南（17 篇 + 文章总目录 1 个 = 18 个）
 
 - `/articles/` — 深度指南与原创测评文章总目录
 01. `/articles/2027-airport-recommendation/` — 如何选择适合自己的机场：预算、流量与设备选购方法
-02. `/articles/2027-airport-ranking/` — 机场推荐榜单评选标准：七大维度、证据等级与佣金隔离
+02. `/articles/2027-airport-ranking/` — 机场推荐榜单评选标准：七大维度、证据等级与推广披露
 03. `/articles/stable-airport-selection/` — 稳定机场推荐：应该关注哪些实际指标
 04. `/articles/value-airport-guide/` — 高性价比机场推荐：如何比较套餐价值
 05. `/articles/budget-airport-guide/` — 便宜机场推荐：低价套餐是否值得选择
@@ -92,5 +92,11 @@
 13. `/articles/airport-speed-test-authenticity/` — 机场测速真实性：如何分辨宣传图与实测数据
 14. `/articles/airport-use-cases/` — 游戏、视频与 AI 场景的机场选择标准
 15. `/articles/airport-buying-checklist/` — 机场购买避坑指南：付款前 12 项检查清单
+16. `/articles/airport-data-usage-budget/` — 机场流量为什么不够用？2027 年网络流量消耗与月度预算管理指南（2026-12-26 新增）
+17. `/articles/airport-connection-troubleshooting/` — 机场突然无法连接怎么办？从故障排查到客服沟通的完整处理指南（2026-12-26 新增）
 
-**全站可收录规范 URL 合计：73 个页面（0 空白页、0 重复页、0 外部站群链接）。**
+## 五、不收录页面
+
+- `404.html` — 未知网址的提示页，返回 HTTP 404，带 noindex，不进 sitemap。
+
+**全站可收录规范 URL 合计：75 个页面。**

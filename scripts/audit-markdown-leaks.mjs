@@ -52,6 +52,22 @@ for (const file of htmlFiles) {
   if (/\[S\d+\]/.test(stripped)) {
     errors.push(`[INTERNAL_CITATION_LEAK] ${rel}`);
   }
+  // Markdown 链接语法：正文与 JSON-LD 都要查（品牌页 FAQ 曾把 [推广入口](url) 原样输出）
+  const jsonLd = (html.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/gi) || []).join(' ');
+  if (/\[[^\]\n]{1,80}\]\((?:https?:|\/|#)[^)\s]+\)/.test(`${stripped} ${jsonLd}`)) {
+    errors.push(`[MD_LINK_LEAK] ${rel}`);
+  }
+  if (`${stripped} ${jsonLd}`.includes('`')) {
+    errors.push(`[MD_BACKTICK_LEAK] ${rel}`);
+  }
+  // 原始档案的章号没有公开，页面上出现“见第03章”读者无从查找
+  if (/第\s*\d+(?:\s*[、–-]\s*\d+)*\s*章/.test(`${stripped} ${jsonLd}`)) {
+    errors.push(`[RAW_CHAPTER_REF] ${rel}`);
+  }
+  // 原始档案里写给编辑的内部说明、只剩下“来源：”的残句
+  if (/跨博客|所有博客|发布口径|编辑规则：|迁移说明/.test(`${stripped} ${jsonLd}`) || /来源[：:]\s*<\/(?:p|li|td|div)>/.test(mainPart)) {
+    errors.push(`[EDITOR_NOTE_LEAK] ${rel}`);
+  }
 }
 
 // 2. Verify raw MD source files have valid table structures
@@ -70,5 +86,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `MARKDOWN LEAK AUDIT PASSED: ${htmlFiles.length} HTML pages (${brandPagesChecked} brand archives) and ${rawFiles.length} raw MD files verified with 0 Markdown leaks, 0 table pipe leaks, 0 bold/heading leaks, and 0 replacement chars.`
+  `MARKDOWN LEAK AUDIT PASSED: ${htmlFiles.length} HTML pages (${brandPagesChecked} brand archives) and ${rawFiles.length} raw MD files verified with 0 Markdown leaks, 0 link-syntax leaks, 0 backticks, 0 raw chapter references, 0 editor-only notes, 0 table pipe leaks, 0 bold/heading leaks, and 0 replacement chars.`
 );
