@@ -45,7 +45,7 @@ const { kpis, regionStats, nodes, broadbandTests, imageArchives, websiteHealthCh
     <div style="border: 1px solid var(--border); padding: 14px 10px; text-align: center; background: #FFF;">
       <span style="display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px;">最低显示延迟</span>
       <strong style="font-size: 1.6rem; color: #2E7D32; font-family: var(--font-serif);">{kpis.minLatency}</strong>
-      <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 2px;">新加坡节点首位</span>
+      <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 2px;">{nodes.filter((n) => `${n.latency}ms` === kpis.minLatency).map((n) => n.name).join('、')}</span>
     </div>
     <div style="border: 1px solid var(--border); padding: 14px 10px; text-align: center; background: #FFF;">
       <span style="display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 4px;">平均显示延迟</span>
@@ -59,7 +59,7 @@ const { kpis, regionStats, nodes, broadbandTests, imageArchives, websiteHealthCh
     一、灵动云各地区节点分布与平均延迟（{testsData.testDate} 记录）
   </h3>
   <div style="overflow-x: auto; margin-bottom: 24px;">
-    <table class="gazette-table" style="width: 100%; font-size: 0.88rem;">
+    <table class="gazette-table gazette-table--wide" style="width: 100%; font-size: 0.88rem;">
       <thead>
         <tr>
           <th style="text-align: left;">地区</th>
@@ -76,7 +76,7 @@ const { kpis, regionStats, nodes, broadbandTests, imageArchives, websiteHealthCh
           const barWidth = Math.min(100, Math.max(12, Math.round(r.avgLatency)));
           return (
             <tr>
-              <td style="font-weight: bold;">{r.region}</td>
+              <td class="col-short" style="font-weight: bold;">{r.region}</td>
               <td style="text-align: right;">{r.nodeCount}</td>
               <td style="text-align: right; color: #2E7D32;">{r.minLatency}ms</td>
               <td style="text-align: right;">{r.maxLatency}ms</td>
@@ -122,11 +122,11 @@ const { kpis, regionStats, nodes, broadbandTests, imageArchives, websiteHealthCh
         {nodes.map((n, idx) => (
           <tr data-region={n.region} data-latency={n.latency}>
             <td style="text-align: center; color: var(--text-muted);">{String(idx + 1).padStart(2, '0')}</td>
-            <td style="font-weight: 500;">{n.name}</td>
-            <td><span class="gazette-badge">{n.region}</span></td>
-            <td style={`text-align: right; font-weight: bold; color: ${n.latency <= 20 ? '#2E7D32' : 'var(--text-main)'};`}>{n.latency}ms</td>
-            <td style="text-align: center; color: var(--text-muted); font-size: 0.8rem;">{n.date}</td>
-            <td style="color: var(--text-muted); font-size: 0.8rem;">{n.source}</td>
+            <td class="col-short" style="font-weight: 500;">{n.name}</td>
+            <td class="col-short"><span class="gazette-badge">{n.region}</span></td>
+            <td class="col-short" style={`text-align: right; font-weight: bold; color: ${n.latency <= 20 ? '#2E7D32' : 'var(--text-main)'};`}>{n.latency}ms</td>
+            <td class="col-short" style="text-align: center; color: var(--text-muted); font-size: 0.8rem;">{n.date}</td>
+            <td class="col-short" style="color: var(--text-muted); font-size: 0.8rem;">{n.source}</td>
           </tr>
         ))}
       </tbody>
@@ -142,7 +142,7 @@ const { kpis, regionStats, nodes, broadbandTests, imageArchives, websiteHealthCh
   </p>
 
   <div style="overflow-x: auto; margin-bottom: 20px;">
-    <table class="gazette-table" style="width: 100%; font-size: 0.85rem;">
+    <table class="gazette-table gazette-table--wide" style="width: 100%; font-size: 0.85rem;">
       <thead>
         <tr>
           <th style="text-align: left;">节点地区</th>
@@ -157,12 +157,12 @@ const { kpis, regionStats, nodes, broadbandTests, imageArchives, websiteHealthCh
       <tbody>
         {broadbandTests.map((t) => (
           <tr>
-            <td style="font-weight: bold;">{t.region}</td>
+            <td class="col-short" style="font-weight: bold;">{t.region}</td>
             <td style="text-align: center; color: var(--text-muted);">{t.date} {t.time}</td>
-            <td style="text-align: right; font-weight: bold; color: #2E7D32;">{t.downloadMbps} Mbps</td>
-            <td style="text-align: right; font-weight: bold; color: var(--primary);">{t.uploadMbps} Mbps</td>
-            <td style="text-align: right;">{t.latencyMs} ms</td>
-            <td style="text-align: right;">{t.jitterMs} ms</td>
+            <td class="col-short" style="text-align: right; font-weight: bold; color: #2E7D32;">{t.downloadMbps} Mbps</td>
+            <td class="col-short" style="text-align: right; font-weight: bold; color: var(--primary);">{t.uploadMbps} Mbps</td>
+            <td class="col-short" style="text-align: right;">{t.latencyMs} ms</td>
+            <td class="col-short" style="text-align: right;">{t.jitterMs} ms</td>
             <td style="font-size: 0.8rem; color: var(--text-muted);">{t.notes}</td>
           </tr>
         ))}
@@ -255,13 +255,13 @@ const { kpis, regionStats, nodes, broadbandTests, imageArchives, websiteHealthCh
     四、测速图片档案
   </h3>
   <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
-    图片由站长提供，多数是整理后的汇总图，不是测试工具的原始界面。测试环境没有经过独立核实，图中的评语和标注也不代表本站结论。点击图片可查看大图。
+    图片由站长提供，多数是整理后的汇总图，不是测试工具的原始界面。这些测试不是本站做的，图中的评语和标注也不代表本站结论。点击图片可查看大图。
   </p>
 
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 24px;">
     {imageArchives.map((img) => (
       <div style="border: 1px solid var(--border); background: #FFF; padding: 10px; display: flex; flex-direction: column;">
-        <div style="position: relative; overflow: hidden; background: #F0EDE5; border: 1px solid #E2DED5; margin-bottom: 10px; cursor: pointer;" class="ldy-img-container" data-full-src={img.filePath}>
+        <div style="position: relative; overflow: hidden; background: #F0EDE5; border: 1px solid #E2DED5; margin-bottom: 10px; cursor: pointer;" class="ldy-img-container" data-full-src={img.filePath} role="button" tabindex="0" aria-label={`放大查看：${img.title}`}>
           <img
             src={(img as { thumbPath?: string }).thumbPath || img.filePath}
             alt={img.alt}
@@ -291,7 +291,7 @@ const { kpis, regionStats, nodes, broadbandTests, imageArchives, websiteHealthCh
 
   <!-- 08. 真实网页在线状态核查说明 -->
   <div style="background: #FAF8F5; border: 1px solid var(--border); padding: 14px 18px; margin-bottom: 16px; font-size: 0.85rem;">
-    <h4 style="margin: 0 0 6px 0; font-size: 0.92rem; color: var(--primary);">五、推广入口访问记录</h4>
+    <h3 style="margin: 0 0 6px 0; font-size: 0.92rem; color: var(--primary);">五、推广入口访问记录</h3>
     <p style="margin: 0 0 6px 0; line-height: 1.6; color: var(--text);">
       • <strong>访问地址：</strong> 灵动云推广入口（<code>{websiteHealthCheck.accessGateway}</code>）<br />
       • <strong>访问结果：</strong> {websiteHealthCheck.detectedStatus}（访问日期：{websiteHealthCheck.lastCheckDate}）<br />
@@ -301,7 +301,7 @@ const { kpis, regionStats, nodes, broadbandTests, imageArchives, websiteHealthCh
 </section>
 
 <!-- 点击放大灯箱模态窗口 -->
-<div id="ldy-lightbox" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; justify-content:center; align-items:center; padding:20px; box-sizing:border-box;">
+<div id="ldy-lightbox" role="dialog" aria-modal="true" aria-label="测速图片大图" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:9999; justify-content:center; align-items:center; padding:20px; box-sizing:border-box;">
   <div style="position:relative; max-width:92%; max-height:92%; display:flex; flex-direction:column; align-items:center;">
     <button type="button" id="ldy-lightbox-close" style="position:absolute; top:-36px; right:0; background:none; border:none; color:#FFF; font-size:28px; cursor:pointer;">&times; 关闭</button>
     <img id="ldy-lightbox-img" alt="测速报告预览大图" style="max-width:100%; max-height:82vh; object-fit:contain; border:2px solid #FFF;" />
@@ -356,24 +356,47 @@ const { kpis, regionStats, nodes, broadbandTests, imageArchives, websiteHealthCh
     const lightboxCap = document.getElementById('ldy-lightbox-caption');
     const closeBtn = document.getElementById('ldy-lightbox-close');
 
+    let lastTrigger = null;
+    const openImage = (c) => {
+      const fullSrc = c.getAttribute('data-full-src');
+      const img = c.querySelector('img');
+      if (fullSrc && lightbox && lightboxImg) {
+        lightboxImg.src = fullSrc;
+        if (lightboxCap) lightboxCap.textContent = img ? img.getAttribute('alt') : '';
+        lightbox.style.display = 'flex';
+        lastTrigger = c;
+        if (closeBtn) closeBtn.focus();
+      }
+    };
+    const closeImage = () => {
+      if (!lightbox || lightbox.style.display === 'none') return;
+      lightbox.style.display = 'none';
+      if (lastTrigger) lastTrigger.focus({ preventScroll: true });
+    };
+
     document.querySelectorAll('.ldy-img-container').forEach(c => {
-      c.addEventListener('click', () => {
-        const fullSrc = c.getAttribute('data-full-src');
-        const img = c.querySelector('img');
-        if (fullSrc && lightbox && lightboxImg) {
-          lightboxImg.src = fullSrc;
-          if (lightboxCap) lightboxCap.textContent = img ? img.getAttribute('alt') : '';
-          lightbox.style.display = 'flex';
+      c.addEventListener('click', () => openImage(c));
+      c.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openImage(c);
         }
       });
     });
 
     if (closeBtn && lightbox) {
-      closeBtn.addEventListener('click', () => {
-        lightbox.style.display = 'none';
-      });
+      closeBtn.addEventListener('click', closeImage);
       lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) lightbox.style.display = 'none';
+        if (e.target === lightbox) closeImage();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (lightbox.style.display === 'none') return;
+        if (e.key === 'Escape') closeImage();
+        // 窗口里只有“关闭”一个按钮，Tab 键停在它上面，不会跑到遮罩后面的页面
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          closeBtn.focus();
+        }
       });
     }
   });

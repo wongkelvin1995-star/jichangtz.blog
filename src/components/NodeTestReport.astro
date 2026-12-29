@@ -11,8 +11,8 @@ const report = nodeTests.reports.find((r) => r.brandId === brandId && r.status =
 const fmt = (v: number | null | undefined) => (v == null ? '—' : `${v} ms`);
 const isUpdate = report?.relation === 'update';
 const kicker = isUpdate
-  ? `测试图更新 · ${nodeTests.archivedAt} 收录 · 来自站长提供`
-  : `宽带节点延迟图 · ${nodeTests.archivedAt} 收录 · 来自站长提供`;
+  ? `测试图更新 · ${nodeTests.archivedAt} 收录 · 站长提供`
+  : `宽带节点延迟图 · ${nodeTests.archivedAt} 收录 · 站长提供`;
 ---
 
 {report && report.kpis && (
@@ -72,7 +72,7 @@ const kicker = isUpdate
             <tbody>
               {report.regions.map((r) => (
                 <tr>
-                  <td>{r.region}</td>
+                  <td class="col-short">{r.region}</td>
                   <td class="num">{r.nodes}</td>
                   <td class="num">{r.responded}</td>
                   <td class={`num ${r.timeouts > 0 ? 'ntr-bad' : ''}`}>{r.timeouts}</td>
@@ -198,6 +198,12 @@ const kicker = isUpdate
     font-weight: 600;
     padding: 8px 12px;
     color: var(--text-secondary);
+  }
+
+  .ntr-table th,
+  .ntr-table td {
+    padding: 9px 7px;
+    font-size: 14px;
   }
 
   .ntr-table .num {

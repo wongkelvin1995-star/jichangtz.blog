@@ -2,6 +2,7 @@
 import airports from '../data/airports.json';
 import evaluation from '../data/evaluation.json';
 import { getAllArticles } from '../lib/articles';
+import { planPageNames } from '../lib/archive';
 
 interface Props {
   showAuthorProfile?: boolean;
@@ -47,13 +48,17 @@ const allRanked = evaluation.rankings.overall.items.map((item) => {
 const topHot = allRanked.slice(0, HOT_VISIBLE);
 const restRanked = allRanked.slice(HOT_VISIBLE);
 const allArticles = getAllArticles();
+// 年付价本身有第二种记录的品牌，在星号脚注里写出
+const annualPriceNotes = airports
+  .filter((b) => b.entryAnnualNote.includes('¥'))
+  .map((b) => `${b.brandName}${b.entryAnnualNote}/年`);
 const recentBrands = airports.slice(0, 5).map((b) => {
   const custom = HOT_SHORT_COPY[b.brandId];
   return {
     brandName: custom?.displayName || b.brandName,
     url: b.url,
     planCount: b.planCount,
-    shortStatus: b.reviewStatus === '已核实' ? '档案已核实' : '历史整理档案',
+    shortStatus: b.reviewLabel,
   };
 });
 ---
@@ -124,7 +129,7 @@ const recentBrands = airports.slice(0, 5).map((b) => {
           </ul>
         </details>
       )}
-      <p class="sb-mini-note" style="margin: 8px 0 0;">* 该年付档的流量按月还是按年刷新，待核实。</p>
+      <p class="sb-mini-note" style="margin: 8px 0 0;">* 该年付档的流量按月还是按年刷新，各来源写法不一或档案没有写明，见品牌页{annualPriceNotes.length > 0 && `；${annualPriceNotes.join('，')}`}。</p>
       <div class="sb-hot-footer">
         <a href="/brands/" class="sb-all-link">查看全部 {airports.length} 家品牌 →</a>
         <a href="/compare/" class="sb-all-link">全宽横向对比 →</a>
@@ -146,6 +151,7 @@ const recentBrands = airports.slice(0, 5).map((b) => {
           </li>
         ))}
       </ul>
+      <p class="sb-mini-note" style="margin: 8px 0 0;">“档案已核实”指每条报价都与公开来源逐条对照过{planPageNames && `（${planPageNames}对照的是站长提供的套餐页截图）`}，不代表服务商确认，见<a href="/editorial-policy/">编辑原则</a>。</p>
     </section>
 
     <!-- 3. 折叠式更多栏目与声明（避免侧栏过高撑破 Sticky 视口） -->

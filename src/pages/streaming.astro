@@ -2,11 +2,13 @@
 import GazetteLayout from '../layouts/GazetteLayout.astro';
 import AffiliateLink from '../components/AffiliateLink.astro';
 import airports from '../data/airports.json';
+import { namedSitesNote } from '../lib/archive';
 import { scenarioNote } from '../lib/text';
 
 const streamingCandidates = ['lingdongyun', 'yuzhouyun', 'lightspeed', 'flycat', 'u1s1', 'wavenet'].map(
   (id) => airports.find((a) => a.brandId === id)!
 );
+const sitesNote = namedSitesNote(streamingCandidates.map((b) => `${b.nodeInfo.summary} ${scenarioNote(b.streamingText)}`).join(' '), '表里写到的');
 ---
 
 <GazetteLayout
@@ -32,23 +34,23 @@ const streamingCandidates = ['lingdongyun', 'yuzhouyun', 'lightspeed', 'flycat',
       </div>
     </div>
     <div class="gazette-table-wrap">
-      <table class="gazette-table">
+      <table class="gazette-table gazette-table--wide">
         <thead>
           <tr>
-            <th>品牌</th>
-            <th>节点覆盖线索</th>
-            <th>流媒体资料边界</th>
-            <th>最高月额度</th>
+            <th class="col-name">品牌</th>
+            <th style="min-width: 168px;">节点覆盖线索</th>
+            <th class="col-long">流媒体资料边界</th>
+            <th class="col-short">最高月额度</th>
             <th>入口</th>
           </tr>
         </thead>
         <tbody>
           {streamingCandidates.map((b) => (
             <tr>
-              <td><strong><a href={b.url}>{b.brandName}</a></strong></td>
+              <td class="col-name"><strong><a href={b.url}>{b.brandName}</a></strong></td>
               <td>{b.nodeInfo.summary}</td>
               <td>{scenarioNote(b.streamingText)}</td>
-              <td>{b.maxMonthlyQuotaGb ? `${b.maxMonthlyQuotaGb}GB/月` : '待核实'}</td>
+              <td class="col-short">{b.maxMonthlyQuotaGb ? `${b.maxMonthlyQuotaGb}GB/月` : '没有写明'}</td>
               <td>
                 <AffiliateLink href={b.affiliateUrl} brandName={b.brandName} label="推广入口" className="gazette-btn gazette-btn--sm" />
               </td>
@@ -57,5 +59,6 @@ const streamingCandidates = ['lingdongyun', 'yuzhouyun', 'lightspeed', 'flycat',
         </tbody>
       </table>
     </div>
+    {sitesNote && <p class="gazette-meta">{sitesNote}</p>}
   </section>
 </GazetteLayout>

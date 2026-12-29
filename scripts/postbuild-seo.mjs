@@ -7,7 +7,8 @@ const PUBLIC_DIR = path.join(ROOT, 'public');
 const DOMAIN = 'https://jichangtz.blog';
 
 const airports = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'data', 'airports.json'), 'utf8'));
-const brandDates = Object.fromEntries(airports.map((a) => [a.url, a.updatedAt]));
+// 品牌页的 lastmod 取核对日期与原始资料整理日期中较晚的一个，和页面里的 dateModified 一致
+const brandDates = Object.fromEntries(airports.map((a) => [a.url, [a.updatedAt, a.archivedAt].filter(Boolean).sort().at(-1)]));
 
 const articleDates = {};
 const publishedDates = [];

@@ -2,16 +2,18 @@
 import GazetteLayout from '../layouts/GazetteLayout.astro';
 import AffiliateLink from '../components/AffiliateLink.astro';
 import airports from '../data/airports.json';
+import { namedSitesNote } from '../lib/archive';
 import { scenarioNote } from '../lib/text';
 
 const aiCandidates = ['lingdongyun', 'sujie', 'yuzhouyun', 'jilianyun', 'lightspeed', 'xingdaomeng'].map(
   (id) => airports.find((a) => a.brandId === id)!
 );
+const sitesNote = namedSitesNote(aiCandidates.map((b) => `${b.nodeInfo.summary} ${scenarioNote(b.aiText)} ${b.entryMonthlyDisplay}`).join(' '), '表里写到的');
 ---
 
 <GazetteLayout
   title="2027 AI工具机场推荐｜ChatGPT/Claude/Gemini连通与风控边界 - 机场推荐"
-  description="说明ChatGPT、Claude、Gemini等AI工具访问对节点地区、出口IP干净度及账号风控的实际要求，并提供34家机场档案中相关资料整理。"
+  description="说明ChatGPT、Claude、Gemini等AI工具访问对节点地区、出口IP干净度及账号风控的实际要求，并列出6家品牌的节点地区、入门月付和档案里的AI说明。"
   canonicalPath="/ai-tools/"
   breadcrumbs={[{ name: 'AI 场景', href: '/ai-tools/' }]}
 >
@@ -32,20 +34,20 @@ const aiCandidates = ['lingdongyun', 'sujie', 'yuzhouyun', 'jilianyun', 'lightsp
       </div>
     </div>
     <div class="gazette-table-wrap">
-      <table class="gazette-table">
+      <table class="gazette-table gazette-table--wide">
         <thead>
           <tr>
-            <th>品牌</th>
-            <th>节点地区线索</th>
-            <th>AI 资料说明边界</th>
-            <th>入门月付参考</th>
+            <th class="col-name">品牌</th>
+            <th style="min-width: 168px;">节点地区线索</th>
+            <th class="col-long">AI 资料说明边界</th>
+            <th style="width: 118px;">入门月付参考</th>
             <th>入口</th>
           </tr>
         </thead>
         <tbody>
           {aiCandidates.map((b) => (
             <tr>
-              <td><strong><a href={b.url}>{b.brandName}</a></strong></td>
+              <td class="col-name"><strong><a href={b.url}>{b.brandName}</a></strong></td>
               <td>{b.nodeInfo.summary}</td>
               <td>{scenarioNote(b.aiText)}</td>
               <td>{b.entryMonthlyDisplay}</td>
@@ -57,5 +59,6 @@ const aiCandidates = ['lingdongyun', 'sujie', 'yuzhouyun', 'jilianyun', 'lightsp
         </tbody>
       </table>
     </div>
+    {sitesNote && <p class="gazette-meta">{sitesNote}</p>}
   </section>
 </GazetteLayout>

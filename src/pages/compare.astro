@@ -2,6 +2,9 @@
 import GazetteLayout from '../layouts/GazetteLayout.astro';
 import CompareTable from '../components/CompareTable.astro';
 import airports from '../data/airports.json';
+import { namedSitesNote, planPageNames } from '../lib/archive';
+
+const policyText = airports.map((b) => [b.protoInfo.summary, b.clientSummary, b.deviceSummary, b.refundSummary].join(' ')).join(' ');
 ---
 
 <GazetteLayout
@@ -15,7 +18,7 @@ import airports from '../data/airports.json';
     <span class="gazette-section-header__kicker">全站核心工具 · 34 家机场全量对照</span>
     <h1>2027 机场品牌横向比较系统（34 家完整档案）</h1>
     <p style="margin-bottom: 0;">
-      本页并列 34 家机场的历史参考价、最高月流量与线路资料，可按品牌名称、付款周期、入门预算和线路类型筛选。价格整理自 2026 年 10–11 月的历史记录，优惠码都没有在结算页试用过，请以服务商结算页为准；表中的注册入口均为推广链接，本站可能获得佣金。
+      本页并列 34 家机场的历史参考价、最高月流量与线路资料，可按品牌名称、付款周期、入门预算和线路类型筛选。价格整理自 2026 年 10–11 月的历史记录{planPageNames && `（${planPageNames}的取自站长提供的套餐页截图）`}，更新日期是最近一次核对或更正报价的日期；没有登录结算页，优惠码也没有试用过，请以服务商结算页为准；表中的注册入口均为推广链接，本站可能获得佣金。
     </p>
   </section>
 
@@ -30,6 +33,9 @@ import airports from '../data/airports.json';
         <h2>34 家机场客户端、退款与设备政策记录摘要</h2>
       </div>
     </div>
+    <p class="gazette-meta">
+      {namedSitesNote(policyText, '表里的')}{planPageNames && '“套餐页截图”是站长提供的服务商套餐页画面。'}各栏转述这些来源的说法，不是服务商的书面确认，付款前以账户面板和服务条款为准。
+    </p>
     <div class="gazette-table-wrap">
       <table class="gazette-table policy-compare-table">
         <thead>

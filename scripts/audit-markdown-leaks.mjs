@@ -60,7 +60,7 @@ for (const file of htmlFiles) {
   if (`${stripped} ${jsonLd}`.includes('`')) {
     errors.push(`[MD_BACKTICK_LEAK] ${rel}`);
   }
-  // 原始档案的章号没有公开，页面上出现“见第03章”读者无从查找
+  // 页面上没有显示原始档案的章号，出现“见第03章”读者无从查找
   if (/第\s*\d+(?:\s*[、–-]\s*\d+)*\s*章/.test(`${stripped} ${jsonLd}`)) {
     errors.push(`[RAW_CHAPTER_REF] ${rel}`);
   }

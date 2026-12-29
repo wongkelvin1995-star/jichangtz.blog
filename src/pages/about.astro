@@ -6,14 +6,24 @@ import evaluation from '../data/evaluation.json';
 import nodeTests from '../data/node-tests.json';
 import { getAllArticles } from '../lib/articles';
 import { canonicalUrl, SITE } from '../lib/site';
+import { ARCHIVE_ONLY, archiveBrandCount, archiveOnlyPlans, archivePlans, lineOthersNote, planPageNames } from '../lib/archive';
 
 const allArticles = getAllArticles();
 const totalBrands = airports.length;
 const featuredBrandsCount = 12;
-const totalPlans = airports.reduce((s, a) => s + a.planCount, 0);
+// 原始档案的报价总数；后来按套餐页截图更正的品牌，用更正前的旧记录计算
+const totalPlans = airports.flatMap(archivePlans).length;
+// 品牌页套餐表现在列出的条数，和更正前的旧记录条数
+const listedPlans = airports.reduce((sum, b) => sum + b.plans.length, 0);
+const replacedPlans = airports.reduce((sum, b) => sum + b.previousPlans.length, 0);
+// 40–50 元能买到每月 250–350GB 月付档的品牌数（FAQ 第 9 问）
+const midTierBrands = airports.filter((b) =>
+  b.plans.some((p) => p.cycle === '月付' && !p.isCustom && !p.isHistoricalAlt && p.price >= 40 && p.price <= 50 && p.quotaGb !== null && p.quotaGb >= 250 && p.quotaGb <= 350)
+).length;
 // 节点延迟图：统计截图中可识别的节点数（来源等级 D，站长提供）
 const readyNodeReports = nodeTests.reports.filter((r) => r.status === 'ready');
 const totalNodeRecords = readyNodeReports.reduce((s, r) => s + (r.kpis?.nodes ?? 0), 0);
+const timeoutNodeRecords = readyNodeReports.reduce((s, r) => s + (r.kpis?.timeouts ?? 0), 0);
 const undatedNodeReports = readyNodeReports.filter((r) => !r.testDate).length;
 const totalArticles = allArticles.length;
 
@@ -21,15 +31,15 @@ const totalArticles = allArticles.length;
 const TOP12_FEATURES: Record<string, string> = {
   lingdongyun: '月付20元/100GB至180元/1500GB四档，可选月付到三年付，有官方客户端；收录60节点延迟截图。',
   twilight: '月付20元/120GB至180元/1500GB四档，另有年付轻量版与三种不限时总量包。',
-  breezenet: '月付200GB档10月记录27元、11月记录25元（待核实），最高1200GB；资料称IPLC线路。',
-  flycat: '月付25元/150GB至150元/1000GB四档，另有年付学生版；资料提及自研客户端与通用订阅。',
+  breezenet: '月付200GB档有27元、25元两种记录，最高1200GB；资料称IPLC线路。',
+  flycat: '月付25元/150GB至150元/1000GB四档，另有年付学生版；有自研客户端，能不能用通用订阅说法不一。',
   dalaoyun: '月付25元/150GB至73元/600GB，资料称IEPL/IPLC线路；没有可归属的测速记录。',
   flyv: '月付25元/150GB至190元/1800GB四档，资料称IEPL线路；收录新加坡节点单次测速截图。',
-  wavenet: '月付30元/150GB至200元/2000GB四档，资料称IPLC与BGP；各线路的流量倍率没有完整公开。',
+  wavenet: '月付30元/150GB至200元/2000GB四档，资料称IPLC与BGP；有来源11月在后台看到60个节点，都是1倍率。',
   invisible: '月付24元/144GB至185元/1600GB四档，资料列有VLESS协议；收录60节点单次延迟截图。',
   laddercloud: '月付25元/125GB至190元/1600GB四档，资料列有自研客户端与通用订阅。',
-  worryfree: '月付19元/100GB起，最高1000GB；200GB与500GB两档另有较低的历史价格，待核实。',
-  firefly: '月付25元/150GB至150元/1000GB四档，资料称IPLC线路；节点清单与设备数待核实。',
+  worryfree: '月付19元/100GB起，最高1000GB；200GB与500GB两档另有较低的历史价格。',
+  firefly: '月付25元/150GB至150元/1000GB四档，资料称IPLC线路，设备数不限；没有公开完整的节点清单。',
   globalcloud: '月付20元/120GB至180元/1500GB四档，资料称BGP线路；历史测试提到美国部分节点偏慢。',
 };
 
@@ -71,13 +81,15 @@ const top12Brands = evaluation.rankings.overall.items.slice(0, 12).map((item) =>
 
 // 精简线路摘要，避免全览表出现冗长换行
 function formatShortLine(summary?: string) {
-  if (!summary || summary.includes('未公开')) return '未公开架构';
+  if (!summary || summary.includes('没有写明')) return '档案未写明';
   const tags: string[] = [];
-  if (summary.includes('IEPL')) tags.push('IEPL');
-  if (summary.includes('IPLC')) tags.push('IPLC');
+  // 唯兔云、神行云只有一档年付标 IEPL，写明范围
+  if (summary.includes('IEPL')) tags.push(summary.includes('IEPL（仅') ? 'IEPL（限一档年付）' : 'IEPL');
+  // 光速云表里的年付价是轻量B版，那一档走 IPLC；只写“IEPL / IPLC”会让人以为这个价格也是 IEPL
+  if (summary.includes('IPLC')) tags.push(summary.includes('IPLC（仅轻量B版') ? 'IPLC（限轻量年付与定制）' : 'IPLC');
   if (summary.includes('BGP')) tags.push('BGP');
   if (summary.includes('CN2')) tags.push('CN2');
-  return tags.length > 0 ? tags.join(' / ') : '仅称专线，类型不明';
+  return tags.length > 0 ? `${tags.join(' / ')}${summary.includes('说法不一') ? '（说法不一）' : ''}` : '仅称专线，类型不明';
 }
 
 // 34 家全览表：与综合推荐榜相同，按资料库编号排列
@@ -95,6 +107,8 @@ const directoryBrands = evaluation.rankings.overall.items.map((item) => {
   const annualTotalCost = minAnnualPlan
     ? `${minAnnualPlan.priceDisplay}/年`
     : '—';
+  // 年付价本身有第二种记录的（二猫云、边缘节点），在价格下面写出
+  const annualNote = b.entryAnnualNote.includes('¥') ? b.entryAnnualNote : '';
 
   let displayName = b.brandName;
   if (b.brandId === 'flyv') displayName = 'FLYV';
@@ -110,7 +124,9 @@ const directoryBrands = evaluation.rankings.overall.items.map((item) => {
     affiliateUrl: b.affiliateUrl,
     lowestAnnualMonthly,
     annualTotalCost,
+    annualNote,
     lineSummary: formatShortLine(b.lineInfo?.summary),
+    lineOthers: lineOthersNote(b.lineInfo),
   };
 });
 
@@ -253,7 +269,7 @@ const aboutPageSchema = {
         </div>
       </div>
       <p style="font-size: 0.82rem; color: var(--text-muted); margin: 0; line-height: 1.6;">
-        * 数据说明：以上数字来自本站当前的资料文件。节点延迟记录统计的是截图中可识别的节点，不是测试次数，也不是本站独立测试。
+        * 数据说明：以上数字来自本站当前的资料文件。{totalPlans} 条价格按 2026-11 整理的原始档案计算{replacedPlans > 0 && `，含${planPageNames}更正前的 ${replacedPlans} 条；品牌页的套餐表现在列出 ${listedPlans} 条`}。节点延迟记录统计的是截图中可识别的节点（其中 {timeoutNodeRecords} 个当时超时、没有读数），不是测试次数，也不是本站独立测试。
       </p>
     </section>
 
@@ -334,7 +350,7 @@ const aboutPageSchema = {
               <h3 style="font-size: 1.05rem; margin: 0; color: var(--primary);">第二项：完整品牌资料</h3>
             </div>
             <p style="font-size: 0.88rem; line-height: 1.75; color: var(--text-main); margin-bottom: 12px;">
-              系统整理 34 家机场品牌的套餐结构、核心定位、线路资料、设备支持、客服渠道及服务条件，每家一份档案，并列出资料来源与日期。
+              整理 34 家机场品牌的套餐结构、线路资料、设备支持和服务条件，每家一份档案，并列出资料来源与日期；客服渠道、退款条款这类没有查到的，照实写明。
             </p>
           </div>
           <a href="/brands/" class="gazette-btn gazette-btn--outline gazette-btn--sm" style="align-self: flex-start;">
@@ -543,12 +559,14 @@ const aboutPageSchema = {
                 </td>
                 <td class="col-line">
                   <span class="dir-line-text">{b.lineSummary}</span>
+                  {b.lineOthers && <span class="dir-annual-note">{b.lineOthers}</span>}
                 </td>
                 <td class="col-monthly num">
                   <span class="dir-monthly-val">{b.lowestAnnualMonthly}</span>
                 </td>
                 <td class="col-annual num">
                   <span class="dir-annual-val">{b.annualTotalCost}</span>
+                  {b.annualNote && <span class="dir-annual-note">{b.annualNote}</span>}
                 </td>
                 <td class="col-doc center">
                   <a href={b.url} class="dir-action-btn dir-action-btn--outline">
@@ -569,7 +587,7 @@ const aboutPageSchema = {
         </table>
       </div>
       <div style="font-size: 0.78rem; color: var(--text-muted);">
-        声明：所有价格均基于 2026-10/11 历史公开记录整理，实际成交金额与当期活动请以各品牌结算页为准。带 * 的年付档，流量按月还是按年刷新，来源说法不一或没有公开，待核实。
+        声明：{planPageNames && `除${planPageNames}取自站长提供的套餐页截图外，`}价格均基于 2026-10/11 历史公开记录整理，实际成交金额与当期活动请以各品牌结算页为准。带 * 的年付档，流量按月还是按年刷新，各来源写法不一或档案没有写明，见品牌页的核对记录。“线路与架构摘要”写的是整个品牌的说法，不一定是最低年付那一档：灵动云、暮光加速、Sogo云、唯兔云、星岛梦、光速云、闪电云的最低年付档，都有来源写走 IPLC。
       </div>
     </section>
 
@@ -668,7 +686,7 @@ const aboutPageSchema = {
         <div style="border: 1px solid var(--border); background: #FFF; padding: 12px; border-radius: 2px;">
           <strong style="color: var(--primary); font-size: 0.9rem; display: block; margin-bottom: 4px;">📡 节点延迟 (Latency / RTT)</strong>
           <span style="font-size: 0.82rem; color: var(--text); line-height: 1.6; display: block;">
-            客户端显示的往返时延。如灵动云 2026-11-29 的客户端截图记录了新加坡 (10–18ms)、香港 (26–29ms)、台湾 (34–39ms)、日本 (46–52ms) 及美国 (96–103ms) 共 60 个节点。
+            客户端显示的往返时延。如灵动云 2026-11-29 的客户端截图记录了新加坡 (10–18ms)、香港 (26–29ms)、台湾 (34–39ms)、日本 (46–52ms) 及美国 (96–103ms) 共 60 个节点。新加坡的读数偏低，可能与测试地点或客户端的计算方式有关，不要当作自己网络的预期。
           </span>
         </div>
         <div style="border: 1px solid var(--border); background: #FFF; padding: 12px; border-radius: 2px;">
@@ -686,7 +704,7 @@ const aboutPageSchema = {
         <div style="border: 1px solid var(--border); background: #FFF; padding: 12px; border-radius: 2px;">
           <strong style="color: var(--primary); font-size: 0.9rem; display: block; margin-bottom: 4px;">🖼️ 测试图片说明</strong>
           <span style="font-size: 0.82rem; color: var(--text); line-height: 1.6; display: block;">
-            测试图由站长提供或取自第三方公开记录，点击可放大。其中不少是根据截图重新整理的汇总图，测试方法与环境没有经过独立核实。
+            测试图由站长提供或取自第三方公开记录，点击可放大。其中不少是根据截图重新整理的汇总图；这些测试都不是本站做的。
           </span>
         </div>
       </div>
@@ -695,7 +713,7 @@ const aboutPageSchema = {
         <strong>几类测试资料怎样区分：</strong>
         <ul style="margin: 6px 0 0 18px; padding: 0;">
           <li><strong>品牌客户端截图（站长提供）：</strong>如灵动云 2026-11-29 客户端延迟截图（编号 LDY-LAT-20261129-01），是客户端界面当时显示的延迟，不是长期监测。</li>
-          <li><strong>公开第三方测试：</strong>来自第三方资料站或评测页的公开快照。若与其他品牌的数据重合，就不当作该品牌的测速依据，并注明存疑。</li>
+          <li><strong>公开测试记录：</strong>来自其他资料站或评测页的公开快照，不是本站测试。若与其他品牌的数据重合，就不当作该品牌的测速依据，并注明存疑。</li>
           <li><strong>历史测试 vs 实时检测：</strong>历史测试只反映当时的情况。缺少测试日期的节点图，只标注时段和收录日期。<strong>单次低延迟不能证明全天或晚高峰都稳定</strong>。</li>
           <li><strong>未测品牌处理：</strong>没有测速记录的品牌标注“暂无测速记录”，不补造数值。</li>
         </ul>
@@ -719,7 +737,7 @@ const aboutPageSchema = {
 
       <div style="font-size: 0.98rem; line-height: 1.85; color: var(--text-main); margin-bottom: 16px;">
         <p style="margin-bottom: 10px;">
-          机场价格整理自原始档案，档案里列有每条资料的来源。不同付款周期、流量容量及优惠活动分别记录，避免把年付折月价误当成月付价。
+          机场价格整理自原始档案{planPageNames && `（${planPageNames}取自站长提供的套餐页截图）`}，档案里列有所用的资料来源，部分来源页面已经打不开。不同付款周期、流量容量及优惠活动分别记录，避免把年付折月价误当成月付价。
         </p>
         <p style="margin-bottom: 0;">
           优惠码标为“未试券”或“历史活动”，目前没有一个在结算页试用过。最终购买金额和服务权益以品牌结算页面及当期条款为准。
@@ -730,19 +748,19 @@ const aboutPageSchema = {
         <div style="border: 1px solid var(--border); background: #FFF; padding: 14px; border-radius: 2px; border-top: 2px solid var(--primary);">
           <strong style="color: var(--primary); font-size: 0.95rem; display: block; margin-bottom: 4px;">1. 价格来源</strong>
           <span style="font-size: 0.85rem; color: var(--text); line-height: 1.6; display: block;">
-            来自第三方资料站的历史价目。建档时没有登录结算后台逐条核对。
+            来自公开资料站的历史价目，{SITE.checkDates}与公开来源逐条对照过，没有登录结算后台{planPageNames && `；${planPageNames}的价格取自站长提供的套餐页截图`}。
           </span>
         </div>
         <div style="border: 1px solid var(--border); background: #FFF; padding: 14px; border-radius: 2px; border-top: 2px solid var(--primary);">
           <strong style="color: var(--primary); font-size: 0.95rem; display: block; margin-bottom: 4px;">2. 资料日期</strong>
           <span style="font-size: 0.85rem; color: var(--text); line-height: 1.6; display: block;">
-            套餐价格统一标为 2026-10/11 的历史记录，每份档案另有更新日期。此后的调价要等下一次整理才会写入。
+            套餐价格都标为 2026-10/11 的历史记录{planPageNames && `（${planPageNames}标为套餐页截图）`}，之后的调价都不会反映在表里。品牌页的更新日期是最近一次核对或更正报价的日期，不表示价格在那一天仍然有效。{SITE.checkDates}核对时，{planPageNames ? `只有${planPageNames}的报价按套餐页截图更正，其余品牌的价格数字没有改动` : '没有改动任何价格数字'}。
           </span>
         </div>
         <div style="border: 1px solid var(--border); background: #FFF; padding: 14px; border-radius: 2px; border-top: 2px solid var(--primary);">
           <strong style="color: var(--primary); font-size: 0.95rem; display: block; margin-bottom: 4px;">3. 优惠码状态</strong>
           <span style="font-size: 0.85rem; color: var(--text); line-height: 1.6; display: block;">
-            档案写明排除范围的会照录，例如灵动云的 8 折记录不含穿云、不限时包和定制。没有在结算页试用过的，一律标为“未试券”。
+            档案写明排除范围的会照录，例如灵动云的 8 折记录不含穿云、不限时包和定制。所有优惠码都没有在结算页试用过：品牌页和性价比页注明“未试券”，比较表只列代码。
           </span>
         </div>
         <div style="border: 1px solid var(--border); background: #FFF; padding: 14px; border-radius: 2px; border-top: 2px solid var(--primary);">
@@ -765,7 +783,7 @@ const aboutPageSchema = {
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 16px;">
         <div style="background: #FFF; border: 1px solid var(--border); padding: 10px 12px; font-size: 0.86rem; color: var(--text-main);">
-          ❌ <strong>不虚构机场套餐：</strong>仅记录服务商公开或可追溯方案。
+          ❌ <strong>不虚构机场套餐：</strong>报价来自原始档案、公开资料或服务商套餐页{archiveOnlyPlans.length > 0 ? `；其中 ${archiveOnlyPlans.length} 条在公开来源里没有找到相同记录，已标“${ARCHIVE_ONLY}”。` : '。'}
         </div>
         <div style="background: #FFF; border: 1px solid var(--border); padding: 10px 12px; font-size: 0.86rem; color: var(--text-main);">
           ❌ <strong>不虚构测速数据：</strong>无测试则如实标注暂无测试。
@@ -780,10 +798,10 @@ const aboutPageSchema = {
           ❌ <strong>不混淆付款周期：</strong>区分单月实付与年付折月单价。
         </div>
         <div style="background: #FFF; border: 1px solid var(--border); padding: 10px 12px; font-size: 0.86rem; color: var(--text-main);">
-          ❌ <strong>不包装历史活动：</strong>过期活动不充当现行特惠误导。
+          ❌ <strong>不包装历史活动：</strong>不把过期活动写成现行优惠。
         </div>
         <div style="background: #FFF; border: 1px solid var(--border); padding: 10px 12px; font-size: 0.86rem; color: var(--text-main);">
-          ❌ <strong>不以宣传代替事实：</strong>品牌宣传词明确标为“资料转述”。
+          ❌ <strong>不以宣传代替事实：</strong>线路、节点这类服务商说法，注明是“资料转述”或“来源说法”。
         </div>
         <div style="background: #FFF; border: 1px solid var(--border); padding: 10px 12px; font-size: 0.86rem; color: var(--text-main);">
           ✅ <strong>保留来源与限制说明：</strong>写明资料来源、使用限制，以及有没有取得退款条款。
@@ -823,7 +841,7 @@ const aboutPageSchema = {
           本站 34 家品牌的注册入口<strong>全部是推广链接</strong>，带有本站的推荐码。读者通过这些链接注册或购买，本站可能获得佣金。请结合自己的需求、价格、服务条件及测试资料作决定。
         </p>
         <p style="margin-bottom: 10px;">
-          <strong>可能影响推荐的关系：</strong>综合榜沿用资料库的目录编号，第 02–18 号的名次在原始档案中注明由资料委托方指定。排在第 1 位的灵动云，部分资料由委托方提供，档案写明委托方为品牌客服，“已核实”标记也由委托方指定。请把本站顺序看作带有推广关系的编辑推荐，而不是中立测评。
+          <strong>可能影响推荐的关系：</strong>综合榜沿用资料库的目录编号，第 02–18 号的名次在原始档案中注明由资料委托方指定。排在第 1 位的灵动云，部分资料由委托方提供，档案写明委托方为品牌客服。品牌页的“已核实”标记按核对结果给出，不采用委托方指定的标记：{planPageNames && `${planPageNames}的报价取自站长提供的套餐页截图，对照的是截图；其余 `}{archiveBrandCount} 家对照公开来源。请把本站顺序看作带有推广关系的编辑推荐，而不是中立测评。
         </p>
         <p style="margin-bottom: 0;">
           <strong>价格以结算页为准：</strong>本站没有逐家比对推广链接与其他渠道的结算价，不能保证两者相同，付款前请核对实际金额。完整说明见<a href="/disclosure/">商业推广披露</a>。
@@ -849,7 +867,7 @@ const aboutPageSchema = {
             1. 机场推荐2027是什么网站？
           </summary>
           <div style="font-size: 0.9rem; line-height: 1.8; color: var(--text-main); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
-            机场推荐2027（jichangtz.blog）是一个整理网络代理服务（“机场/梯子/VPN”）品牌资料的中文网站，内容包括历史套餐价格对比、线路资料、测试记录和选购指南。资料主要来自第三方公开记录，以及品牌方、站长提供的材料，页面注明日期或来源等级，供读者选购时参考。
+            机场推荐2027（jichangtz.blog）是一个整理网络代理服务（“机场/梯子/VPN”）品牌资料的中文网站，内容包括历史套餐价格对比、线路资料、测试记录和选购指南。资料主要来自公开记录，以及品牌方、站长提供的材料，页面注明日期或来源等级，供读者选购时参考。
           </div>
         </details>
 
@@ -876,7 +894,7 @@ const aboutPageSchema = {
             4. 为什么灵动云排在编辑推荐第 1 位？
           </summary>
           <div style="font-size: 0.9rem; line-height: 1.8; color: var(--text-main); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
-            灵动云在资料库中编号第 1，收录的资料种类也较多：29 条价格与容量记录、2026-11-29 官方客户端 60 个节点的延迟截图（新加坡、香港、台湾、日本、美国，最低 10ms，平均 41.8ms），以及 4 组晚间 Cloudflare 网页测速（下载 7.07–13.31 Mbps）。需要说明的是，这份档案的部分资料由委托方提供，档案写明委托方为品牌客服，注册入口也是推广链接。排在首位不表示本站测出它最快或最稳定。
+            灵动云在资料库中编号第 1，收录的资料种类也较多：29 条价格与容量记录、2026-11-29 官方客户端 60 个节点的延迟截图（新加坡、香港、台湾、日本、美国，最低 10ms，平均 41.8ms；新加坡的读数偏低，可能与测试地点或客户端的计算方式有关，不要当作自己网络的预期），以及 4 组晚间 Cloudflare 网页测速（下载 7.07–13.31 Mbps）。需要说明的是，这份档案的部分资料由委托方提供，档案写明委托方为品牌客服，注册入口也是推广链接。排在首位不表示本站测出它最快或最稳定。
           </div>
         </details>
 
@@ -894,7 +912,7 @@ const aboutPageSchema = {
             6. 本站套餐价格如何整理与更新？
           </summary>
           <div style="font-size: 0.9rem; line-height: 1.8; color: var(--text-main); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
-            价格来自第三方资料站的历史价目，于 2026-10/11 整理，没有登录结算后台逐条核对。我们将不同付款周期（月付、季付、半年付、年付、一次性流量包）分别归档，按历史报价计算理论每 GB 单价，并标为历史参考价。由于服务商可能随时调整定价，所有最终购买金额以服务商实际结算页面为准。
+            价格来自公开资料站的历史价目，于 2026-10/11 整理，{SITE.checkDates}与公开来源逐条对照过，没有登录结算后台{planPageNames && `；${planPageNames}的价格按站长提供的套餐页截图更正`}。我们将不同付款周期（月付、季付、半年付、年付、一次性流量包）分别归档，按历史报价计算理论每 GB 单价，并标为历史参考价。由于服务商可能随时调整定价，所有最终购买金额以服务商实际结算页面为准。
           </div>
         </details>
 
@@ -903,7 +921,7 @@ const aboutPageSchema = {
             7. 本站优惠码是否保证有效？
           </summary>
           <div style="font-size: 0.9rem; line-height: 1.8; color: var(--text-main); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
-            不保证。目前收录的优惠码都没有在结算页试用过，页面注明“未试券”或“历史活动”。优惠活动往往有时效或名额限制，请以结账页面的折抵结果为准。
+            不保证。目前收录的优惠码都没有在结算页试用过，品牌页和性价比页注明“未试券”。优惠活动往往有时效或名额限制，请以结账页面的折抵结果为准。
           </div>
         </details>
 
@@ -921,7 +939,7 @@ const aboutPageSchema = {
             9. 如何根据预算选择机场？
           </summary>
           <div style="font-size: 0.9rem; line-height: 1.8; color: var(--text-main); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);">
-            用户可分为三个预算档次：① 轻度使用（15–20元/月）：适合查资料、轻度社交，可比较极连云（18元/100GB）、无忧连接（19元/100GB）、灵动云（20元/100GB）；② 日常高清视频（25–40元/月）：可比较大佬云（25元/150GB）、微风网络（10 月记录 27元/200GB，11 月记为 25元）、暮光加速（40元/240GB）；③ 大流量或远程办公（50元以上）：先算清每月用量，再用月付档测试晚间表现。页面标注的 IPLC、IEPL 线路没有经过独立验证，不能当作加价的理由。以上均为 2026-10/11 的历史价格。
+            可以按每月预算分四档：① 轻度使用（15–25元）：适合查资料、轻度社交，可比较极连云（18元/100GB）、无忧连接（19元/100GB）、灵动云（20元/100GB）；② 日常高清视频（25–40元）：可比较大佬云（25元/150GB）、微风网络（27元/200GB，另有 25元的记录）、暮光加速（40元/240GB，另有 300GB 的写法）；③ 远程办公或每月 300GB 左右（40–50元）：收录的品牌里有 {midTierBrands} 家在这个价位有 250–350GB 的月付档，例如飞猫云（45元/300GB）、大佬云（43元/300GB）、全球云（40元/300GB）；④ 大流量（50元以上）：先算清每月用量，再用月付档测试晚间表现。页面标注的 IPLC、IEPL 线路没有经过独立验证，不能当作加价的理由。以上均为 2026-10/11 的历史价格。
           </div>
         </details>
 
@@ -1073,7 +1091,7 @@ const aboutPageSchema = {
 
   .about-dir-table .col-line {
     min-width: 120px;
-    white-space: nowrap;
+    white-space: normal;
   }
 
   .about-dir-table .col-monthly,
@@ -1144,7 +1162,6 @@ const aboutPageSchema = {
     display: inline-block;
     font-size: 12.5px;
     color: var(--text-muted);
-    white-space: nowrap;
   }
 
   .dir-monthly-val {
@@ -1157,6 +1174,14 @@ const aboutPageSchema = {
   .dir-annual-val {
     color: var(--text-main);
     font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .dir-annual-note {
+    display: block;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.4;
     white-space: nowrap;
   }
 

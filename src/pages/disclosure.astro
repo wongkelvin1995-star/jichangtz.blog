@@ -1,5 +1,7 @@
 ---
 import GazetteLayout from '../layouts/GazetteLayout.astro';
+import { SITE } from '../lib/site';
+import { archiveBrandCount, planPageNames } from '../lib/archive';
 ---
 
 <GazetteLayout
@@ -17,7 +19,8 @@ import GazetteLayout from '../layouts/GazetteLayout.astro';
     <h2>可能影响编辑推荐的利益关系</h2>
     <ul>
       <li><strong>综合榜的顺序：</strong>沿用资料库的目录编号（01–34）。原始档案注明，第 02–18 号的名次由资料委托方指定，不是第三方性能测试结论。</li>
-      <li><strong>排在第 1 位的灵动云：</strong><a href="/brands/lingdongyun/">灵动云档案</a>的部分资料由委托方提供，档案写明委托方为品牌客服，“已核实”标记也由委托方指定。</li>
+      <li><strong>排在第 1 位的灵动云：</strong><a href="/brands/lingdongyun/">灵动云档案</a>的部分资料由委托方提供，档案写明委托方为品牌客服。</li>
+      <li><strong>审核标记：</strong>各品牌页的“已核实”按该品牌最近一次核对的结果给出（日期见各品牌页），不采用委托方指定的标记。{planPageNames && `${planPageNames}的报价取自站长提供的套餐页截图，对照的是截图；其余 `}{archiveBrandCount} 家对照公开来源。</li>
       <li><strong>七维评估的作用：</strong><a href="/methodology/">七个评估维度</a>用来核查和说明档案，不换算成总分，也不决定名次。佣金不在七个维度之内。</li>
     </ul>
     <p>

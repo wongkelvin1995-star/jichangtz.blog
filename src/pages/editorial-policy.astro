@@ -1,5 +1,24 @@
 ---
 import GazetteLayout from '../layouts/GazetteLayout.astro';
+import airports from '../data/airports.json';
+import { SITE } from '../lib/site';
+import { ARCHIVE_ONLY, archiveOnlyPlans, archivePlans, CHECK_NOTES, planPageNames } from '../lib/archive';
+
+// 条数按原始档案的报价计算；后来按套餐页截图更正的品牌，取更正前的旧记录
+const rows = airports.flatMap(archivePlans);
+const foundRows = rows.filter((p) => p.sourceCount).length;
+const singleRows = rows.filter((p) => p.onlySource).length;
+const originOnly = rows.filter((p) => p.onlySource.includes('机场实测')).length;
+// 品牌页的套餐表现在列出的报价
+const listed = airports.flatMap((b) => b.plans);
+const listedVerified = listed.filter((p) => p.sourceCount).length;
+const singleLabel = listed.filter((p) => p.checkNote === '单一来源').length;
+// 名称带“旧记录”、核对时看到仍在售的档位（台账写 current）：不算历史版本，照常计入最低单价
+const stillOnSale = airports
+  .map((b) => ({ name: b.brandName, count: b.plans.filter((p) => /旧记录/.test(p.name) && !p.isHistoricalAlt).length }))
+  .filter((b) => b.count > 0)
+  .map((b) => `${b.name} ${b.count} 档`)
+  .join('、');
 ---
 
 <GazetteLayout
@@ -12,11 +31,27 @@ import GazetteLayout from '../layouts/GazetteLayout.astro';
     <span class="gazette-section-header__kicker">编辑部准则 · 真实与可追溯优先</span>
     <h1>编辑原则与事实核查规范</h1>
     <h2>一、资料来源与版本留痕</h2>
-    <p>本站 34 家机场各有一份归档资料，标明审核状态（委托方或站长给出的审核标记，或历史/公开资料未独立复核）与归档日期（2026-11-28；第 02–18 号的资料检索于 11 月 27 日）。来源互相冲突的旧记录予以保留，不直接覆盖。</p>
+    <p>本站 34 家机场各有一份归档资料，原始资料整理于 2026-11-28（第 02–18 号的资料检索于 11 月 27 日）。{SITE.checkDates}，本站把 {rows.length} 条报价与仍能查到的公开来源（其中一份是网页存档）逐条对照，结果写在各品牌页的“资料核对记录”里；品牌页的更新日期，是该品牌最近一次核对或更正报价的日期。来源互相冲突的旧记录予以保留，不直接覆盖。{planPageNames && `站长提供了服务商套餐页截图的品牌（目前是${planPageNames}），报价改用截图里的数字，更正前的旧记录另列在品牌页上。`}</p>
+    <ul>
+      <li><strong>档案已核实：</strong>这一家的每条报价都与公开来源逐条对照过；报价取自套餐页截图的品牌，对照的是截图。逐条的结果写在品牌页套餐表的“核对结果”一栏。</li>
+      <li><strong>已核实：</strong>公开来源{planPageNames && `（${planPageNames}是套餐页截图）`}里有价格、周期和流量都相同的记录。原始档案的 {rows.length} 条报价里有 {foundRows} 条属于这种情况{planPageNames && `；${planPageNames}后来用截图里的报价换下旧记录，所以品牌页的套餐表现在合计 ${listed.length} 条，其中 ${listedVerified} 条标“已核实”`}。不到 1 元的价差、不到 3% 的流量差（例如 1TB 记作 1000GB 或 1024GB）不计。</li>
+      {archiveOnlyPlans.length > 0 && (
+        <li><strong>{ARCHIVE_ONLY}：</strong>公开来源没有写着相同数字的记录，只保留原始档案里的数字，不标“已核实”，也不参与最低单价。目前有 {archiveOnlyPlans.length} 条：{archiveOnlyPlans.map(({ brand, plan }, i) => (
+          <Fragment>{i > 0 && '；'}<a href={`${brand.url}#check-record`}>{brand.brandName}</a> 的“{plan.name}”，{plan.cycle} {plan.priceDisplay}、{plan.quotaGb}GB</Fragment>
+        ))}。</li>
+      )}
+    </ul>
+    <p>套餐表里“已核实”后面的几个字，写的是这一档要留意什么。一档只写一个，同时符合几种时，写下面靠后的那一个：</p>
+    <ul>
+      {Object.entries(CHECK_NOTES).map(([name, text]) => <li><strong>{name}：</strong>{text}。</li>)}
+    </ul>
+    <p>只在一个来源找到相同数字的有 {singleRows} 条，其中 {originOnly} 条只见于“机场实测”；因为一档只写一个标签，标着“单一来源”的只有 {singleLabel} 条，其余标的是别的标签。34 份原始档案本来就引用了这个网站，这部分只能说明抄录一致；各品牌各有几条，写在品牌页的核对记录里。套餐页截图上没有日期和网址的，也在品牌页照实写明。</p>
+    <p>这些标记只说明报价与公开资料{planPageNames && `（${planPageNames}是与套餐页截图）`}是否一致。核对时没有登录结算页，没有试用优惠码，也没有测速，不代表服务商确认，也不代表经过本站复测。对照过的网站可能互相引用，也可能与品牌或本站有关联，找到相同记录不等于独立验证。“机场实测”是其中一个网站的名称，不是本站的测试。</p>
     <h2>二、报价、优惠码与测速的三大隔离</h2>
     <ul>
-      <li><strong>报价隔离：</strong>套餐报价一律注明是历史整理、以当期结算为准，不将年付折月宣传成可单月付款金额。</li>
-      <li><strong>优惠码隔离：</strong>本站没有在结算页试过任何优惠码，收录的折扣码均标注“未试券，以服务商当期结算为准”。</li>
+      <li><strong>报价隔离：</strong>套餐报价一律注明是历史整理或取自套餐页截图，以当期结算为准，不将年付折月宣传成可单月付款金额。</li>
+      <li><strong>单价怎样算：</strong>“最低理论单位成本”不计一次性包、定制、标着“历史版本”或“{ARCHIVE_ONLY}”的档位，以及流量有两种写法或没有写明刷新规则的档位。有来源写了别的数字的档位，写本站数字的来源至少是它们的两倍才计入，不在两种数字里挑较低的一个；同一套餐的各个付款周期分开判断{planPageNames && `；${planPageNames}按截图里的价格计算`}。{stillOnSale && `名称带“旧记录”、核对时看到仍在售的档位（${stillOnSale}）照常计入。`}</li>
+      <li><strong>优惠码隔离：</strong>本站没有在结算页试过任何优惠码；品牌页和性价比页注明“未试券”，比较表只列代码。</li>
       <li><strong>测速隔离：</strong>第三方历史测试、站长提供的截图与客户端延迟记录分开标注；外部测试快照若与其他品牌数据重合，一律不采信。</li>
     </ul>
     <h2>三、来源等级（A–F）</h2>
@@ -24,11 +59,11 @@ import GazetteLayout from '../layouts/GazetteLayout.astro';
       <li><strong>A 品牌方提供资料：</strong>品牌或委托方提供的说明，可作档案线索，但不等于独立核验。灵动云档案写明，委托方为该品牌客服。</li>
       <li><strong>B 官方公开页面：</strong>服务商官网或公开页面，记录访问日期。</li>
       <li><strong>C 第三方公开历史记录：</strong>其他资料站、评测页的历史记录，保留原始日期；这些站点可能带有推广关系，也可能沿用同一份上游资料，不当作多份独立证据。</li>
-      <li><strong>D 站长提供的测试截图：</strong>标注测试时段与收录日期，不外推到其他时段。</li>
+      <li><strong>D 站长提供的截图：</strong>测试图标注测试时段与收录日期，不外推到其他时段；套餐页截图标注收到日期，不等于在结算页核对过。</li>
       <li><strong>E 本站独立测试：</strong>需注明运营商、地区、工具与时间；目前没有任何品牌的记录达到这一级。</li>
-      <li><strong>F 尚未核实：</strong>只作为待查线索，不当作已确认的事实引用。</li>
+      <li><strong>F {ARCHIVE_ONLY}：</strong>公开来源没有写着相同内容，只保留原始档案里的说法，不当作已确认的事实引用。</li>
     </ul>
-    <p>不同来源的价格或刷新周期互相冲突时，保留各自的记录并标注“待核实”，不把其中任何一个当作当期价格。“已核实”是审核标记：02–09 号由站长给出，灵动云由委托方指定。它只代表档案经过确认整理，不代表经过本站复测。</p>
+    <p>不同来源的价格或刷新周期互相冲突时，保留各自的记录，把不同的写法列在备注或核对记录里，不把其中任何一个当作当期价格。报价取自套餐页截图的品牌，表里用截图的数字，其他数字列在核对记录里；截图也不等于当期结算价。</p>
     <h2>四、拒绝制造虚假用户评价与评分</h2>
     <p>在未收集到可独立核验身份、订单与使用周期的普通消费者样本前，本站不制作虚构五星评分、满意率百分比或伪造评论引语。</p>
   </section>

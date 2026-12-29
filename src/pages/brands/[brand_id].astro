@@ -7,6 +7,7 @@ import airports from '../../data/airports.json';
 import nodeTests from '../../data/node-tests.json';
 import evaluation from '../../data/evaluation.json';
 import pageUpdates from '../../../content/data/page-updates.json';
+import { ARCHIVE_ONLY, CHECK_NOTES, lineOthersNote } from '../../lib/archive';
 import { canonicalUrl } from '../../lib/site';
 
 export function getStaticPaths() {
@@ -22,9 +23,10 @@ const isLingdong = airport.brandId === 'lingdongyun';
 const nodeReport = nodeTests.reports.find((r) => r.brandId === airport.brandId && r.status === 'ready');
 const speedShot = nodeTests.speedScreenshots.find((s) => s.brandId === airport.brandId);
 
-// 页面文字的最近修订日期，与 sitemap lastmod 取自同一份台账；档案更新日期 airport.updatedAt 不随页面改写而变
+// 页面文字的最近修订日期，与 sitemap lastmod 取自同一份台账；airport.updatedAt 是最近一次核对资料的日期，不随页面改写而变
 const pageRevisedAt = [
   airport.updatedAt,
+  airport.archivedAt,
   pageUpdates.brandsAll?.date,
   (pageUpdates.brands as Record<string, { date: string }>)[airport.url]?.date,
 ].filter(Boolean).sort().at(-1) as string;
@@ -57,7 +59,33 @@ const otherBrands = airports.filter((b) => b.brandId !== airport.brandId);
 const relatedStart = Math.min(Math.max(0, airport.editorOrder - 2), otherBrands.length - 4);
 const relatedBrands = otherBrands.slice(relatedStart, relatedStart + 4);
 
-// 表内有比入门参考更低、但口径待核实的月付旧记录时，写明没有采用（档案问答引用的可能是那一条）
+// 报价取自站长提供的套餐页截图的品牌：价格说明、核对记录的写法与其他品牌不同，并另列更正前的旧记录
+const { planPage } = airport;
+// 套餐页截图不是网站，不能和对照过的网站写在一起
+const checkedSites = (airport.verification?.sources ?? [])
+  .map((s) => s.replace(/（[^（）]*）$/, ''))
+  .filter((s) => s !== planPage?.sourceName);
+// 小表里的网址名放不下时，只在“.com”前换行
+const softDomain = (text: string) => text.split(/(?=\.com)/);
+// “60GB（刷新规则见说明）”分成数字和说明两段：放不下时说明整段换到下一行，右括号不会单独掉到行首
+const splitNote = (text: string) => text.match(/^([^（]+)(（.+）)$/)?.slice(1) ?? [text];
+// 一长串价格放不下时，可以在“、”后换行
+const softPrices = (text: string) => text.split(/(?<=、)(?=¥)/);
+
+// 图例只解释这一页的套餐表用到的标签
+const labelNotes = Object.entries(CHECK_NOTES).filter(([name]) => airport.plans.some((p) => p.checkNote === name));
+const hasArchiveOnly = airport.plans.some((p) => p.sourceCount === 0);
+// 有的档位标着码、有的写“不参与”或“—”时，说明这两个写法的意思
+const couponMarks = ['不参与', '—'].filter((mark) => airport.plans.some((p) => (p.couponShort || '—') === mark));
+// 无忧的“79元mini”不是优惠码，只是年付 MINI 的活动描述，其他档位的“—”不能说成没有查到
+const dashMeaning = airport.brandId === 'worryfree'
+  ? '“79元mini”只是年付 MINI 的活动描述，其他档位写“—”；另一个标识 wuyou666 用在哪几档，见下方“资料核对记录”'
+  : '“—”指没有查到这一档能不能用';
+const couponLegend = airport.couponCode === '无可靠记录' || couponMarks.length === 0
+  ? ''
+  : `优惠码一栏：${couponMarks.map((mark) => (mark === '—' ? dashMeaning : '“不参与”指有资料写明这一档不能用')).join('，')}。`;
+
+// 表内有比入门参考更低的月付旧记录时，写明没有采用（档案问答引用的可能是那一条）
 const lowerMonthly = airport.plans.find(
   (p) => p.cycle === '月付' && !p.isCustom && p.price !== null && airport.entryMonthlyPrice !== null && p.price < airport.entryMonthlyPrice
 );
@@ -79,20 +107,20 @@ const lowerMonthly = airport.plans.find(
     <header class="gazette-card" style="border-top:4px solid var(--primary);">
       <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
         <span class="gazette-badge gazette-badge--primary">品牌档案 #{airport.orderCode}</span>
-        <span class="gazette-badge gazette-badge--verified">{airport.reviewStatus}</span>
+        <span class={`gazette-badge${airport.reviewStatus === '已核实' ? ' gazette-badge--verified' : ''}`}>{airport.reviewLabel}</span>
         <span class="gazette-badge">版本 V{airport.revision}</span>
-        <span class="gazette-badge">档案更新：{airport.updatedAt}</span>
-        <span class="gazette-badge">页面修订：{pageRevisedAt}</span>
+        <span class="gazette-badge">更新日期：{airport.updatedAt}</span>
+        <span class="gazette-badge">原始资料整理：{airport.archivedAt}</span>
       </div>
 
       <h1>{airport.h1}</h1>
 
       <p class="gazette-meta" style="margin-bottom:14px;">
-        <strong>资料状态说明：</strong>{airport.reviewStatusBasis}。所有价格均为 <code>historical_reference</code>（历史公开参考），不代表本日实时结算页售价；页面若列有测试记录，均为第三方或站长提供的历史资料，本站没有自行测速。
+        <strong>资料状态说明：</strong>{airport.reviewStatusBasis}。{airport.verification && <a href="#check-record">查看资料核对记录 ↓</a>} {planPage ? '套餐表里的价格均为' : '所有价格均为'}<span data-price-status="historical_reference">{planPage ? '套餐页截图里的参考价' : '历史公开参考'}</span>，不代表本日实时结算页售价；页面若列有测试记录，均为第三方或站长提供的历史资料，本站没有自行测速。
       </p>
 
       <div class="gazette-disclosure-bar" style="margin-bottom:16px;">
-        <strong>商业推广披露：</strong>下方“推广入口”是本站使用的 {airport.brandName} 推广链接（可能产生佣金，已标记 <code>rel="sponsored nofollow"</code>），不代表品牌官网认证。购买前请核对跳转域名与结算金额。
+        <strong>商业推广披露：</strong>下方“推广入口”是本站使用的 {airport.brandName} 推广链接（可能产生佣金，已标记 <code>rel="sponsored nofollow"</code>），不代表品牌官网认证。{isLingdong && <>本页部分资料由委托方提供，档案写明委托方为品牌客服，见<a href="/disclosure/">商业推广披露</a>。</>}{airport.affiliateChangedAt && `推广入口已于 ${airport.affiliateChangedAt} 更换。`}购买前请核对跳转域名与结算金额。
       </div>
 
       <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
@@ -133,8 +161,8 @@ const lowerMonthly = airport.plans.find(
         <div><strong>档案完整度：</strong>{brandEval?.docCompleteness}</div>
         <div><strong>入门月付参考：</strong>{airport.entryMonthlyDisplay}</div>
         <div><strong>年付参考（总价与折月）：</strong>{airport.entryAnnualDisplay}</div>
-        <div><strong>最低理论单位成本（含长周期与高容量档，不计“待核实”档位与一次性包）：</strong>{airport.minCostPerGbDisplay}</div>
-        <div><strong>可用付款周期：</strong>{airport.cyclesAvailable.join('、')}</div>
+        <div><strong>最低理论单位成本（{planPage ? '按截图里的价格算，含长周期与高容量档；不计一次性包和定制' : <Fragment>含长周期与高容量档；不计一次性包、定制和历史版本，完整取法见<a href="/editorial-policy/">编辑原则</a></Fragment>}）：</strong>{airport.minCostPerGbDisplay}</div>
+        <div><strong>档案收录的付款周期：</strong>{airport.cyclesAvailable.join('、')}</div>
         <div><strong>证据状态：</strong>{airport.testInfo.evidenceLevel}</div>
       </div>
     </section>
@@ -145,15 +173,33 @@ const lowerMonthly = airport.plans.find(
     <div class="gazette-section-header">
       <div>
         <span class="gazette-section-header__kicker">04–07 · 套餐报价、流量规则与历史优惠</span>
-        <h2>{airport.brandName} 历史套餐价格与每 GB 成本核算</h2>
+        <h2>{airport.brandName} {planPage ? '套餐价格' : '历史套餐价格'}与每 GB 成本核算</h2>
       </div>
-      <span class="gazette-meta">共收录 <strong>{airport.planCount}</strong> 条公开套餐记录</span>
+      {planPage ? (
+        <span class="gazette-meta">共收录 <strong>{airport.planCount}</strong> 条套餐页报价，另有 {airport.previousPlans.length} 条更正前的旧记录</span>
+      ) : (
+        <span class="gazette-meta">共收录 <strong>{airport.planCount}</strong> 条公开套餐记录</span>
+      )}
     </div>
 
+    {planPage ? (
     <p class="gazette-meta bp-source-legend">
-      <strong>来源等级说明：</strong>A 品牌方提供资料 · B 官方公开页面 · C 第三方公开历史记录 · D 站长提供的测试截图 · E 本站独立测试 · F 尚未核实。
-      以下价格均为 2026-10/11 整理的历史参考价，未在当期结算页复核；品牌方提供 ≠ 独立核验。不同来源口径冲突的档位标注“待核实”，另一组记录写在该档位的备注里、单列一行，或写在下方“流量规则与付款周期说明”里；本站不把其中任何一个当作当期价格。
+      <strong>来源等级说明：</strong>A 品牌方提供资料 · B 官方公开页面 · C 第三方公开历史记录 · D 站长提供的截图（测试图、套餐页） · E 本站独立测试 · F 仅见原始档案。
+      以下 {airport.planCount} 条价格取自站长 {planPage.date} 提供的 {planPage.images} 张套餐页截图，标为“已核实 · 套餐页截图”，对照的是截图，不代表服务商确认。截图上{planPage.imageNote}，本站没有登录结算页，付款前请再核对一次。公开来源写了不同数字的档位，列在下方“资料核对记录”里；更正前的旧记录另列一张表，不参与入门价和最低单价。{couponLegend}
     </p>
+    ) : (
+    <Fragment>
+      <p class="gazette-meta bp-source-legend">
+        <strong>来源等级说明：</strong>A 品牌方提供资料 · B 官方公开页面 · C 第三方公开历史记录 · D 站长提供的测试截图 · E 本站独立测试 · F 仅见原始档案。
+        以下价格均为 2026-10/11 整理的历史参考价，{airport.verification ? `${airport.verification.date} 与公开来源逐条对照过` : '还没有与公开来源对照'}，没有登录当期结算页；品牌方提供 ≠ 独立核验。
+      </p>
+      {labelNotes.length > 0 && (
+        <p class="gazette-meta bp-source-legend">
+          <strong>核对结果说明：</strong>“已核实”指公开来源里有价格、周期和流量都相同的记录，不代表服务商确认；不到 1 元的价差、不到 3% 的流量差（例如 1TB 记作 1000GB 或 1024GB）不计。本页用到的标签：{labelNotes.map(([name, text]) => `“${name}”，${text}`).join('；')}{hasArchiveOnly && `；“${ARCHIVE_ONLY}”，公开来源没有写着相同数字的记录，只保留档案里的数字`}。来源写了不同数字的，本站不把其中任何一个当作当期价格。{couponLegend}
+        </p>
+      )}
+    </Fragment>
+    )}
 
     <!-- 桌面端全宽套餐表（>= 1025px） -->
     <div class="bp-table-view">
@@ -173,13 +219,13 @@ const lowerMonthly = airport.plans.find(
           <tr>
             <th>套餐名称</th>
             <th class="center">付款周期</th>
-            <th class="num">历史付款价格</th>
+            <th class="num">{planPage ? '付款价格' : '历史付款价格'}</th>
             <th class="num">流量额度</th>
             <th>流量重置周期</th>
             <th class="num">周期折月价格</th>
             <th class="num">每 GB 成本</th>
             <th class="center">优惠码</th>
-            <th class="center">来源等级</th>
+            <th class="center">核对结果</th>
           </tr>
         </thead>
         <tbody>
@@ -191,10 +237,10 @@ const lowerMonthly = airport.plans.find(
               </td>
               <td class="center"><span class="bp-cycle">{p.cycle}</span></td>
               <td class="num"><strong class="bp-price">{p.priceDisplay}</strong></td>
-              <td class="num"><span class="bp-quota">{p.quotaDisplay}</span></td>
+              <td class="num"><span class="bp-quota">{splitNote(p.quotaDisplay).map((t, i) => (i > 0 ? <span class="bp-paren">{t}</span> : t))}</span></td>
               <td><span class="bp-reset">{p.resetRule}</span></td>
-              <td class="num"><span class="bp-avg">{p.annualMonthlyAvg}</span></td>
-              <td class="num"><span class="bp-unit">{p.costPerGbDisplay}</span></td>
+              <td class="num"><span class="bp-avg">{splitNote(p.annualMonthlyAvg).map((t, i) => (i > 0 ? <span class="bp-paren">{t}</span> : t))}</span></td>
+              <td class="num"><span class="bp-unit">{splitNote(p.costPerGbDisplay).map((t, i) => (i > 0 ? <span class="bp-paren">{t}</span> : t))}</span></td>
               <td class="center">
                 {p.couponShort && p.couponShort !== '—' && p.couponShort !== '不参与' ? (
                   <code class="bp-coupon">{p.couponShort}</code>
@@ -203,9 +249,7 @@ const lowerMonthly = airport.plans.find(
                 )}
               </td>
               <td class="center">
-                <span class={`bp-status bp-status--${p.priceStatusTone || 'thirdparty'}`}>
-                  {p.priceStatusLabel || 'F 尚未核实'}
-                </span>
+                <span class={`bp-status bp-status--${p.priceStatusTone}`}>{p.priceStatusLabel}</span>
               </td>
             </tr>
           ))}
@@ -222,40 +266,105 @@ const lowerMonthly = airport.plans.find(
               <strong class="bp-plan-name">{p.name}</strong>
               <span class="bp-cycle" style="margin-left: 8px;">{p.cycle}</span>
             </div>
-            <span class={`bp-status bp-status--${p.priceStatusTone || 'thirdparty'}`}>
-              {p.priceStatusLabel || 'F 尚未核实'}
-            </span>
+            <span class={`bp-status bp-status--${p.priceStatusTone}`}>{p.priceStatusLabel}</span>
           </div>
           <div class="bp-card__grid">
             <div class="bp-card__item">
-              <span class="bp-card__label">历史付款价格</span>
+              <span class="bp-card__label">{planPage ? '付款价格' : '历史付款价格'}</span>
               <strong class="bp-price">{p.priceDisplay}</strong>
             </div>
             <div class="bp-card__item">
               <span class="bp-card__label">流量额度</span>
-              <strong class="bp-quota">{p.quotaDisplay}</strong>
+              <strong class="bp-quota">{splitNote(p.quotaDisplay).map((t, i) => (i > 0 ? <span class="bp-paren">{t}</span> : t))}</strong>
             </div>
             <div class="bp-card__item">
               <span class="bp-card__label">周期折月价格</span>
-              <span class="bp-avg">{p.annualMonthlyAvg}</span>
+              <span class="bp-avg">{splitNote(p.annualMonthlyAvg).map((t, i) => (i > 0 ? <span class="bp-paren">{t}</span> : t))}</span>
             </div>
             <div class="bp-card__item">
               <span class="bp-card__label">每 GB 成本</span>
-              <span class="bp-unit">{p.costPerGbDisplay}</span>
+              <span class="bp-unit">{splitNote(p.costPerGbDisplay).map((t, i) => (i > 0 ? <span class="bp-paren">{t}</span> : t))}</span>
             </div>
           </div>
           <div class="bp-card__foot">
             <span><strong>流量重置周期：</strong>{p.resetRule}</span>
             <span><strong>优惠码：</strong>{p.couponShort || '—'}</span>
-            {p.planNote && <span class="bp-note"><strong>来源出入：</strong>{p.planNote}</span>}
+            {p.planNote && <span class="bp-note"><strong>备注：</strong>{p.planNote}</span>}
           </div>
         </div>
       ))}
     </div>
 
     <div class="gazette-disclosure-bar" style="margin-top: 14px; margin-bottom: 22px;">
-      <strong>价格来源与计算口径说明：</strong>以上价格均为 2026-10/11 期间采集的历史公开记录（非实时登录结算页报价）；年付折月 = 年付总价 ÷ 12，每 GB 成本 = 实付价格 ÷ 对应可用流量，一次性总量包与月度重置套餐严格区分。{lowerMonthly && `表中另有 ${lowerMonthly.priceDisplay} 的更低月付记录（${lowerMonthly.name}），口径待核实，未作为入门月付参考。`}最终成交价与优惠码适用范围请以服务商结算页面为准。
+      <strong>价格来源与计算口径说明：</strong>以上价格{planPage ? `取自站长 ${planPage.date} 提供的套餐页截图` : '均为 2026-10/11 期间采集的历史公开记录'}（非实时登录结算页报价）；年付折月 = 年付总价 ÷ 12，每 GB 成本 = 实付价格 ÷ 对应可用流量，一次性总量包与月度重置套餐严格区分。{lowerMonthly && `表中另有 ${lowerMonthly.priceDisplay} 的更低月付记录（${lowerMonthly.name}），标为“${lowerMonthly.checkNote || lowerMonthly.priceStatusLabel}”，没有用作入门月付参考。`}最终成交价与优惠码适用范围请以服务商结算页面为准。
     </div>
+
+    {airport.verification && (
+      <div class="bp-archive-subsection" id="check-record">
+        <h3 id="check-record-title">资料核对记录（{airport.verification.date}）</h3>
+        <p class="gazette-meta">下面的{checkedSites.join('、')}都是对照过的网站或页面名称，“机场实测”不是本站的测试。这些网站可能互相引用，也可能与品牌或本站有关联，找到相同记录不等于独立验证。{planPage && `“${planPage.sourceName}”是站长提供的服务商套餐页画面，不是网站。`}</p>
+        <p><strong>套餐报价：</strong>{airport.verification.summary}{airport.verification.singleSource}</p>
+        {airport.verification.diffs.length > 0 && (
+          <table class="bp-check-table" aria-labelledby="check-record-title">
+            <thead>
+              <tr>
+                <th scope="col">有出入的档位</th>
+                <th scope="col">本站记录及相同来源</th>
+                <th scope="col">其他数字及来源</th>
+              </tr>
+            </thead>
+            <tbody>
+              {airport.verification.diffs.map((d) => (
+                <tr>
+                  <th scope="row"><strong>{d.plan}</strong> <span class="bp-check-cycle">{d.cycle}</span></th>
+                  <td>{d.ours.record} <span class="bp-check-src">{softDomain(d.ours.sources).map((t, i) => [i > 0 && <wbr />, t])}</span></td>
+                  <td>{d.others.map((o) => <span class="bp-check-other">{o.record} <span class="bp-check-src">{softDomain(o.sources).map((t, i) => [i > 0 && <wbr />, t])}</span></span>)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        <ul class="bp-check-list">
+          {airport.verification.archiveOnly && <li><strong>{ARCHIVE_ONLY}的档位：</strong>{airport.verification.archiveOnly}。</li>}
+          {airport.verification.reset.length > 0 && <li><strong>流量刷新：</strong>{airport.verification.reset.join('；')}。</li>}
+          <li><strong>优惠码：</strong>{airport.verification.coupon}。</li>
+          {airport.verification.facts.map((f) => {
+            const at = f.indexOf('：');
+            return <li><strong>{f.slice(0, at + 1)}</strong>{softPrices(f.slice(at + 1)).map((t, i) => [i > 0 && <wbr />, t])}。</li>;
+          })}
+          <li><strong>对照来源：</strong>{airport.verification.sources.join('、')}；括号内是来源页面上标注的日期{planPage && '，截图一项写的是收到的日期'}。</li>
+          <li><strong>没有核对的部分：</strong>没有登录结算页，没有试用优惠码，也没有测速。</li>
+        </ul>
+      </div>
+    )}
+
+    {planPage && (
+      <div class="bp-archive-subsection" id="previous-records">
+        <h3 id="previous-records-title">更正前的旧记录（{airport.previousPlans.length} 条）</h3>
+        <p class="gazette-meta">这些报价于 2026 年 10–11 月整理自公开资料站，{planPage.previousDate} 与公开来源对照过。{planPage.previousNote}旧记录只留作对照，不参与入门价和最低单价；“核对结果”各标签的意思见<a href="/editorial-policy/">编辑原则</a>。</p>
+        <details class="bp-old-records">
+          <summary>查看 {airport.previousPlans.length} 条旧记录</summary>
+          <table class="bp-check-table" aria-labelledby="previous-records-title">
+            <thead>
+              <tr>
+                <th scope="col">旧档位</th>
+                <th scope="col">整期价格与流量</th>
+                <th scope="col">{planPage.previousDate} 的核对结果</th>
+              </tr>
+            </thead>
+            <tbody>
+              {airport.previousPlans.map((p) => (
+                <tr class="bp-old-row">
+                  <th scope="row"><strong>{p.name}</strong> <span class="bp-check-cycle">{p.cycle}</span></th>
+                  <td>{p.priceDisplay} / {p.quotaDisplay}</td>
+                  <td>{p.priceStatusLabel}{p.planNote && <span class="bp-check-src">{p.planNote}</span>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+      </div>
+    )}
 
     <div class="bp-archive-subsection">
       <h3>流量规则与付款周期说明</h3>
@@ -266,7 +375,7 @@ const lowerMonthly = airport.plans.find(
     <div class="bp-archive-subsection">
       <h3>历史优惠码与成本分析</h3>
       <p>
-        <strong>历史优惠标识：</strong><code>{airport.couponCode}</code> —— {airport.couponNote}。
+        <strong>历史优惠标识：</strong>{airport.couponCode !== '无可靠记录' && <><code>{airport.couponCode}</code> —— </>}{airport.couponNote}。
       </p>
       <div class="brand-md-content" set:html={airport.couponDetailHtml} />
       <div class="brand-md-content" set:html={airport.valueAnalysisHtml} />
@@ -286,7 +395,7 @@ const lowerMonthly = airport.plans.find(
       <div class="gazette-grid-2" style="margin-bottom:16px;">
         <div class="gazette-brand-box" style="justify-content:flex-start;">
           <h3 style="margin-bottom:6px;">线路资料</h3>
-          <p style="margin-bottom:6px;"><strong>摘要：</strong>{airport.lineInfo.summary}</p>
+          <p style="margin-bottom:6px;"><strong>摘要：</strong>{[airport.lineInfo.summary, lineOthersNote(airport.lineInfo)].filter(Boolean).join('；')}</p>
           <p class="gazette-meta" style="margin-bottom:0;">{airport.lineInfo.detail}</p>
         </div>
         <div class="gazette-brand-box" style="justify-content:flex-start;">
@@ -318,7 +427,7 @@ const lowerMonthly = airport.plans.find(
       )}
 
       <h3>协议类型</h3>
-      <p><strong>已记录协议线索：</strong>{airport.protoInfo.summary}。{airport.protoInfo.detail}</p>
+      <p><strong>{airport.protoInfo.inArchive ? '档案写到的协议' : '核对时看到的协议说法'}：</strong>{airport.protoInfo.summary}。{airport.protoInfo.detail}</p>
 
       <h3>客户端与多平台兼容边界</h3>
       {isLingdong && (
@@ -352,13 +461,13 @@ const lowerMonthly = airport.plans.find(
       <p><strong>晚高峰表现边界：</strong>{airport.testInfo.peakSummary}</p>
       {speedShot && (
         <p>
-          <strong>站长截图补充说明：</strong>测试工具为 {speedShot.tool}，对在线视频评为“{speedShot.video}”、在线游戏“{speedShot.gaming}”、视频会议“{speedShot.meeting}”。截图属 D 级来源，测试环境未经独立核实，单次结果不代表其他时段。<a href={speedShot.image} target="_blank" rel="noopener">查看截图 →</a>
+          <strong>站长截图补充说明：</strong>测试工具为 {speedShot.tool}，对在线视频评为“{speedShot.video}”、在线游戏“{speedShot.gaming}”、视频会议“{speedShot.meeting}”。截图由站长提供（D 级来源），不是本站的测试，单次结果不代表其他时段。<a href={speedShot.image} target="_blank" rel="noopener">查看截图 →</a>
         </p>
       )}
 
       {airport.testInfo.speedTable && airport.testInfo.speedTable.length > 0 && (
         <div>
-          <h3>2026-10-23 广州天河第三方测速与延迟记录（单次，非本站测试；发布站点有推广关系）</h3>
+          <h3>2026-10-23 广州天河公开测速与延迟记录（单次，非本站测试；发布站点有推广关系）</h3>
           <div class="gazette-grid-2">
             <div class="gazette-table-wrap">
               <table class="gazette-table">
@@ -372,7 +481,7 @@ const lowerMonthly = airport.plans.find(
                 <tbody>
                   {airport.testInfo.speedTable.map((r) => (
                     <tr>
-                      <td>{r['地区']}</td>
+                      <td class="col-short">{r['地区']}</td>
                       <td>{r['下载 Mbps']}</td>
                       <td>{r['上传 Mbps']}</td>
                     </tr>
@@ -394,7 +503,7 @@ const lowerMonthly = airport.plans.find(
                 <tbody>
                   {airport.testInfo.latencyTable.map((r) => (
                     <tr>
-                      <td>{r['地区']}</td>
+                      <td class="col-short">{r['地区']}</td>
                       <td>{r['延迟 ms']}</td>
                       <td>{r['抖动 ms']}</td>
                       <td>{r['下载满载延迟 ms']}</td>
@@ -500,20 +609,22 @@ const lowerMonthly = airport.plans.find(
       <div class="gazette-section-header">
         <div>
           <span class="gazette-section-header__kicker">18–20 · 资料溯源与指定推广入口</span>
-          <h2>资料来源、档案更新日期与购买入口</h2>
+          <h2>资料来源、更新日期与购买入口</h2>
         </div>
       </div>
 
-      <p><strong>档案更新日期：</strong>{airport.updatedAt} · <strong>页面最近修订：</strong>{pageRevisedAt}（修订页面文字与证据标注，不代表重新核价） · <strong>档案版本：</strong>V{airport.revision}</p>
+      <p><strong>更新日期：</strong>{airport.updatedAt}{planPage?.date === airport.updatedAt ? '（按站长提供的套餐页截图更正）' : airport.verification ? '（最近一次与公开来源核对）' : '（原始资料整理日期，还没有与公开来源核对）'} · <strong>原始资料整理：</strong>{airport.archivedAt} · <strong>页面最近修订：</strong>{pageRevisedAt} · <strong>档案版本：</strong>V{airport.revision}</p>
       <p class="gazette-meta" style="margin-bottom:8px;">
-        <strong>来源等级：</strong>A 品牌方提供资料 · B 官方公开页面 · C 第三方公开历史记录 · D 站长提供的测试截图 · E 本站独立测试 · F 尚未核实。各来源可能来自同一上游整理，不视为多个独立验证；“已核实”是审核标记，不代表经过本站复测。
+        <strong>来源等级：</strong>A 品牌方提供资料 · B 官方公开页面 · C 第三方公开历史记录 · D {planPage ? '站长提供的截图（测试图、套餐页）' : '站长提供的测试截图'} · E 本站独立测试 · F 仅见原始档案。各来源可能来自同一上游整理，不视为多个独立验证；“档案已核实”指每条报价都与{planPage ? '站长提供的套餐页截图和公开来源' : '公开来源'}逐条对照过，结果写在套餐表里，不代表服务商确认或本站复测。
       </p>
       <ul style="padding-left:20px;">
         {airport.sourcesList.map((s) => (
           <li>{s}</li>
         ))}
       </ul>
-      <p class="gazette-meta">{airport.sourcesRawSummary}</p>
+      {airport.sourcesRawSummary && (
+        <p class="gazette-meta"><strong>原始档案说明（{airport.archivedAt} 整理）：</strong>{airport.sourcesRawSummary}</p>
+      )}
 
       <div style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
         <div>
@@ -642,6 +753,23 @@ const lowerMonthly = airport.plans.find(
     word-break: keep-all;
   }
 
+  .bp-paren {
+    display: inline-block;
+    max-width: 100%;
+    word-break: normal;
+    text-wrap: balance;
+  }
+
+  .bp-table .bp-quota .bp-paren,
+  .bp-table .bp-unit .bp-paren {
+    font-size: 12px;
+  }
+
+  .bp-card .bp-quota .bp-paren,
+  .bp-card .bp-unit .bp-paren {
+    font-size: 13px;
+  }
+
   .bp-note {
     display: block;
     margin-top: 2px;
@@ -694,16 +822,26 @@ const lowerMonthly = airport.plans.find(
     border: 1px solid #B7DFB9;
   }
 
-  .bp-status--thirdparty {
-    color: #1F5C38;
-    background: #F1F8F3;
-    border: 1px solid #C5E0CE;
+  /* 已核实，但有要留意的地方：只有一个来源、有备注、刷新规则或版本 */
+  .bp-status--single,
+  .bp-status--noted {
+    color: #1B5E20;
+    background: #FFF;
+    border: 1px solid #B7DFB9;
   }
 
-  .bp-status--unverified {
+  /* 只见于原始档案，或档案改动后还没有重新核对 */
+  .bp-status--archive {
     color: #7A5C1E;
     background: #FFFDF5;
     border: 1px solid #E5D4A1;
+  }
+
+  /* 价格取自站长提供的套餐页截图 */
+  .bp-status--shot {
+    color: var(--primary);
+    background: #FBF5F6;
+    border: 1px solid #E3CDD2;
   }
 
   /* 移动端套餐卡片（<= 1024px 启用） */
@@ -791,6 +929,110 @@ const lowerMonthly = airport.plans.find(
   /* 解析后的品牌档案 Markdown 内容块样式 */
   .bp-archive-subsection {
     margin-top: 18px;
+  }
+
+  /* 资料核对记录 */
+  .bp-check-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 4px 0 14px;
+    border: 1px solid var(--border);
+    background: #FFF;
+    font-size: 14px;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bp-check-table thead th {
+    padding: 8px 10px;
+    background: var(--soft-bg);
+    border-bottom: 2px solid var(--border);
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .bp-check-table tbody th,
+  .bp-check-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    text-align: left;
+    font-weight: 400;
+    overflow-wrap: break-word;
+  }
+
+  .bp-check-table thead th:nth-child(1) {
+    width: 26%;
+  }
+
+  .bp-check-table thead th:nth-child(2) {
+    width: 35%;
+  }
+
+  /* 手机上第三栏多留一点，放得下 jichangtuijian1.com 这样的网址名 */
+  @media (max-width: 480px) {
+    .bp-check-table thead th,
+    .bp-check-table tbody th,
+    .bp-check-table td {
+      padding: 8px 7px;
+    }
+
+    .bp-check-table thead th:nth-child(1) {
+      width: 26%;
+    }
+
+    .bp-check-table thead th:nth-child(2) {
+      width: 31%;
+    }
+  }
+
+  .bp-check-cycle {
+    font-size: 13px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+
+  .bp-check-src {
+    display: block;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .bp-check-other {
+    display: block;
+  }
+
+  .bp-check-other + .bp-check-other {
+    margin-top: 6px;
+  }
+
+  .bp-check-list {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .bp-check-list li {
+    margin-bottom: 4px;
+    overflow-wrap: break-word;
+  }
+
+  /* 更正前的旧记录：默认收起，避免和现在的套餐表混在一起看 */
+  .bp-old-records > summary {
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    background: var(--soft-bg);
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--primary);
+    cursor: pointer;
+  }
+
+  .bp-old-records[open] > summary {
+    margin-bottom: 8px;
   }
 
   .brand-md-content :global(.md-subhead) {

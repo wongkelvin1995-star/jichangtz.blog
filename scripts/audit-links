@@ -41,6 +41,22 @@ function findHtml(dir, base = '') {
   return res;
 }
 
+// 站长换过推广链接的品牌：页面只能用新链接，原始档案里的旧入口不能再出现在任何页面上
+const owner = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'data', 'owner-updates.json'), 'utf8'));
+const retiredHosts = [];
+const linkErrors = [];
+for (const [brandId, link] of Object.entries(owner.links)) {
+  const brand = airports.find((a) => a.brandId === brandId);
+  if (brand?.affiliateUrl !== link.url) {
+    linkErrors.push(`${brandId}: airports.json does not use the affiliate link from owner-updates.json`);
+    continue;
+  }
+  const raw = fs.readFileSync(path.join(ROOT, 'content', 'airports', 'raw', brand.rawFile), 'utf8');
+  const oldUrl = raw.match(/^affiliate_url:\s*"?([^"\r\n]+)"?/m)?.[1];
+  // 只换了邀请码、域名没变的，查完整的旧链接，不查域名
+  if (oldUrl && oldUrl !== link.url) retiredHosts.push(new URL(oldUrl).host === new URL(link.url).host ? oldUrl : new URL(oldUrl).host);
+}
+
 const pages = findHtml(DIST);
 // 404 页输出为 dist/404.html，不是目录路由，单独加入检查
 const notFoundFile = path.join(DIST, '404.html');
@@ -49,7 +65,7 @@ const builtRoutes = new Set(pages.map((p) => p.route));
 const idsByRoute = new Map(
   pages.map((p) => [p.route, new Set(Array.from(fs.readFileSync(p.file, 'utf8').matchAll(/\sid="([^"]+)"/g)).map((m) => m[1]))])
 );
-const errors = [];
+const errors = [...linkErrors];
 let internalChecked = 0;
 let externalChecked = 0;
 let referenceChecked = 0;
@@ -62,6 +78,9 @@ for (const p of pages) {
     if (html.toLowerCase().includes(dom)) {
       errors.push(`${p.route}: contains forbidden external blog domain "${dom}"`);
     }
+  }
+  for (const host of retiredHosts) {
+    if (html.includes(host)) errors.push(`${p.route}: still links to the replaced affiliate host "${host}"`);
   }
 
   // Check all <a ...> tags
@@ -147,4 +166,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`LINK AUDIT PASSED: ${pages.length} pages, ${internalChecked} internal links, ${externalChecked} external affiliate links, ${referenceChecked} reference links on allowed hosts (not requested, check them by hand). Zero dead internal links, zero forbidden cross-blog links.`);
+console.log(`LINK AUDIT PASSED: ${pages.length} pages, ${internalChecked} internal links, ${externalChecked} external affiliate links, ${referenceChecked} reference links on allowed hosts (not requested, check them by hand). Zero dead internal links, zero forbidden cross-blog links, ${retiredHosts.length} replaced affiliate hosts no longer used.`);

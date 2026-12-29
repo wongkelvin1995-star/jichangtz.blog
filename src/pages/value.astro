@@ -3,6 +3,7 @@ import GazetteLayout from '../layouts/GazetteLayout.astro';
 import RankingBlock from '../components/RankingBlock.astro';
 import airports from '../data/airports.json';
 import evaluation from '../data/evaluation.json';
+import { namedSitesNote, planPageNames } from '../lib/archive';
 ---
 
 <GazetteLayout
@@ -29,7 +30,7 @@ import evaluation from '../data/evaluation.json';
       </div>
     </div>
     <div class="gazette-disclosure-bar">
-      <strong>温馨提示：</strong>以下优惠码信息按品牌最新档案整理，实际优惠幅度与生效条件请以各服务商结算页面为准；暂无公开优惠码的品牌建议直接通过官方客服渠道咨询获取最新活动码。“最低理论元/GB”取各品牌口径明确档位中的最低值（不计“待核实”档位与一次性包），可能来自年付、多年付或高容量档，不等于入门档单价。
+      <strong>温馨提示：</strong>以下优惠码按品牌档案整理，都没有在结算页试用过，实际优惠幅度与生效条件以各服务商结算页面为准。没有列出优惠码的品牌，是因为原始档案没有可靠记录、公开来源写的码又各不相同，请直接向服务商客服询问；大佬云例外，档案有两个码，查验结果写在它的说明里。{namedSitesNote(airports.map((b) => b.couponNote).join(' '), '说明里的')}“最低理论元/GB”取各品牌档位中的最低值，不计一次性包、定制、品牌页标着“历史版本”或“仅见原始档案”的档位，以及流量有两种写法或没有写明刷新规则的档位；有来源写了别的数字的，写本站数字的来源至少是它们的两倍才计入{planPageNames && `（${planPageNames}按套餐页截图计算）`}。最低值可能来自年付、多年付或高容量档，不等于入门档单价。
     </div>
     <div class="gazette-table-wrap">
       <table class="gazette-table value-coupon-table">
@@ -53,7 +54,7 @@ import evaluation from '../data/evaluation.json';
                   {hasCoupon ? (
                     <code style="font-weight: 600;">{b.couponCode}</code>
                   ) : (
-                    <span class="gazette-meta">无可靠记录</span>
+                    <span class="gazette-meta">暂不列出</span>
                   )}
                 </td>
                 <td style="white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--primary);">
@@ -61,11 +62,13 @@ import evaluation from '../data/evaluation.json';
                 </td>
                 <td>
                   {hasCoupon ? (
-                    <span class="vc-status vc-status--valid">档案记录优惠码 · 未在结算页试券</span>
+                    b.couponNote.includes('不是通用优惠码')
+                      ? <span class="vc-status vc-status--contact">这是活动名称，不是优惠码</span>
+                      : <span class="vc-status vc-status--valid">档案记录优惠码 · 未在结算页试券</span>
                   ) : (
                     <span class="vc-status vc-status--contact">请通过服务商的客服渠道询问有没有优惠码</span>
                   )}
-                  {!/^(历史活动标识，未试券|无可靠公开优惠码记录)/.test(b.couponNote) && (
+                  {!/^(历史活动标识，未试券|原始档案没有优惠码记录)/.test(b.couponNote) && (
                     <span class="vc-status vc-status--note">{b.couponNote}。</span>
                   )}
                 </td>

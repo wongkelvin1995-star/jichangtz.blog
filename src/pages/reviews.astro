@@ -21,7 +21,7 @@ interface AuditRow {
   imageCaption?: string;
   speedSummary: string;
   latencySummary: string;
-  update?: { slot: string; headline: string; href: string; image: string; caption: string };
+  update?: { slot: string; headline: string; href: string; image: string; caption: string; dated: boolean };
 }
 
 const byId = new Map(airports.map((a) => [a.brandId, a]));
@@ -51,12 +51,12 @@ const TOP9_OVERRIDES: Record<string, Partial<AuditRow>> = {
     badgeText: '分地区历史记录',
     badgeNote: '含 60 节点延迟',
     badgeTone: 'primary',
-    evidenceTitle: '第三方分地区测速、站长提供的测速截图与 60 节点延迟截图（均非本站独立测试）',
+    evidenceTitle: '公开的分地区测速记录、站长提供的测速截图与 60 节点延迟截图（均非本站独立测试）',
     image: '/images/tests/lingdongyun/lingdongyun-full-report-light.png',
     thumb: '/images/tests/lingdongyun/lingdongyun-full-report-light-thumb.webp',
     imageCaption: '灵动云 · 日本5 节点 IPCheck.ing 测试汇总图（2026-11-10 10:54 · 站长提供）',
     speedSummary:
-      `${shotSpeed('lingdongyun')}（见左图，上传偏低）。2026-10-23 下午广州天河第三方记录，下载：香港 24.10、日本 24.92、美国 18.25、新加坡 18.14 Mbps。2026-10-28/31 晚间联通宽带网页测速，下载/上传：香港 10.8/16.0、新加坡 13.2/18.7 与 13.31/4.02、美国 7.07/9.06 Mbps。`,
+      `${shotSpeed('lingdongyun')}（见左图，上传偏低）。2026-10-23 下午广州天河公开记录，下载：香港 24.10、日本 24.92、美国 18.25、新加坡 18.14 Mbps。2026-10-28/31 晚间联通宽带网页测速，下载/上传：香港 10.8/16.0、新加坡 13.2/18.7 与 13.31/4.02、美国 7.07/9.06 Mbps。`,
     latencySummary:
       `2026-11-29 官方客户端 60 节点（20:00–21:00 时段由站长后来补充）：最低 10ms、平均 41.8ms（新加坡 10–18ms、香港 26–29ms、台湾 34–39ms、日本 46–52ms、美国 96–103ms）。${shotLatency('lingdongyun')}。`,
   },
@@ -66,9 +66,9 @@ const TOP9_OVERRIDES: Record<string, Partial<AuditRow>> = {
     badgeTone: 'neutral',
     evidenceTitle: '站长提供的原套餐节点延迟图（北京时间 01:00 - 02:00，非本站独立测试）',
     image: '/images/tests/node-reports/twilight-node-latency-0100-0200.webp',
-    imageCaption: '暮光加速 · 宽带节点延迟图（北京时间 01:00 - 02:00 · 来自站长提供）',
+    imageCaption: '暮光加速 · 宽带节点延迟图（北京时间 01:00 - 02:00 · 站长提供）',
     speedSummary:
-      '本次节点图仅含客户端延迟，不含带宽吞吐测试，暂无可引用的下载/上传速率。此前外部测评中与其他品牌重合的 60 节点快照仍不采信。',
+      '这张节点图仅含客户端延迟，不含带宽吞吐测试，暂无可引用的下载/上传速率。此前外部测评中与其他品牌重合的 60 节点快照仍不采信。',
     latencySummary:
       '01:00 - 02:00 凌晨低峰：60 节点都有读数（100%），均延 71.8ms，最低 42ms；日本 44.5ms、台湾 61.2ms、香港 70.8ms、新加坡 80.4ms、美国 103.1ms。',
   },
@@ -107,7 +107,7 @@ const TOP9_OVERRIDES: Record<string, Partial<AuditRow>> = {
     badgeText: '站长测试截图',
     badgeNote: '2026-11-10 单次',
     badgeTone: 'neutral',
-    evidenceTitle: '2026-11-10 站长提供的 IPCheck.ing（Cloudflare）新加坡节点测试截图（单次，未经独立核实）',
+    evidenceTitle: '2026-11-10 站长提供的 IPCheck.ing（Cloudflare）新加坡节点测试截图（单次，非本站测试）',
     image: '/images/tests/brands/flyv-singapore-report-2026-11-10.jpg',
     imageCaption: 'FLYV (飞V) · 新加坡节点测试截图（2026-11-10 12:09 · IPCheck.ing / Cloudflare · 站长提供）',
     speedSummary:
@@ -119,7 +119,7 @@ const TOP9_OVERRIDES: Record<string, Partial<AuditRow>> = {
     badgeText: '站长测试截图',
     badgeNote: '2026-11-10 单次',
     badgeTone: 'neutral',
-    evidenceTitle: '2026-11-10 站长提供的 IPCheck.ing（Cloudflare）香港节点测试截图（单次，未经独立核实）',
+    evidenceTitle: '2026-11-10 站长提供的 IPCheck.ing（Cloudflare）香港节点测试截图（单次，非本站测试）',
     image: '/images/tests/brands/wavenet-hongkong-report-2026-11-10.jpg',
     imageCaption: '浪网 WaveNet · 香港节点测试截图（2026-11-10 13:31 · IPCheck.ing / Cloudflare · 站长提供）',
     speedSummary:
@@ -131,7 +131,7 @@ const TOP9_OVERRIDES: Record<string, Partial<AuditRow>> = {
     badgeText: '站长测试截图',
     badgeNote: '2026-11-10 单次',
     badgeTone: 'neutral',
-    evidenceTitle: '2026-11-10 站长提供的 IPCheck.ing 与隐形人客户端 60 节点测试截图（单次，未经独立核实）',
+    evidenceTitle: '2026-11-10 站长提供的 IPCheck.ing 与隐形人客户端 60 节点测试截图（单次，非本站测试）',
     image: '/images/tests/brands/invisible-hongkong-report-2026-11-10.jpg',
     imageCaption: '隐形人 · 香港03节点测速与60节点延迟截图（2026-11-10 11:43 · 客户端 V3.0.0 · 站长提供）',
     speedSummary:
@@ -145,9 +145,9 @@ const TOP9_OVERRIDES: Record<string, Partial<AuditRow>> = {
     badgeTone: 'neutral',
     evidenceTitle: '站长提供的原套餐节点延迟图（北京时间 14:00 - 15:00，非本站独立测试）',
     image: '/images/tests/node-reports/laddercloud-node-latency-1400-1500.webp',
-    imageCaption: '梯子云 · 宽带节点延迟图（北京时间 14:00 - 15:00 · 来自站长提供）',
+    imageCaption: '梯子云 · 宽带节点延迟图（北京时间 14:00 - 15:00 · 站长提供）',
     speedSummary:
-      '本次节点图仅含客户端延迟，不含带宽吞吐测试，暂无可引用的下载/上传速率。此前外部测评中与其他品牌重合的 60 节点快照仍不采信。',
+      '这张节点图仅含客户端延迟，不含带宽吞吐测试，暂无可引用的下载/上传速率。此前外部测评中与其他品牌重合的 60 节点快照仍不采信。',
     latencySummary:
       '14:00 - 15:00 下午平稳期：49 个可识别节点响应 48（98.0%），均延 81.8ms；台湾 60.1ms、新加坡 78.9ms、香港 84.8ms（香港04/20 超 200ms）、美国 100.0ms，日本单节点超时。',
   },
@@ -183,7 +183,8 @@ const auditRows: AuditRow[] = [
             headline: nu.headline,
             href: `${b.url}#node-latency-report`,
             image: nu.image!,
-            caption: `${displayBrand} · 宽带节点延迟图（北京时间 ${nu.slot} · 来自站长提供）`,
+            caption: `${displayBrand} · 宽带节点延迟图（北京时间 ${nu.slot} · 站长提供）`,
+            dated: Boolean(nu.testDate),
           }
         : undefined,
       rankLabel: `#${String(idx + 1).padStart(2, '0')}`,
@@ -228,6 +229,7 @@ const nodeReports = nodeTests.reports.map((r) => ({
 const readyNodeReports = nodeReports.filter((r) => r.status === 'ready').length;
 
 const withValidEvidenceCount = auditRows.filter((r) => r.badgeTone !== 'warn').length;
+const noEvidenceNames = auditRows.filter((r) => r.badgeTone === 'warn').map((r) => r.brandName).join('、');
 // 已有站长节点图的品牌不再计入“仅有重合快照、无有效证据”
 const brandsWithNodeChart = new Set(
   nodeTests.reports.filter((r) => r.status === 'ready').map((r) => r.brandId)
@@ -255,7 +257,7 @@ const overlapSuspectedCount = airports.filter(
   <section class="gazette-card" id="node-timeslots" style="border-top:3px solid var(--primary);">
     <div class="gazette-section-header">
       <div>
-        <span class="gazette-section-header__kicker">宽带节点延迟图 · 7 个时段整理（来自站长提供）</span>
+        <span class="gazette-section-header__kicker">宽带节点延迟图 · 7 个时段整理（站长提供）</span>
         <h2>7 大时段机场节点延迟总览与参考人群</h2>
       </div>
       <div style="font-size: 13px; color: var(--text-muted);">
@@ -263,7 +265,7 @@ const overlapSuspectedCount = airports.filter(
       </div>
     </div>
     <p class="gazette-meta">
-      测试定位：{nodeTests.location}。同一品牌只对应一个测试时段，不同时段之间的网络负载不同，<strong>不同品牌的数值不能直接横向排名</strong>。灵动云与 FLYV 两张图的各地区节点数相同，各地区平均延迟相差都不超过 2 ms，两者是否使用同一批节点，本站没有核实。两张图的新加坡节点平均约 11 ms，低于从中国大陆到新加坡的理论最短往返时间（约 20 ms），可能与测试地点或客户端的计算方式有关，不要当作自己网络的预期。{nodeTests.notice}
+      测试定位：{nodeTests.location}。同一品牌只对应一个测试时段，不同时段之间的网络负载不同，<strong>不同品牌的数值不能直接横向排名</strong>。灵动云与 FLYV 两张图的各地区节点数相同，各地区平均延迟相差都不超过 2 ms，两者是否使用同一批节点，图上看不出来。两张图的新加坡节点平均约 11 ms，低于从中国大陆到新加坡的理论最短往返时间（约 20 ms），可能与测试地点或客户端的计算方式有关，不要当作自己网络的预期。{nodeTests.notice}
     </p>
 
     <ol class="nt-grid">
@@ -292,7 +294,7 @@ const overlapSuspectedCount = airports.filter(
                 <span>点击放大</span>
               </button>
             ) : (
-              <span class="nt-pending">待补原图</span>
+              <span class="nt-pending">没有节点图</span>
             )}
           </div>
           <a href={r.status === 'ready' ? `${r.url}#node-latency-report` : r.url} class="nt-more">
@@ -326,7 +328,7 @@ const overlapSuspectedCount = airports.filter(
     <div class="gazette-section-header">
       <div>
         <span class="gazette-section-header__kicker">测试记录台账 · 重点品牌与测试图</span>
-        <h2>重点品牌历史测速记录表（{auditRows.length} 家）</h2>
+        <h2>重点品牌历史测速记录表（{withValidEvidenceCount} 家有记录{noEvidenceNames && `，另列暂无记录的${noEvidenceNames}`}）</h2>
       </div>
       <div style="font-size: 13px; color: var(--text-muted);">
         编号与品牌档案一致 · 点击测试图可放大
@@ -381,8 +383,8 @@ const overlapSuspectedCount = airports.filter(
                 {row.latencySummary}
                 {row.update && (
                   <div class="ra-update">
-                    <span class="ra-update__tag">测速更新资讯 · {nodeTests.archivedAt}</span>
-                    北京时间 {row.update.slot} 节点图：{row.update.headline}。
+                    <span class="ra-update__tag">测速更新资讯 · {nodeTests.archivedAt} 收录</span>
+                    北京时间 {row.update.slot} 的节点图{!row.update.dated && '（图上没有测试日期）'}：{row.update.headline}。
                     <button
                       type="button"
                       class="ra-update__btn"
@@ -399,7 +401,7 @@ const overlapSuspectedCount = airports.filter(
       </table>
     </div>
     <p class="gazette-meta" style="margin-bottom: 0;">
-      * 说明：测试图由站长提供或取自第三方公开记录，其中不少是整理后的汇总图，不是测试工具的原始界面，测试环境未经独立核实。单次测试只代表对应时段、宽带与测速服务器的结果，不代表全天候或长期稳定性。
+      * 说明：测试图由站长提供或取自第三方公开记录，其中不少是整理后的汇总图，不是测试工具的原始界面，这些测试也不是本站做的。单次测试只代表对应时段、宽带与测速服务器的结果，不代表全天候或长期稳定性。
     </p>
   </section>
 
@@ -838,6 +840,8 @@ const overlapSuspectedCount = airports.filter(
     const imgEl = document.getElementById('ra-lightbox-img');
     const capEl = document.getElementById('ra-lightbox-caption');
     if (!modal || !imgEl || !capEl) return;
+    const closeBtn = modal.querySelector('button[data-lightbox-close]');
+    let lastTrigger = null;
 
     document.querySelectorAll('[data-lightbox-src]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -845,6 +849,8 @@ const overlapSuspectedCount = airports.filter(
         capEl.textContent = btn.getAttribute('data-lightbox-caption') || '';
         modal.hidden = false;
         document.body.style.overflow = 'hidden';
+        lastTrigger = btn;
+        closeBtn.focus();
       });
     });
 
@@ -852,6 +858,7 @@ const overlapSuspectedCount = airports.filter(
       modal.hidden = true;
       imgEl.removeAttribute('src');
       document.body.style.overflow = '';
+      if (lastTrigger) lastTrigger.focus({ preventScroll: true });
     }
 
     modal.querySelectorAll('[data-lightbox-close]').forEach((el) => {
@@ -859,7 +866,13 @@ const overlapSuspectedCount = airports.filter(
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.hidden) closeModal();
+      if (modal.hidden) return;
+      if (e.key === 'Escape') closeModal();
+      // 窗口里只有“关闭”一个按钮，Tab 键停在它上面，不会跑到遮罩后面的页面
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        closeBtn.focus();
+      }
     });
   })();
 </script>

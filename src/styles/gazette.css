@@ -735,6 +735,37 @@ img {
   background-color: #FAF9F6;
 }
 
+/* 按钮、日期、额度等短内容不拆行；放不下时在表格框内左右滑动（与对比页、关于页的表格相同） */
+.gazette-table .gazette-btn,
+.gazette-table .col-short {
+  white-space: nowrap;
+}
+
+.gazette-table .gazette-btn {
+  text-align: center;
+}
+
+/* 品牌名按词换行，不会一字一行 */
+.gazette-table .col-name {
+  min-width: 104px;
+  word-break: keep-all;
+}
+
+.gazette-table--wide {
+  min-width: 680px;
+  font-size: 14px;
+}
+
+.gazette-table--wide th,
+.gazette-table--wide td {
+  padding: 10px;
+}
+
+/* 网址名、英文名不从中间断开 */
+.gazette-table--wide td {
+  word-break: normal;
+}
+
 /* Grids for Cards */
 .gazette-grid-2 {
   display: grid;
@@ -1296,6 +1327,37 @@ img {
   .gazette-table th,
   .gazette-table td {
     padding: 9px 10px;
+  }
+
+  /* 网址名、英文名不从中间断开，栏宽至少放得下最长的词 */
+  .gazette-table td {
+    word-break: normal;
+  }
+
+  /* 左右滑动时品牌栏留在左边，看得出每一行是哪一家 */
+  .gazette-table .col-name {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background-color: var(--surface);
+    box-shadow: inset -1px 0 0 #C9C2B2, 4px 0 6px -4px rgba(0, 0, 0, 0.18);
+  }
+
+  .gazette-table th.col-name {
+    background-color: var(--soft-bg);
+  }
+
+  /* 宽表格里文字最长的栏加宽，免得把整行撑得很高 */
+  .gazette-table--wide .col-long {
+    min-width: 280px;
+  }
+
+  /* 文章和品牌页里的文字表格：每栏至少放得下五个字 */
+  .gazette-prose th,
+  .gazette-prose td,
+  .brand-md-table th,
+  .brand-md-table td {
+    min-width: 6.5em;
   }
 
   .gazette-prose {

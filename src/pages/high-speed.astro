@@ -2,10 +2,13 @@
 import GazetteLayout from '../layouts/GazetteLayout.astro';
 import AffiliateLink from '../components/AffiliateLink.astro';
 import airports from '../data/airports.json';
+import { lineOthersNote } from '../lib/archive';
 
-const lineBrands = airports.filter(
-  (b) => b.lineInfo.summary.includes('IEPL') || b.lineInfo.summary.includes('IPLC') || b.lineInfo.summary.includes('专线')
-);
+// 表格按原始档案（光速云按套餐页截图）收录；档案没有写 IEPL 或 IPLC、用来源说法补上的，列在表格下面
+const lineBrands = airports.filter((b) => !b.lineInfo.fromSources && /IEPL|IPLC|专线/.test(b.lineInfo.summary));
+const sourceLines = airports.filter((b) => b.lineInfo.fromSources);
+const otherLines = airports.filter((b) => !lineBrands.includes(b) && !sourceLines.includes(b));
+const withOthers = (b: (typeof airports)[number]) => [b.lineInfo.summary, lineOthersNote(b.lineInfo)].filter(Boolean).join('；');
 ---
 
 <GazetteLayout
@@ -26,15 +29,18 @@ const lineBrands = airports.filter(
   <section class="gazette-card">
     <div class="gazette-section-header">
       <div>
-        <span class="gazette-section-header__kicker">资料含专线/IEPL/IPLC描述 · 共 {lineBrands.length} 家</span>
+        <span class="gazette-section-header__kicker">档案含专线/IEPL/IPLC描述 · 共 {lineBrands.length} 家</span>
         <h2>专线与传输架构资料整理表</h2>
       </div>
     </div>
+    <p class="gazette-meta">
+      下表按档案的线路摘要收录，“来源另写”是核对时有来源写到、档案没有写的线路名称。其余 {airports.length - lineBrands.length} 家的原始档案没有写 IEPL 或 IPLC，核对时看到的来源说法列在表格下面。
+    </p>
     <div class="gazette-table-wrap">
-      <table class="gazette-table">
+      <table class="gazette-table gazette-table--wide">
         <thead>
           <tr>
-            <th>品牌</th>
+            <th class="col-name">品牌</th>
             <th>线路资料转述</th>
             <th>协议线索</th>
             <th>历史测速证据状态</th>
@@ -44,8 +50,8 @@ const lineBrands = airports.filter(
         <tbody>
           {lineBrands.map((b) => (
             <tr>
-              <td><strong><a href={b.url}>{b.brandName}</a></strong></td>
-              <td>{b.lineInfo.summary}</td>
+              <td class="col-name"><strong><a href={b.url}>{b.brandName}</a></strong></td>
+              <td>{withOthers(b)}</td>
               <td>{b.protoInfo.summary}</td>
               <td>{b.testInfo.evidenceLevel}</td>
               <td>
@@ -59,5 +65,18 @@ const lineBrands = airports.filter(
         </tbody>
       </table>
     </div>
+
+    <h3 style="margin-top:20px;">原始档案没有写 IEPL 或 IPLC 的 {airports.length - lineBrands.length} 家</h3>
+    <p class="gazette-meta">
+      线路是核对时看到的来源说法，不代表服务商确认；各来源分别怎么写，见品牌页的“资料核对记录”。
+    </p>
+    <ul>
+      {sourceLines.map((b) => (
+        <li><a href={b.url}>{b.brandName}</a>：{b.lineInfo.summary}</li>
+      ))}
+      {otherLines.map((b) => (
+        <li><a href={b.url}>{b.brandName}</a>：档案写 BGP 和专线，没有写明专线类型{lineOthersNote(b.lineInfo) && `；${lineOthersNote(b.lineInfo)}`}</li>
+      ))}
+    </ul>
   </section>
 </GazetteLayout>

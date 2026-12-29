@@ -1,15 +1,25 @@
+import evaluation from '../data/evaluation.json';
+
+// “2026-12-26 至 29 日”；跨月时两头都写完整日期，只有一天时只写那一天
+const dateRange = (from: string, to: string) =>
+  from === to ? from : `${from} 至 ${from.slice(0, 7) === to.slice(0, 7) ? `${Number(to.slice(8))} 日` : to}`;
+
 export const SITE = {
   name: '机场推荐',
   fullTitle: '机场推荐 2027 · 经典推荐报刊旗舰',
   themeName: 'Classic Recommendation Gazette PRO',
   domain: 'https://jichangtz.blog',
   year: '2027',
-  edition: '2027 年度档案版 · 第 01 卷 · 资料基准 2026-11-28',
+  edition: `2027 年度档案版 · 第 01 卷 · 最近核对 ${evaluation.verifiedAt}`,
   // 手机页首只显示两行，推广披露要放在最前面，整句不超过 40 个字
   announcement: '品牌入口均为推广链接，可能产生佣金；套餐报价为历史整理，以服务商当期结算为准。',
   email: 'wongkelvin1995@gmail.com',
   updatedAt: '2026-11-30',
+  // 原始档案的整理日期；最近一次核对或更正的日期取自 content/data/verification.json
   archiveDate: '2026-11-28',
+  checkedAt: evaluation.verifiedAt,
+  // 写“491 条都对照过”的句子用这个：34 家一起核对的那一天，到那次核对补查完的那一天（台账的 date 和 dateTo）。以后只重新核对某一家时不变
+  checkDates: dateRange(evaluation.fullCheckAt, evaluation.fullCheckTo),
   indexNowKey: '7b4e9a2c8d1f4e6a9b3c5d7e8f0a1b2c',
 };
 

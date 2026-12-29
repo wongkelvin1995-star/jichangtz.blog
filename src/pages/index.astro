@@ -4,11 +4,15 @@ import CompareTable from '../components/CompareTable.astro';
 import airports from '../data/airports.json';
 import evaluation from '../data/evaluation.json';
 import { getAllArticles, getLatestArticles } from '../lib/articles';
-import { canonicalUrl } from '../lib/site';
+import { canonicalUrl, SITE } from '../lib/site';
+import { ARCHIVE_ONLY, archiveOnlyPlans, archivePlans, lineOthersNote, namedSitesNote, planPageNames } from '../lib/archive';
 
 const articles = getAllArticles();
 const latestArticles = getLatestArticles(2);
 const overallTop = evaluation.rankings.overall;
+const planTotal = airports.flatMap(archivePlans).length;
+// 各品牌页现在列出的条数。报价按套餐页截图更正过的品牌，条数和原始档案不同
+const listedTotal = airports.reduce((sum, b) => sum + b.plans.length, 0);
 
 // 首页 FAQ：正文全部直接输出在 HTML 中，FAQPage 结构化数据只引用这些可见问答
 const homeFaqs: Array<{ id: string; group: string; q: string; a: string; link?: { href: string; label: string } }> = [
@@ -32,7 +36,7 @@ const homeFaqs: Array<{ id: string; group: string; q: string; a: string; link?: 
   {
     id: 'faq-price-realtime', group: '价格与付款',
     q: '网站上的机场价格和优惠码是实时价格吗？',
-    a: '不是。全站 491 条套餐报价均为根据 2026 年 10–11 月第三方公开资料整理的历史参考价，优惠码也都没有在结算页试用过。不同来源价格不一致时，本站保留各自记录并标注“待核实”，不把其中任何一个当作当期价格。下单前请以服务商当期结算页显示金额为准。',
+    a: `不是。全站 ${planTotal} 条套餐报价都是根据 2026 年 10–11 月的公开资料整理的历史参考价，${SITE.checkDates}与公开来源逐条对照过，但没有登录结算页，也没有试用优惠码。${planPageNames && `${planPageNames}的价格按站长提供的套餐页截图更正，日期见品牌页；更正后各品牌页合计列出 ${listedTotal} 条。`}来源价格不一致时，本站保留各自记录，把不同的数字写在备注里，不把其中任何一个当作当期价格。下单前请以服务商当期结算页显示金额为准。`,
   },
   {
     id: 'faq-monthly-or-yearly', group: '价格与付款',
@@ -70,13 +74,13 @@ const homeFaqs: Array<{ id: string; group: string; q: string; a: string; link?: 
   {
     id: 'faq-speedtest-source', group: '线路与测速',
     q: '本站的测速图和节点数据来自哪里？',
-    a: '本站按来源分级标注：A 品牌方提供资料、B 官方公开页面、C 第三方公开历史记录、D 站长提供的测试截图、E 本站独立测试、F 尚未核实。目前收录的节点延迟图属于 D 级（站长提供的测试截图），每张图都标注时段与收录日期，多数没有原始测试日期。本站目前没有 E 级独立测试，品牌方提供的资料也不等于独立核验。',
+    a: '本站按来源分级标注：A 品牌方提供资料、B 官方公开页面、C 第三方公开历史记录、D 站长提供的截图（测试图、套餐页）、E 本站独立测试、F 仅见原始档案。目前收录的节点延迟图属于 D 级，每张图都标注时段与收录日期，多数没有原始测试日期。本站目前没有 E 级独立测试，品牌方提供的资料也不等于独立核验。',
     link: { href: '/reviews/#node-timeslots', label: '查看节点延迟总览' },
   },
   {
     id: 'faq-verified-label', group: '线路与测速',
     q: '品牌卡片上的“已核实”是什么意思？',
-    a: '“已核实”是对该档案的审核标记：02–09 号由站长给出，灵动云由其档案委托方（该品牌客服）指定。它表示档案经过确认整理，不代表其中的价格、线路或测速数据经过本站复测。各项事实仍以资料日期与来源等级为准。',
+    a: `“档案已核实”表示该档案的每条报价都与公开来源逐条对照过，日期见各品牌页${planPageNames && `（${planPageNames}的报价取自站长提供的套餐页截图，对照的是截图）`}。品牌页的套餐表里，公开来源有价格、周期和流量都相同的记录才标“已核实”，后半段写这一档要留意什么${archiveOnlyPlans.length > 0 ? `；没有找到相同记录的标“${ARCHIVE_ONLY}”，全站有 ${archiveOnlyPlans.length} 条` : ''}。核对的只是报价，不包括另附的节点图和测速图。核对时没有登录结算页，也没有测速，来源之间还可能互相转抄，所以它不等于服务商确认，也不等于本站复测。`,
     link: { href: '/editorial-policy/', label: '阅读编辑原则' },
   },
   {
@@ -94,7 +98,7 @@ const homeFaqs: Array<{ id: string; group: string; q: string; a: string; link?: 
   {
     id: 'faq-update-dates', group: '风险与披露',
     q: '机场资料多久更新一次？如何知道数据日期？',
-    a: '本站分开记录多种日期：全站资料基准日（2026-11-28 档案归档）、每个品牌档案的更新日期、每次测试图的测试或收录日期，以及每篇文章的发布与修改日期。只有内容实际变动时才更新日期，主要改动记录在更新日志中。',
+    a: `没有固定周期：拿到新的价格、测试图或更正资料，才修订对应的页面。本站分开记录多种日期：原始资料的整理日期（${SITE.archiveDate}）、品牌档案的更新日期（该品牌最近一次核对或更正报价的日期，全站最近一次是 ${SITE.checkedAt}）、每次测试图的测试或收录日期，以及每篇文章的发布与修改日期。只有内容实际变动或重新核对过才更新日期，主要改动记录在更新日志中。`,
     link: { href: '/updates/', label: '查看更新日志' },
   },
 ];
@@ -128,9 +132,10 @@ const homeListSchema = {
 
 // 模块 10：九大核心推荐机场综合评估（编辑推荐顺序）
 // reason / evidence / weakness / fit：推荐理由、证据等级（A–F 来源分级）、主要不足、适用需求
+// extra：审核标记后面的附注；标记本身取自 airports.json，不在这里手写
 const CORE9: Array<{
   rank: string; name: string; url: string; plan: string; line: string;
-  service: string; client: string; status: string; tone: 'verified' | 'evidence' | 'neutral';
+  service: string; client: string; extra: string;
   reason: string; evidence: string; weakness: string; fit: string;
 }> = [
   {
@@ -138,14 +143,13 @@ const CORE9: Array<{
     name: '灵动云',
     url: '/brands/lingdongyun/',
     plan: '月付¥20/100GB起，四档主力套餐各有六种付款周期；年付穿云¥99（折月¥8.25），另有不限时总量包。',
-    line: 'IEPL / IPLC / BGP（未独立验证）',
+    line: 'IEPL / IPLC / BGP（资料转述）',
     service: '提供在线客服；退款条款存在口径差异，购买前请确认。',
     client: '官方 Win/Mac/Android 客户端；Clash 请咨询官方客服。',
-    status: '已核实 · 含60节点档案',
-    tone: 'verified',
+    extra: '另附60节点档案',
     reason: '档案资料较多：29 条周期与容量报价，含月付到三年付与一次性容量包，并有分开记录的多份节点与测速资料。',
     evidence: 'A 品牌方提供资料 · C 第三方历史记录（2026-10-21 面板截图 57 节点）· D 站长提供的测试截图（2026-11-29 60 节点，20:00–21:00 时段由站长后来补充）',
-    weakness: '穿云年付 70GB 存在“每月刷新”与“全年总量”两种口径（待核实）；Clash 订阅需咨询官方客服；站长 2026-11-10 日本节点截图上传仅 2.17 Mbps、抖动 121.6 ms；缺少多运营商连续晚高峰测试。',
+    weakness: '穿云年付 70GB 有两种写法，多数来源写每月刷新，也有来源写全年总量；Clash 订阅需咨询官方客服；站长 2026-11-10 日本节点截图上传仅 2.17 Mbps、抖动 121.6 ms；缺少多运营商连续晚高峰测试。',
     fit: '需要清楚容量阶梯、习惯官方客户端的轻中度到重度用户',
   },
   {
@@ -153,29 +157,27 @@ const CORE9: Array<{
     name: '暮光加速',
     url: '/brands/twilight/',
     plan: '月付¥20/120GB起至1500GB，提供不限时流量包与年付轻量档。',
-    line: 'BGP（未独立验证）',
-    service: '客服渠道未能核实，请在账户面板查看；未见完整退款协议，建议先月付。',
-    client: '未取得现行客户端清单，安装包与订阅格式以账户后台为准。',
-    status: '已核实 · 含站长节点图',
-    tone: 'verified',
+    line: 'BGP（资料转述）',
+    service: '客服渠道请在账户面板查看；未见完整退款协议，建议先月付。',
+    client: '知路写有 Windows 自研客户端，多个来源写支持通用订阅；没有取得官方的客户端清单，付款前先问客服。',
+    extra: '另附站长节点图',
     reason: '整数价位梯度清晰（120GB–1500GB），并提供不限时流量包备选；2026-12-02 收录 60 节点凌晨时段节点图。',
     evidence: 'C 第三方历史记录（外部 60 节点快照与他牌重合，不采信）· D 站长提供的测试截图（01:00–02:00 低峰时段，测试日期未标注）',
-    weakness: '节点图为凌晨低峰时段，不能外推晚高峰；年付轻量版 70GB 有每月与全年两种刷新说法（待核实）。',
+    weakness: '节点图为凌晨低峰时段，不能外推晚高峰；标准版额度另有 300GB 的写法；年付轻量版 70GB，多数来源写每月刷新，也有来源写全年总量。',
     fit: '月用量 120GB–700GB、需要不限时包备选的用户',
   },
   {
     rank: '03',
     name: '微风网络',
     url: '/brands/breezenet/',
-    plan: '月付¥27/200GB起（10月记录，11月记为¥25），另有¥137年付档与总量包。',
-    line: 'IPLC（未独立验证）',
-    service: '客服渠道未能核实，请在账户面板查看；未见现行退款细则，请谨慎预付。',
-    client: '未取得现行客户端清单，安装包与协议需在账户后台核对。',
-    status: '已核实 · 含第三方快照',
-    tone: 'verified',
-    reason: '入门档即有 200GB，三档月付单价随容量递减（10 月记录约¥0.135 至¥0.106/GB）；第三方资料标注 IPLC。',
+    plan: '月付¥27/200GB起（另记¥25），另有¥137年付档与总量包。',
+    line: 'IPLC（资料转述）',
+    service: '客服渠道请在账户面板查看；未见现行退款细则，请谨慎预付。',
+    client: '说法不一：知路转述公告，暂时关闭订阅链接按钮，要用官方客户端；机场Z、机场观察站写支持通用订阅。付款前先问客服。',
+    extra: '另附第三方快照',
+    reason: '入门档即有 200GB，档位越高单价越低（按¥27 / ¥57 / ¥127 三档计，约¥0.135 至¥0.106/GB）；第三方资料标注 IPLC。',
     evidence: 'C 第三方公开历史记录（单次测速快照，非本站复测）',
-    weakness: '报价仅 6 条，入门价 10 月与 11 月记录不一（待核实）；测速仅一份傍晚快照，缺少晚高峰数据；未取得现行退款条款。',
+    weakness: '报价仅 6 条；月付三档另有来源记¥25（知路、灵猫机场导航）、¥55 和¥125（只有知路）；测速仅一份傍晚快照，缺少晚高峰数据；未取得现行退款条款。',
     fit: '月用量 200GB–500GB、愿意先用月付验证线路的用户',
   },
   {
@@ -183,11 +185,10 @@ const CORE9: Array<{
     name: '飞猫云',
     url: '/brands/flycat/',
     plan: '月付¥25/150GB起四档规整，提供¥84年付学生档（折月¥7）。',
-    line: '未公开原始线路架构',
-    service: '客服渠道未能核实，请在账户面板查看；未确认退款条款，建议月付试用。',
-    client: '第三方资料提及自研客户端及通用订阅，适配以面板帮助为准。',
-    status: '已核实 · 快照 + 节点图',
-    tone: 'verified',
+    line: 'IPLC / IEPL / BGP（来源说法不一）',
+    service: '客服渠道请在账户面板查看；未见退款条款，建议月付试用。',
+    client: '说法不一：多个来源写有自研客户端、也支持通用订阅；jichangtuijian1.com 写 5 月起暂停订阅链接，只能用官方客户端。付款前先问客服。',
+    extra: '另附快照与节点图',
     reason: '月付四档规整（150GB–1000GB），另有年付学生档；兼有第三方快照与站长节点图两类记录。',
     evidence: 'C 第三方历史记录（2026-08-11 62 节点早间快照）· D 站长提供的测试截图（11:00–12:00，19 节点，测试日期未标注）',
     weakness: '两份记录测试类型与时段不同，不可合并解读；历史折扣码未试券。',
@@ -197,14 +198,13 @@ const CORE9: Array<{
     rank: '05',
     name: '大佬云',
     url: '/brands/dalaoyun/',
-    plan: '月付¥25/150GB至¥73/600GB，年付活动包¥96（折月¥8）；另有¥19.99福利版，额度待核实。',
-    line: 'IEPL / IPLC（未独立验证）',
-    service: '客服渠道未能核实，请在账户面板查看；未见完整退款政策，请小额验证。',
-    client: '未取得现行客户端清单，能否导入通用订阅以账户后台为准。',
-    status: '已核实',
-    tone: 'verified',
+    plan: '月付¥25/150GB至¥73/600GB，年付活动包¥96（折月¥8）；另有¥19.99福利版，额度有100GB、120GB两种写法。',
+    line: 'IEPL / IPLC（资料转述）',
+    service: '客服渠道请在账户面板查看；未见完整退款政策，请小额验证。',
+    client: '来源说法不一：有的写只有自家客户端，有的写导入订阅并附 Clash 教程；付款前先问客服。',
+    extra: '',
     reason: '常规月付单价随容量递减，约¥0.167 至¥0.122/GB；资料称周期套餐每 30 天刷新。',
-    evidence: 'C 第三方公开历史记录 · 测速：F 尚未核实（没有可归属的测速记录）',
+    evidence: 'C 第三方公开历史记录 · 暂无测速记录',
     weakness: '无可归属测速证据；高阶档位实际表现需小额验证；未见独立退款承诺。',
     fit: '看重单位流量价格、愿意先小额月付验证的用户',
   },
@@ -213,11 +213,10 @@ const CORE9: Array<{
     name: 'FLYV（飞V）',
     url: '/brands/flyv/',
     plan: '月付¥25/150GB起至1800GB，年付¥99（折月¥8.25）。',
-    line: 'IEPL（未独立验证）',
-    service: '客服渠道未能核实，请在账户面板查看；未见退款条款，下单前需核对。',
-    client: '未取得现行客户端清单，协议与配置以账户面板为准。',
-    status: '已核实 · 站长测速图 + 节点图',
-    tone: 'verified',
+    line: 'IEPL（资料转述）',
+    service: '客服渠道请在账户面板查看；未见退款条款，下单前需核对。',
+    client: '核对的来源里只有“机场实测”写到，步骤是按 Clash 教程导入订阅；没有取得官方的客户端清单，付款前先问客服。',
+    extra: '另附站长测速图与节点图',
     reason: '月付上限达 1800GB，高容量档位梯度明确；2026-12-02 收录 60 节点傍晚时段节点图。',
     evidence: 'C 第三方公开历史记录 · D 站长提供的测试截图（2026-11-10 新加坡测速；17:00–18:00 节点图，测试日期未标注）',
     weakness: '仅有单次时段样本，缺少连续晚高峰数据；大额套餐需先月付验证本地速度。',
@@ -228,26 +227,24 @@ const CORE9: Array<{
     name: '浪网',
     url: '/brands/wavenet/',
     plan: '月付¥30/150GB起，高阶档位达2000GB/月，年付¥119。',
-    line: 'IPLC / BGP（未独立验证）',
-    service: '客服渠道未能核实，请在账户面板查看；未见完整退款协议，建议月付起步。',
-    client: '未取得现行客户端清单，是否提供通用订阅以账户后台为准。',
-    status: '已核实 · 含站长测速图',
-    tone: 'verified',
+    line: 'IPLC / BGP（资料转述）',
+    service: '客服渠道请在账户面板查看；未见完整退款协议，建议月付起步。',
+    client: 'jichangtuijian1.com 写只能用官方客户端，订阅链接导入第三方客户端后连不上；魔法机场写后台推荐 v2rayNG（安卓）和 Nextin（iOS）。付款前先问客服。',
+    extra: '另附站长测速图',
     reason: '常规月付四档从¥30/150GB 到¥200/2000GB；2000GB 档约¥0.100/GB，入门档约¥0.200/GB。',
-    evidence: 'C 第三方公开历史记录 · D 站长提供的测试截图（2026-11-10 香港测速）；22:00–23:00 节点图待补',
-    weakness: '2026-11-10 香港节点截图上传仅 3.47 Mbps、抖动 48.49 ms；各线路流量倍率没有完整公开表；多节点延迟图尚未提供。',
+    evidence: 'C 第三方公开历史记录 · D 站长提供的测试截图（2026-11-10 香港测速）；没有 22:00–23:00 的节点图',
+    weakness: '2026-11-10 香港节点截图上传仅 3.47 Mbps、抖动 48.49 ms；流量倍率没有完整公开的表，jichangtuijian1.com 11 月 11 日在后台看到的 60 个节点都是 1 倍率；没有多节点延迟图。',
     fit: '月用量 1000GB 以上、以大文件下载为主的用户；大量上传或多设备共用须先确认',
   },
   {
     rank: '08',
     name: '隐形人',
     url: '/brands/invisible/',
-    plan: '月付¥24/144GB起至1600GB；年付¥109（折月¥9.08），80GB口径待核实。',
-    line: 'IEPL（未独立验证）',
-    service: '客服渠道未能核实，请在账户面板查看；未见退款条款，建议先月付体验。',
-    client: '站长 2026-11-10 截图可见客户端 V3.0.0；各系统支持情况需在账户后台核对。',
-    status: '已核实 · 站长测速图 + 节点图',
-    tone: 'verified',
+    plan: '月付¥24/144GB起至1600GB；年付¥109（折月¥9.08），80GB，多数来源写每月刷新，也有写全年总量的。',
+    line: 'IEPL（资料转述）',
+    service: '客服渠道请在账户面板查看；未见退款条款，建议先月付体验。',
+    client: '站长 2026-11-10 截图可见客户端 V3.0.0；知路、机场观察站写也支持通用订阅，机场观察站写订阅链接要联系客服领取。',
+    extra: '另附站长测速图与节点图',
     reason: '常规月付 144GB–1600GB 共四档；外部资料列有 VLESS，站长截图可见品牌客户端；2026-12-02 收录早间 60 节点图。',
     evidence: 'C 第三方公开历史记录 · D 站长提供的测试截图（2026-11-10 香港测速；07:00–08:00 节点图，测试日期未标注）',
     weakness: '2026-11-10 香港节点截图延迟 138.45 ms，在线游戏评为“差”；两份站长记录都测于中午以前，缺少晚高峰连续测试；未见独立隐私审计资料。',
@@ -257,18 +254,18 @@ const CORE9: Array<{
     rank: '09',
     name: '梯子云',
     url: '/brands/laddercloud/',
-    plan: '月付¥25/125GB起至1600GB；年付¥89（折月¥7.42），60GB口径待核实。',
-    line: 'IEPL（未独立验证）',
-    service: '客服渠道未能核实，请在账户面板查看；未见完整退款条款，请小额试单。',
-    client: '第三方资料列有自研客户端与通用订阅，详情以账户帮助为准。',
-    status: '已核实 · 含站长节点图',
-    tone: 'verified',
+    plan: '月付¥25/125GB起至1600GB；年付¥89（折月¥7.42），60GB，多数来源写每月刷新，也有写全年总量的。',
+    line: 'IEPL（资料转述）',
+    service: '客服渠道请在账户面板查看；未见完整退款条款，请小额试单。',
+    client: '知路、机场观察站写有自研客户端，也支持通用订阅；详情以账户帮助为准。',
+    extra: '另附站长节点图',
     reason: '年付档全年¥89，月付最高 1600GB（¥190）；2026-12-02 收录下午时段 49 节点图。',
     evidence: 'C 第三方历史记录（外部 60 节点快照与他牌重合，不采信）· D 站长提供的测试截图（14:00–15:00，测试日期未标注）',
     weakness: '节点图为下午办公时段，不代表晚高峰；客户端兼容范围需在账户帮助中确认。',
     fit: '需要中大容量月度额度、会先确认客户端支持的用户',
   },
 ];
+const core9Text = CORE9.map((row) => Object.values(row).join(' ')).join(' ');
 
 ---
 
@@ -288,7 +285,7 @@ const CORE9: Array<{
           <strong>34 家机场品牌档案、2027 机场推荐排行榜、机场品牌比较与选购方法，一页找到入口。</strong>
         </p>
         <p>
-          本站整理 34 家中文常见机场品牌的独立档案与 491 条历史套餐报价，按价格透明度、付款周期、线路节点资料、测速证据与退款风险逐家说明，并给出 2027 机场推荐的编辑推荐顺序。所有价格都注明资料日期，历史数据不代表当前结算价；不虚构测速、不伪造好评。第一次选购可以先读机场推荐指南，再用横向比较表缩小范围。
+          本站整理 34 家中文常见机场品牌的独立档案与 {planTotal} 条历史套餐报价，按价格透明度、付款周期、线路节点资料、测速证据与退款风险逐家说明，并给出 2027 机场推荐的编辑推荐顺序。所有价格都注明资料日期，历史数据不代表当前结算价；不虚构测速、不伪造好评。第一次选购可以先读机场推荐指南，再用横向比较表缩小范围。
         </p>
         <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;">
           <a href="/ranking/" class="gazette-btn">查看 2027 年度排行榜</a>
@@ -336,7 +333,7 @@ const CORE9: Array<{
         <div>
           <span class="gazette-badge gazette-badge--primary">入口 02</span>
           <div class="gazette-portal-card__title" style="margin-top:8px;">稳定推荐</div>
-          <p class="gazette-portal-card__desc" style="margin-bottom:0;">逐家核对前 9 家的历史延迟、测速报告与证据缺口。</p>
+          <p class="gazette-portal-card__desc" style="margin-bottom:0;">逐家列出前 9 家的历史延迟记录、测速截图与证据缺口。</p>
         </div>
         <span class="gazette-meta">进入稳定推荐 →</span>
       </a>
@@ -363,18 +360,22 @@ const CORE9: Array<{
   <section class="gazette-card" id="annual-ranking" aria-labelledby="annual-ranking-h2">
     <div class="gazette-section-header">
       <div>
-        <span class="gazette-section-header__kicker">模块 05 · 编辑推荐顺序 · 档案基准 2026-11-28</span>
+        <span class="gazette-section-header__kicker">模块 05 · 编辑推荐顺序 · 最近核对 {SITE.checkedAt}</span>
         <h2 id="annual-ranking-h2">2027 机场推荐排行榜：九家重点推荐品牌</h2>
       </div>
       <a href="/ranking/" class="gazette-section-header__more">完整 34 席综合榜与专项榜 →</a>
     </div>
     <div class="gazette-disclosure-bar">
       <p style="margin-bottom:6px;"><strong>这是编辑推荐顺序，不是实时性能排名。</strong>顺序沿用资料库目录编号，第 02–18 位在原始档案中注明由资料委托方指定。七维评估（价格透明度 15% / 套餐灵活性 15% / 线路节点资料 20% / 稳定性测试证据 20% / 客户端兼容 10% / 客服条款 10% / 资料更新与风险透明度 10%）用来核查和说明档案，不换算成总分。各品牌注册入口均为推广链接，详见<a href="/disclosure/">商业推广披露</a>。</p>
-      <p style="margin-bottom:0;"><strong>证据等级：</strong>A 品牌方提供资料 · B 官方公开页面 · C 第三方公开历史记录 · D 站长提供的测试截图 · E 本站独立测试 · F 尚未核实。品牌方提供 ≠ 独立核验；价格均为历史参考价。</p>
+      <p style="margin-bottom:0;"><strong>证据等级：</strong>A 品牌方提供资料 · B 官方公开页面 · C 第三方公开历史记录 · D 站长提供的截图（测试图、套餐页） · E 本站独立测试 · F 仅见原始档案。品牌方提供 ≠ 独立核验；价格均为历史参考价。{namedSitesNote(core9Text, '卡片里写到的')}</p>
     </div>
     <ol class="core9-list">
       {CORE9.map((row) => {
         const [lineMain, lineNote] = row.line.split('（');
+        const brand = airports.find((b) => b.url === row.url)!;
+        const reviewStatus = brand.reviewStatus;
+        // “资料转述；来源另写 IEPL、IPLC”
+        const lineRemark = [lineNote?.replace(/）$/, ''), lineOthersNote(brand.lineInfo)].filter(Boolean).join('；');
         return (
           <li class="core9">
             <div class="core9__head">
@@ -382,9 +383,9 @@ const CORE9: Array<{
               <h3 class="core9__title"><a href={row.url} class="core9__name">{row.name}</a></h3>
               <span class="core9__lines">
                 {lineMain.split('/').map((t) => <span class="core9__tag">{t.trim()}</span>)}
-                {lineNote && <span class="core9__line-note">（{lineNote}</span>}
+                {lineRemark && <span class="core9__line-note">（{lineRemark}）</span>}
               </span>
-              <span class={`core9__status core9__status--${row.tone}`}>{row.status}</span>
+              <span class={`core9__status core9__status--${reviewStatus === '已核实' ? 'verified' : 'neutral'}`}>{[reviewStatus, row.extra].filter(Boolean).join(' · ')}</span>
             </div>
             <dl class="core9__grid">
               <div class="core9__cell core9__cell--plan">
@@ -475,20 +476,20 @@ const CORE9: Array<{
         <div>
           <h3><a href="/stable/">2. 稳定性需求推荐</a></h3>
           <p class="gazette-meta">优先考察保留可归属历史延迟、满载抖动或晚间快照的品牌。</p>
-          <p style="font-size:14px; margin-bottom:0;">代表档案：<a href="/brands/lingdongyun/">灵动云</a>（四地区满载延迟记录）、<a href="/brands/guangnianti/">光年梯</a>（白天与晚高峰共16条历史测速记录，未复测）、<a href="/brands/u1s1/">U1S1</a>（晚间香港RTT快照）。</p>
+          <p style="font-size:14px; margin-bottom:0;">代表档案：<a href="/brands/lingdongyun/">灵动云</a>（四地区满载延迟记录）、<a href="/brands/guangnianti/">光年梯</a>（资料提到白天与晚高峰共 16 条测速记录，档案没有收录具体数值）、<a href="/brands/u1s1/">U1S1</a>（晚间香港RTT快照）。</p>
         </div>
       </div>
       <div class="gazette-brand-box">
         <div>
           <h3><a href="/value/">3. 性价比需求推荐</a></h3>
           <p class="gazette-meta">核算“实付 ÷ 周期可用 GB”，警惕未用完流量拉高实际单价。</p>
-          <p style="font-size:14px; margin-bottom:0;">代表档案：<a href="/brands/jilianyun/">极连云</a>（低至¥0.122/GB）、<a href="/brands/lingdongyun/">灵动云</a>（年付折后梯度清晰）、<a href="/brands/shenxingyun/">神行云</a>（¥72 月付档：10 月记录约¥0.108/GB，11 月约¥0.138/GB）。</p>
+          <p style="font-size:14px; margin-bottom:0;">代表档案：<a href="/brands/jilianyun/">极连云</a>（500GB、1000GB 月付档约¥0.122/GB）、<a href="/brands/lingdongyun/">灵动云</a>（年付折后梯度清晰）、<a href="/brands/shenxingyun/">神行云</a>（10 月的¥72 月付档写 666GB，约¥0.108/GB；另有来源 11 月 7 日和 12 月 2 日在后台看到的是¥68.88）。</p>
         </div>
       </div>
       <div class="gazette-brand-box">
         <div>
           <h3><a href="/high-traffic/">4. 大流量需求推荐</a></h3>
-          <p class="gazette-meta">面向 700GB–2000GB/月高带宽消耗，下单前核实流量倍率。</p>
+          <p class="gazette-meta">面向每月 700GB–2000GB 的大流量，下单前核实流量倍率。</p>
           <p style="font-size:14px; margin-bottom:0;">代表档案：<a href="/brands/wavenet/">浪网</a>（2000GB档）、<a href="/brands/flyv/">飞V</a>（1800GB档）、<a href="/brands/lingdongyun/">灵动云</a>（1500GB档）。</p>
         </div>
       </div>
@@ -496,7 +497,7 @@ const CORE9: Array<{
         <div>
           <h3><a href="/streaming/">5. 视频观看需求</a></h3>
           <p class="gazette-meta">区分网页可达、账号区域与实际 4K 播放，注意流量消耗速率。</p>
-          <p style="font-size:14px; margin-bottom:0;">代表档案：<a href="/brands/lingdongyun/">灵动云</a>（2026-07-21 有第三方地区识别图，部分出口地区与节点名称不一致）、<a href="/brands/yuzhouyun/">宇宙云</a>（资料称70+节点，无流媒体测试记录）。</p>
+          <p style="font-size:14px; margin-bottom:0;">代表档案：<a href="/brands/lingdongyun/">灵动云</a>（2026-07-21 有第三方地区识别图，部分出口地区与节点名称不一致）、<a href="/brands/yuzhouyun/">宇宙云</a>（月付最高 1500GB；没有流媒体测试记录）。</p>
         </div>
       </div>
       <div class="gazette-brand-box">
@@ -510,14 +511,14 @@ const CORE9: Array<{
         <div>
           <h3><a href="/ai-tools/">7. AI 工具使用需求</a></h3>
           <p class="gazette-meta">ChatGPT / Claude / Gemini 需同时满足出口地区与账号风控条件。</p>
-          <p style="font-size:14px; margin-bottom:0;">代表档案：<a href="/brands/lingdongyun/">灵动云</a>（美日新港节点历史记录）、<a href="/brands/sujie/">速界</a>（AI 功能列为待测项，暂无测试记录）。</p>
+          <p style="font-size:14px; margin-bottom:0;">代表档案：<a href="/brands/lingdongyun/">灵动云</a>（美日新港节点历史记录）、<a href="/brands/sujie/">速界</a>（可先花 ¥15 试一个月，自己测 AI 平台；没有 AI 测试记录）。</p>
         </div>
       </div>
       <div class="gazette-brand-box">
         <div>
           <h3><a href="/articles/long-term-airport-guide/">8. 长期使用需求</a></h3>
           <p class="gazette-meta">重点核查续费规则、退款限制与单月试错后的资金风险控制。</p>
-          <p style="font-size:14px; margin-bottom:0;">代表档案：<a href="/brands/lingdongyun/">灵动云</a>（多周期折扣清晰）、<a href="/brands/xingdaomeng/">星岛梦</a>（提示核查运营时间证据）。</p>
+          <p style="font-size:14px; margin-bottom:0;">代表档案：<a href="/brands/lingdongyun/">灵动云</a>（多周期折扣清晰）、<a href="/brands/xingdaomeng/">星岛梦</a>（上线时间有 2020 年和 2025 年 10 月两种说法，长期付款前先查证）。</p>
         </div>
       </div>
     </div>
@@ -744,11 +745,6 @@ const CORE9: Array<{
     border: 1px solid #B7DFB9;
   }
 
-  .core9__status--evidence {
-    color: var(--primary);
-    background: #FDF5F6;
-    border: 1px solid #E5C5CB;
-  }
 
   .core9__status--neutral {
     color: var(--text-secondary);

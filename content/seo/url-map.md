@@ -92,8 +92,8 @@
 13. `/articles/airport-speed-test-authenticity/` — 机场测速真实性：如何分辨宣传图与实测数据
 14. `/articles/airport-use-cases/` — 游戏、视频与 AI 场景的机场选择标准
 15. `/articles/airport-buying-checklist/` — 机场购买避坑指南：付款前 12 项检查清单
-16. `/articles/airport-data-usage-budget/` — 机场流量为什么不够用？2027 年网络流量消耗与月度预算管理指南（2026-12-26 新增）
-17. `/articles/airport-connection-troubleshooting/` — 机场突然无法连接怎么办？从故障排查到客服沟通的完整处理指南（2026-12-26 新增）
+16. `/articles/airport-data-usage-budget/` — 机场流量为什么不够用？2027 年网络流量消耗与月度预算管理指南（2026-12-29 发布）
+17. `/articles/airport-connection-troubleshooting/` — 机场突然无法连接怎么办？从故障排查到客服沟通的完整处理指南（2026-12-29 发布）
 
 ## 五、不收录页面
 

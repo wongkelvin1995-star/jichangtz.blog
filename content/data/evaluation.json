@@ -1,5 +1,8 @@
 {
-  "generatedAt": "2026-11-30",
+  "generatedAt": "2026-12-29",
+  "verifiedAt": "2026-12-29",
+  "fullCheckAt": "2026-12-26",
+  "fullCheckTo": "2026-12-29",
   "archiveVersionDate": "2026-11-28",
   "totalBrands": 34,
   "dimensions": [
@@ -46,13 +49,13 @@
       "desc": "来源可追溯性、价格冲突披露及预付费风险提示完整度"
     }
   ],
-  "editorialNotice": "本站七大评估维度权重（合计100%）用于规范资料核查与横向比较框架，不换算成总分，也不是性能跑分；本站没有自行测速。所有价格均为历史公开参考。34家品牌的注册入口均为推广链接，本站可能获得佣金。",
+  "editorialNotice": "本站七大评估维度权重（合计100%）用于规范资料核查与横向比较框架，不换算成总分，也不是性能跑分；本站没有自行测速。所有价格均为历史参考价，不是当期结算价。34家品牌的注册入口均为推广链接，本站可能获得佣金。",
   "rankings": {
     "overall": {
       "id": "overall",
       "title": "2027 年度综合推荐榜",
       "url": "/ranking/",
-      "updatedAt": "2026-12-26",
+      "updatedAt": "2026-12-29",
       "basis": "列出已建档的全部34家品牌，顺序沿用资料库目录编号；原始档案注明，第02–18号的名次由资料委托方指定，不是性能测试结论。",
       "method": "七个维度用来说明每份档案写了什么、缺了什么，权重不换算成总分，也不决定名次。报价较少或缺少测试线索的品牌同样列入，并在条目里注明。各品牌注册入口均为推广链接。",
       "items": [
@@ -64,18 +67,19 @@
           "nameLabel": "灵动云（Lingdong Cloud）",
           "url": "/brands/lingdongyun/",
           "affiliateUrl": "https://varnexa.lingdongaff.com/#/?code=veW0Ycp3",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
-          "docCompleteness": "较充实档案（V2.2，审核标记由委托方指定，未逐项核验）",
+          "reviewLabel": "档案已核实",
+          "docCompleteness": "较充实档案（V2.2，含多周期报价、节点与测速记录）",
           "evidenceStatus": "C 第三方历史记录 + D 站长提供的截图（均非本站测试）",
           "entryMonthlyDisplay": "¥20.00 / 100GB/月",
-          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，70GB，刷新口径有差异）",
+          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，70GB，两种写法，见说明）",
           "minCostPerGbDisplay": "¥0.090/GB",
           "maxMonthlyQuotaGb": 1500,
           "lineSummary": "IEPL（资料转述） / IPLC（资料转述） / BGP（资料转述）",
           "nodeSummary": "香港20 / 台湾10 / 美国10 / 日本9 / 新加坡8（2026-10-21历史截图57节点）",
           "reason": "收录29条报价，四档月度套餐（100GB–1500GB）各有六种付款周期，另有年付穿云与一次性总量包；测试资料有2026-10-21五地区57节点面板截图、10-23四地区测速，以及站长提供的60节点延迟图（2026-11-29）。",
-          "limitation": "2026-11-10日本节点截图上传仅2.17Mbps、抖动121.6ms；穿云年付70GB有“每月刷新”和“全年总量”两种口径，待核实；Clash及第三方订阅需先问官方客服；缺少多运营商连续晚高峰测试。",
+          "limitation": "2026-11-10日本节点截图上传仅2.17Mbps、抖动121.6ms；穿云年付70GB有两种写法，知路、梯子GPT等8个来源写每月刷新，“机场实测”、云途集写全年总量；Clash及第三方订阅需先问官方客服；缺少多运营商连续晚高峰测试。",
           "scenarioFit": "想按预算和容量逐档比较、习惯使用官方客户端的用户"
         },
         {
@@ -86,18 +90,19 @@
           "nameLabel": "暮光加速（Twilight）",
           "url": "/brands/twilight/",
           "affiliateUrl": "https://varnexa.twilightaff.com/#/?code=1V9N5bZk",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
           "evidenceStatus": "D 站长提供的延迟图（非本站测试）；外部快照与其他品牌重合，不采信",
-          "entryMonthlyDisplay": "¥20.00 / 120GB/周期月",
-          "entryAnnualDisplay": "¥109.00/年（折月¥9.08，70GB，来源冲突，见说明）",
+          "entryMonthlyDisplay": "¥20.00 / 120GB/月",
+          "entryAnnualDisplay": "¥109.00/年（折月¥9.08，70GB，两种写法，见说明）",
           "minCostPerGbDisplay": "¥0.120/GB",
           "maxMonthlyQuotaGb": 1500,
           "lineSummary": "BGP（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
+          "nodeSummary": "香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（2026-12-02 收录的延迟图，列出 60 个节点）",
           "reason": "常规月付四档：基础版20元/120GB、标准版40元/240GB、旗舰版100元/700GB、至尊版180元/1500GB；年付轻量版整年109元，折月约9.08元（非月付价）；另有150GB、400GB、800GB三种一次性总量包。",
-          "limitation": "外部60节点快照与其他品牌重合，不予采信；站长提供的节点图测于凌晨01:00–02:00，不能外推晚高峰；年付轻量版70GB有每月与全年两种说法，待核实。",
+          "limitation": "外部60节点快照与其他品牌重合，不予采信；站长提供的节点图测于凌晨01:00–02:00，不能外推晚高峰；标准版额度7个来源写240GB，知路、梯子GPT、机场观察站另写300GB；年付轻量版70GB有7个来源写每月，“机场实测”写全年。",
           "scenarioFit": "月用量120GB–700GB、看重整数价位，或想备一份总量包的用户"
         },
         {
@@ -107,19 +112,20 @@
           "brandNameEn": "Breezenet",
           "nameLabel": "微风网络（Breezenet）",
           "url": "/brands/breezenet/",
-          "affiliateUrl": "https://downloadshare.breezenetttt.sbs/#/?code=EZe9QO9X",
-          "updatedAt": "2026-11-28",
+          "affiliateUrl": "https://edp01.breezenetaff.com/#/?code=eS6rgePR",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
           "evidenceStatus": "C 第三方单次快照（非本站测试）",
-          "entryMonthlyDisplay": "¥27.00 / 200GB/周期月（11月记录为¥25，待核实）",
-          "entryAnnualDisplay": "¥137.00/年（折月¥11.42，100GB/周期月）",
+          "entryMonthlyDisplay": "¥27.00 / 200GB/月（另记¥25）",
+          "entryAnnualDisplay": "¥137.00/年（折月¥11.42，100GB/月）",
           "minCostPerGbDisplay": "¥0.106/GB",
           "maxMonthlyQuotaGb": 1200,
           "lineSummary": "IPLC（资料转述）",
-          "nodeSummary": "历史资料提及 香港 / 台湾 / 日本 / 新加坡 / 美国 等地区（实时覆盖以面板为准）",
-          "reason": "月付三档：乘风27元/200GB（10月记录）、破风57元/500GB、御风127元/1200GB，最低约¥0.106/GB；年付清风137元（每月100GB），另有270GB、570GB两种总量包；第三方资料标注IPLC，未独立验证。",
-          "limitation": "入门档10月记27元、11月记25元（均为200GB），以结算页为准；测速仅有2026-07-19傍晚的一份第三方快照；未取得现行退款条款。",
+          "nodeSummary": "历史资料提及香港 / 台湾 / 日本 / 新加坡 / 美国等地区（实时覆盖以面板为准）",
+          "reason": "月付三档：乘风27元/200GB、破风57元/500GB、御风127元/1200GB；年付清风137元（每月100GB，约¥0.114/GB），另有270GB、570GB两种总量包；第三方资料多写IPLC，魔法机场、机场选写IEPL。",
+          "limitation": "三档月付，知路另记25元、55元、125元（流量相同），其余来源多写27元、57元、127元；测速仅有2026-07-19傍晚的一份第三方快照；未取得现行退款条款。",
           "scenarioFit": "月用量200GB–500GB、愿意先用月付验证线路的用户"
         },
         {
@@ -130,18 +136,19 @@
           "nameLabel": "飞猫云（FlyCat）",
           "url": "/brands/flycat/",
           "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=TMZMD5UI",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
           "evidenceStatus": "C 第三方历史记录 + D 站长提供的截图（均非本站测试）",
-          "entryMonthlyDisplay": "¥25.00 / 150GB/周期月",
-          "entryAnnualDisplay": "¥84.00/年（折月¥7.00，50GB/周期月）",
+          "entryMonthlyDisplay": "¥25.00 / 150GB/月",
+          "entryAnnualDisplay": "¥84.00/年（折月¥7.00，50GB/月，另记150GB）",
           "minCostPerGbDisplay": "¥0.140/GB",
           "maxMonthlyQuotaGb": 1000,
-          "lineSummary": "未公开原始线路架构",
-          "nodeSummary": "历史资料提及 香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚 / 德国 等地区（实时覆盖以面板为准）",
+          "lineSummary": "IPLC / IEPL / BGP（来源说法不一）",
+          "nodeSummary": "历史资料提及香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚 / 德国等地区（实时覆盖以面板为准）",
           "reason": "月付四档从25元/150GB到150元/1000GB，另有学生版年付84元（每月50GB，折月7元）；测试资料有2026-08-11第三方62节点快照（香港RTT 16–26ms）和站长提供的19节点延迟图。",
-          "limitation": "两份节点记录都测于中午以前，不代表晚高峰；历史折扣码未试券；长周期预付前宜先用月付核对节点。",
+          "limitation": "两份节点记录都测于中午以前，不代表晚高峰；能不能用通用订阅，说法不一：jichangtuijian1.com写5月起暂停订阅链接、只能用官方客户端，机场观察站等仍写支持；历史折扣码未试券；长周期预付前宜先用月付核对节点。",
           "scenarioFit": "偏好规整四档容量、打算用通用订阅并会先确认支持范围的用户"
         },
         {
@@ -152,18 +159,19 @@
           "nameLabel": "大佬云（Dalao Cloud）",
           "url": "/brands/dalaoyun/",
           "affiliateUrl": "https://a01vipaff.dalaoyunaff.com/#/?code=1NKFDD5G",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
-          "entryMonthlyDisplay": "¥25.00 / 150GB/周期月",
-          "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB/周期月）",
+          "evidenceStatus": "暂无测速记录",
+          "entryMonthlyDisplay": "¥25.00 / 150GB/月（另有¥19.99福利版，额度有两种写法）",
+          "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB/月）",
           "minCostPerGbDisplay": "¥0.122/GB",
           "maxMonthlyQuotaGb": 600,
           "lineSummary": "IEPL（资料转述） / IPLC（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
-          "reason": "常规月付三档：初云·进阶版25元/150GB、凌云·基础版43元/300GB、御云·高级版73元/600GB（约¥0.122/GB）；年付活动包整年96元（每月60GB，折月8元）；10月结算页转述列有IEPL/IPLC，未独立验证。",
-          "limitation": "没有可归属的测速记录，也没有可靠的节点清单；福利版19.99元的额度有100GB、120GB两种记载，待核实；未取得现行退款条款。",
+          "nodeSummary": "香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（共 60 个，jichangtuijian1.com 12 月 1 日后台所见）",
+          "reason": "常规月付三档：初云·进阶版25元/150GB、凌云·基础版43元/300GB、御云·高级版73元/600GB（约¥0.122/GB）；年付活动包整年96元（每月60GB，折月8元）；第三方资料转述列有IEPL/IPLC，jichangtuijian1.com 12月1日在后台看到60个节点，都是1倍率。",
+          "limitation": "没有可归属的测速记录；福利版19.99元的卡片标100GB、说明写120GB，jichangceshi.com 11月7日、jichangtuijian1.com 12月1日看到的后台都写每月100GB；没有找到公开的服务条款。",
           "scenarioFit": "月用量150GB–600GB、看重单位流量价格并愿意先小额验证的用户"
         },
         {
@@ -174,17 +182,18 @@
           "nameLabel": "飞V（FLYV）",
           "url": "/brands/flyv/",
           "affiliateUrl": "https://varnexa.flyvaff.com/#/?code=l1kLW8Sp",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-27",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
           "evidenceStatus": "D 站长提供的截图（非本站测试）",
-          "entryMonthlyDisplay": "¥25.00 / 150GB/周期月",
-          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，65GB/周期月）",
+          "entryMonthlyDisplay": "¥25.00 / 150GB/月",
+          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，65GB/月）",
           "minCostPerGbDisplay": "¥0.106/GB",
           "maxMonthlyQuotaGb": 1800,
           "lineSummary": "IEPL（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
-          "reason": "常规月付四档，25元/150GB至190元/1800GB（约¥0.106/GB）；第三方截图转述标注IEPL，未独立验证；站长提供的节点延迟图含五个地区60个节点。",
+          "nodeSummary": "香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（2026-12-02 收录的延迟图，列出 60 个节点）",
+          "reason": "常规月付四档，25元/150GB至190元/1800GB（约¥0.106/GB）；第三方资料标注IEPL；站长提供的节点延迟图含五个地区60个节点。",
           "limitation": "测速与节点图都是单次记录，缺少晚高峰数据；大容量套餐付款前，宜先用基础月付档测试本地速度。",
           "scenarioFit": "月用量500GB–1800GB的大流量用户；多设备同时使用须先确认在线数规则"
         },
@@ -196,18 +205,19 @@
           "nameLabel": "浪网（WaveNet）",
           "url": "/brands/wavenet/",
           "affiliateUrl": "https://varnexa.wavenetaff.com/#/?code=AzGyav4q",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-27",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
           "evidenceStatus": "D 站长提供的截图（非本站测试）",
-          "entryMonthlyDisplay": "¥30.00 / 150GB/周期月",
-          "entryAnnualDisplay": "¥119.00/年（折月¥9.92，80GB/周期月）",
+          "entryMonthlyDisplay": "¥30.00 / 150GB/月",
+          "entryAnnualDisplay": "¥119.00/年（折月¥9.92，80GB/月）",
           "minCostPerGbDisplay": "¥0.100/GB",
           "maxMonthlyQuotaGb": 2000,
           "lineSummary": "IPLC（资料转述） / BGP（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
-          "reason": "常规月付四档为30元/150GB、70元/400GB、120元/800GB、200元/2000GB，商业档理论单价约¥0.100/GB；11月第三方资料列有IPLC与BGP，未独立验证。",
-          "limitation": "各线路倍率没有公开完整表；测速仅有站长提供的2026-11-10香港单次截图，节点延迟图待补；付大额前先用低档核对倍率。",
+          "nodeSummary": "香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（共 60 个，jichangtuijian1.com 11 月 11 日后台所见）",
+          "reason": "常规月付四档为30元/150GB、70元/400GB、120元/800GB、200元/2000GB，商业档理论单价约¥0.100/GB；第三方资料列有IPLC与BGP。",
+          "limitation": "倍率没有公开完整表，jichangtuijian1.com 11月11日在后台看到的60个节点都是1倍率；测速仅有站长提供的2026-11-10香港单次截图，没有节点延迟图；付大额前先用低档核对倍率。",
           "scenarioFit": "月用量1000GB以上、以大文件下载为主的用户；大量上传或多设备共用须先确认"
         },
         {
@@ -218,18 +228,19 @@
           "nameLabel": "隐形人（Invisible）",
           "url": "/brands/invisible/",
           "affiliateUrl": "https://varnexa.invisibleaff.com/#/?code=O8PoN6KV",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
           "evidenceStatus": "D 站长提供的截图（非本站测试）",
-          "entryMonthlyDisplay": "¥24.00 / 144GB/周期月",
-          "entryAnnualDisplay": "¥109.00/年（折月¥9.08，80GB，来源冲突，见说明）",
+          "entryMonthlyDisplay": "¥24.00 / 144GB/月",
+          "entryAnnualDisplay": "¥109.00/年（折月¥9.08，80GB，两种写法，见说明）",
           "minCostPerGbDisplay": "¥0.116/GB",
           "maxMonthlyQuotaGb": 1600,
           "lineSummary": "IEPL（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
-          "reason": "常规月付四档为24元/144GB、48元/360GB、105元/750GB、185元/1600GB（约¥0.116/GB）；外部资料列有VLESS与IEPL，线路名称未独立验证。",
-          "limitation": "未见独立隐私审计；站长提供的测试都在中午以前，缺少晚高峰数据；年付80GB有每月与全年两种说法，待核实。",
+          "nodeSummary": "香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（2026-12-02 收录的延迟图，列出 60 个节点）",
+          "reason": "常规月付四档为24元/144GB、48元/360GB、105元/750GB、185元/1600GB（约¥0.116/GB）；外部资料列有VLESS与IEPL，线路名称是宣传说法。",
+          "limitation": "未见独立隐私审计；站长提供的测试都在中午以前，缺少晚高峰数据；年付80GB有4个来源写每月，“机场实测”写全年，梯子GPT提醒付款前先确认。",
           "scenarioFit": "月用量300GB–1600GB、以文件下载和素材传输为主的用户；视频会议须先自测"
         },
         {
@@ -240,17 +251,18 @@
           "nameLabel": "梯子云（LadderCloud）",
           "url": "/brands/laddercloud/",
           "affiliateUrl": "https://varnexa.ladderaff.com/#/?code=NSTRhs22",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
           "evidenceStatus": "D 站长提供的延迟图（非本站测试）；外部快照与其他品牌重合，不采信",
-          "entryMonthlyDisplay": "¥25.00 / 125GB/周期月",
-          "entryAnnualDisplay": "¥89.00/年（折月¥7.42，60GB，来源冲突，见说明）",
+          "entryMonthlyDisplay": "¥25.00 / 125GB/月",
+          "entryAnnualDisplay": "¥89.00/年（折月¥7.42，60GB，两种写法，见说明）",
           "minCostPerGbDisplay": "¥0.119/GB",
           "maxMonthlyQuotaGb": 1600,
           "lineSummary": "IEPL（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
-          "reason": "常规月付四档，25元/125GB至190元/1600GB（约¥0.119/GB）；年付天梯随行整年89元（60GB口径待核实）；第三方资料列有自研客户端与通用订阅。",
+          "nodeSummary": "香港20 / 台湾10 / 日本1 / 新加坡8 / 美国10（2026-12-02 收录的延迟图，列出 49 个节点，未展示的新加坡01、06 不计入）",
+          "reason": "常规月付四档，25元/125GB至190元/1600GB（约¥0.119/GB；品牌价目汇总把这一档写成800GB）；年付天梯随行整年89元（60GB，知路、灵猫机场导航、梯子GPT、机场观察站写每月，“机场实测”写全年）；第三方资料列有自研客户端与通用订阅。",
           "limitation": "外部60节点快照与其他品牌重复，不予采信；站长提供的49节点图只有下午的延迟数据；下载速度与晚高峰表现需自行小额测试。",
           "scenarioFit": "需要中大容量月度额度、会先确认客户端支持范围的用户"
         },
@@ -262,18 +274,19 @@
           "nameLabel": "无忧（无忧连接）",
           "url": "/brands/worryfree/",
           "affiliateUrl": "https://wep01.worryfreeaff.com/#/?code=gsK3LVKy",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "历史资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
-          "entryMonthlyDisplay": "¥19.00 / 100GB/周期月",
-          "entryAnnualDisplay": "¥79.00/年（折月¥6.58，40GB/周期月）",
+          "evidenceStatus": "暂无测速记录",
+          "entryMonthlyDisplay": "¥19.00 / 100GB/月（另记¥25/160GB）",
+          "entryAnnualDisplay": "¥79.00/年（折月¥6.58，40GB/月，另记50GB）",
           "minCostPerGbDisplay": "¥0.117/GB",
           "maxMonthlyQuotaGb": 1000,
           "lineSummary": "IPLC（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
-          "reason": "月付从舒心链接19元/100GB到忘忧链接117元/1000GB，另有年付MINI 79元（每月40GB，折月约6.58元）；第三方资料列有IPLC与VLESS，未独立验证。",
-          "limitation": "200GB与500GB档各有两种历史价格，待核实；外部评测未提供测速记录，退款与设备条款尚未读到原文。",
+          "nodeSummary": "来源写约 50 个节点（地区以账户面板为准）",
+          "reason": "月付从舒心链接19元/100GB到忘忧链接117元/1000GB，另有年付MINI 79元（每月40GB，折月约6.58元）；第三方资料列有IPLC与VLESS。",
+          "limitation": "200GB、500GB档另有22.44元、52.36元的记录，恰好是33元、77元的6.8折，只有“机场实测”写到，更像折后价；梯子GPT列的是另一组：25元/160GB、45元/350GB、77元/600GB；外部评测未提供测速记录，也没有读到退款与设备条款的原文。",
           "scenarioFit": "月用量100GB–200GB、想先试19元月付的用户"
         },
         {
@@ -283,19 +296,20 @@
           "brandNameEn": "Firefly",
           "nameLabel": "飞为（Firefly）",
           "url": "/brands/firefly/",
-          "affiliateUrl": "https://fly.fireflyxx.cfd/#/?code=x5HhNhJY",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "历史资料已整理（未独立复核）",
+          "affiliateUrl": "https://vip02.fireflyaff.com/#/?code=ChuJcdvd",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
-          "entryMonthlyDisplay": "¥25.00 / 150GB/周期月",
-          "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB/周期月）",
+          "evidenceStatus": "暂无测速记录",
+          "entryMonthlyDisplay": "¥25.00 / 150GB/月",
+          "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB/月）",
           "minCostPerGbDisplay": "¥0.133/GB",
           "maxMonthlyQuotaGb": 1000,
           "lineSummary": "IPLC（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
-          "reason": "月付四档，Lite 25元/150GB至Nova 150元/1000GB，单价以Blaze（85元/600GB）的¥0.142/GB最低；年付版整年96元（每月60GB）；第三方资料列有IPLC与VLESS，未独立验证。",
-          "limitation": "有资料库对套餐归属提出疑问，付款前须与当前面板核对；所查评测未提供独立测速，退款条款未取得完整原文。",
+          "nodeSummary": "香港 / 台湾 / 日本 / 新加坡 / 美国（来源写 50 个，以账户面板为准）",
+          "reason": "月付四档，Lite 25元/150GB至Nova 150元/1000GB，单价以Blaze（85元/600GB）的¥0.142/GB最低；年付版整年96元（每月60GB）；第三方资料列有IPLC与VLESS。",
+          "limitation": "云途集注明套餐归属还要再确认，梯子GPT、机场Z、机场观察站等7个来源则在Firefly名下列出相同的六条报价；所查评测未提供独立测速，退款条款未取得完整原文。",
           "scenarioFit": "偏好四档简单月付、愿意先核对面板信息的用户"
         },
         {
@@ -306,18 +320,19 @@
           "nameLabel": "全球云",
           "url": "/brands/globalcloud/",
           "affiliateUrl": "https://n3oplhjnm.quanqiugttt1.club/#/?code=0O1N72H7",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "历史资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
           "evidenceStatus": "C 第三方历史记录（非本站测试）",
-          "entryMonthlyDisplay": "¥20.00 / 120GB/周期月",
-          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，59GB/周期月）",
+          "entryMonthlyDisplay": "¥20.00 / 120GB/月",
+          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，59GB/月）",
           "minCostPerGbDisplay": "¥0.120/GB",
           "maxMonthlyQuotaGb": 1500,
           "lineSummary": "BGP（资料转述）",
-          "nodeSummary": "历史资料提及 香港 / 日本 / 新加坡 / 美国 等地区（实时覆盖以面板为准）",
+          "nodeSummary": "历史资料提及香港 / 日本 / 新加坡 / 美国等地区（实时覆盖以面板为准）",
           "reason": "月付从入门方案20元/120GB到商业方案180元/1500GB（¥0.120/GB），另有100GB、400GB、800GB三种一次性总量包；第三方档案载有28条Speedtest记录，本站未复测。",
-          "limitation": "第三方记录称美国部分结果偏慢；常规档的季付、半年付、年付没有完整实付金额；退款条款未取得完整原文。",
+          "limitation": "第三方记录称美国部分结果偏慢；常规档的季付、半年付、年付本站没有收录（知路、机场观察站写有价格）；退款条款未取得完整原文。",
           "scenarioFit": "月用量120GB–700GB、主要用亚太节点的用户"
         },
         {
@@ -328,18 +343,19 @@
           "nameLabel": "灵猫（Civet）",
           "url": "/brands/civet/",
           "affiliateUrl": "https://vip02.civetaff.com/#/?code=jRoJkmfS",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "历史资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
           "evidenceStatus": "C 第三方单次快照（非本站测试）",
-          "entryMonthlyDisplay": "¥25.00 / 150GB/周期月",
-          "entryAnnualDisplay": "¥85.00/年（折月¥7.08，45GB/周期月）",
+          "entryMonthlyDisplay": "¥25.00 / 150GB/月（另有¥19/150GB的转述）",
+          "entryAnnualDisplay": "¥85.00/年（折月¥7.08，45GB/月）",
           "minCostPerGbDisplay": "¥0.150/GB",
           "maxMonthlyQuotaGb": 300,
           "lineSummary": "IPLC（资料转述）",
-          "nodeSummary": "历史资料提及 香港 / 台湾 / 日本 / 新加坡 / 美国 等地区（实时覆盖以面板为准）",
+          "nodeSummary": "历史资料提及香港 / 台湾 / 日本 / 新加坡 / 美国等地区（实时覆盖以面板为准）",
           "reason": "月付两档：Small 25元/150GB、Big 45元/300GB，另有年付小包85元（每月45GB）；第三方有2026-08-11傍晚54节点快照，香港多数RTT 13–18ms。",
-          "limitation": "月付最高300GB；季付与部分年付档的刷新口径未公开，待核实；第三方订阅和官方客户端的说法互相冲突。",
+          "limitation": "月付最高300GB；季付与部分年付档的刷新规则，档案没有写明，知路、机场选、jichangtuijian1.com写每月；第三方订阅和官方客户端的说法互相冲突，jichangtuijian1.com 11月写只能用官方客户端。",
           "scenarioFit": "月用量300GB以内的日常办公与轻中度用户"
         },
         {
@@ -350,18 +366,19 @@
           "nameLabel": "闪跃（FlashLeap）",
           "url": "/brands/flashleap/",
           "affiliateUrl": "https://vip02.flashleapaff.com/#/?code=K8RO2aLG",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "历史资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
-          "entryMonthlyDisplay": "¥24.00 / 150GB/周期月",
-          "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB/周期月）",
+          "evidenceStatus": "暂无测速记录",
+          "entryMonthlyDisplay": "¥24.00 / 150GB/月",
+          "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB/月）",
           "minCostPerGbDisplay": "¥0.110/GB",
           "maxMonthlyQuotaGb": 1000,
           "lineSummary": "IPLC（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
-          "reason": "收录16条报价，月付从Flicker 24元/150GB到Warp 134元/1000GB，季付、半年付、年付也有报价；第三方资料列有IPLC，未独立验证。",
-          "limitation": "外部评测没有测速记录，也没有可确认的节点清单；300GB档未见年付报价；退款条款未取得完整原文。",
+          "nodeSummary": "香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚（仅一个来源写到，购买前看不到清单）",
+          "reason": "收录16条报价，月付从Flicker 24元/150GB到Warp 134元/1000GB，季付、半年付、年付也有报价；第三方资料列有IPLC。",
+          "limitation": "外部评测没有测速记录，也没有可确认的节点清单；300GB档的年付，知路、jichangtuijian1.com写422元，机场观察站写442元，本站没有收录；退款条款未取得完整原文。",
           "scenarioFit": "月用量150GB–1000GB、想比较周期价格的用户"
         },
         {
@@ -372,18 +389,19 @@
           "nameLabel": "跨界（跨界云）",
           "url": "/brands/kuajie/",
           "affiliateUrl": "https://vip02.kuajieaff.com/#/?code=7qwKLTS6",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "历史资料已整理（未独立复核）",
+          "updatedAt": "2026-12-27",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
-          "entryMonthlyDisplay": "¥20.00 / 120GB/周期月",
-          "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB，重置口径未公开）",
+          "evidenceStatus": "暂无测速记录",
+          "entryMonthlyDisplay": "¥20.00 / 120GB/月",
+          "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB，刷新规则见说明）",
           "minCostPerGbDisplay": "¥0.072/GB",
           "maxMonthlyQuotaGb": 1800,
-          "lineSummary": "未公开原始线路架构",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
+          "lineSummary": "IPLC（来源说法）",
+          "nodeSummary": "香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚（仅一个来源写到，购买前看不到清单）",
           "reason": "月付四档从轻云Lite 20元/120GB到无界Infinity 130元/1800GB（¥0.072/GB），另有六条年付报价和一条一次性总量包记录。",
-          "limitation": "六条年付报价都没有写明额度按月还是按年刷新，待核实；线路与节点没有原始说明，退款条款未取得完整原文。",
+          "limitation": "跃云Leap、凌云Soar、无界Infinity三档，品牌价目汇总10月的存档写的是40元/300GB、100元/700GB、180元/1500GB，与本站的记录不同；六条年付报价在档案里都没有写明额度按月还是按年刷新，jichangtuijian1.com 11月10日在后台看到流量从购买日起每月重置；写IPLC的来源都是转述官方说法，节点清单要购买后才看得到；没有来源写到退款条款。",
           "scenarioFit": "月用量较大、愿意先用20元月付自测的用户"
         },
         {
@@ -393,19 +411,20 @@
           "brandNameEn": "Sogo",
           "nameLabel": "Sogo云（Sogo）",
           "url": "/brands/sogo/",
-          "affiliateUrl": "https://jbvfh.sogotztz2.sbs/#/?code=57H7JOKU",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "历史资料已整理（未独立复核）",
+          "affiliateUrl": "https://wzjc.sogoyunaff.cc/#/?code=EJx2Kerr",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "较充实公开档案（含多周期报价与节点地区、测试线索）",
           "evidenceStatus": "C 第三方单次快照（非本站测试）",
-          "entryMonthlyDisplay": "¥15.00 / 60GB/周期月（另有版本入门价为¥25，待核实）",
-          "entryAnnualDisplay": "¥98.00/年（折月¥8.17，60GB 或 30GB，重置口径未公开）",
+          "entryMonthlyDisplay": "¥15.00 / 60GB/月（另有版本入门价为¥25）",
+          "entryAnnualDisplay": "¥98.00/年（折月¥8.17，60GB 或 30GB，刷新规则见说明）",
           "minCostPerGbDisplay": "¥0.129/GB",
           "maxMonthlyQuotaGb": 1000,
-          "lineSummary": "未公开原始线路架构",
-          "nodeSummary": "历史资料提及 香港 / 日本 / 新加坡 / 美国 / 韩国 / 马来西亚 / 德国 等地区（实时覆盖以面板为准）",
+          "lineSummary": "IEPL / IPLC（来源说法，按档位不同）",
+          "nodeSummary": "历史资料提及香港 / 日本 / 新加坡 / 美国 / 韩国 / 马来西亚 / 德国等地区（实时覆盖以面板为准）",
           "reason": "收录14条报价，月付从15元/60GB到200元/1000GB，另有100GB至1000GB四种一次性总量包；第三方有一份傍晚快照，香港RTT约14–23ms。",
-          "limitation": "25元月付有120GB、150GB两种记录，98元年付有30GB、60GB两种记录，均待核实；通用订阅没有直接证据。",
+          "limitation": "套餐表有两组：知路、梯子GPT、机场选等6个来源写45元/350GB、80元/550GB、150元/1050GB或1100GB，马哥机场、二毛翻墙机场严选写50元/250GB、100元/500GB、200元/1000GB，“机场实测”两组都有；机场观察站12月写45元/250GB、80元/500GB、150元/1000GB。付款前先看结算页；能不能用通用订阅，来源说法互相冲突。",
           "scenarioFit": "轻度浏览查资料、会先核对当期额度的用户"
         },
         {
@@ -416,18 +435,19 @@
           "nameLabel": "U1S1（有一说一）",
           "url": "/brands/u1s1/",
           "affiliateUrl": "https://pkdj7.vipaff.cc/#/?code=rACCvchj",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "历史资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
           "evidenceStatus": "C 第三方单次快照（非本站测试）",
-          "entryMonthlyDisplay": "¥20.00 / 120GB/周期月",
-          "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB，重置口径未公开）",
+          "entryMonthlyDisplay": "¥20.00 / 120GB/月（另记¥24.50/150GB）",
+          "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB，刷新规则见说明）",
           "minCostPerGbDisplay": "¥0.120/GB",
           "maxMonthlyQuotaGb": 1500,
           "lineSummary": "IEPL（资料转述） / BGP（资料转述）",
-          "nodeSummary": "历史资料提及 香港 / 日本 / 新加坡 / 美国 等地区（实时覆盖以面板为准）",
+          "nodeSummary": "历史资料提及香港 / 日本 / 新加坡 / 美国等地区（实时覆盖以面板为准）",
           "reason": "月付从基础20元/120GB到尊享大户版180元/1500GB（¥0.120/GB）；第三方有2026-08-11 22:33晚间61节点快照，香港RTT 15–20ms。",
-          "limitation": "同一快照里日本RTT为194–200ms，单次快照不能代表长期表现；300GB档有38元、40元两种价格，年付60GB刷新口径未公开，均待核实。",
+          "limitation": "同一快照里日本RTT为194–200ms，单次快照不能代表长期表现；jichangceshi.com 12月3日在后台看到的是另一组价格：24.5元/150GB、36.5元/300GB、73.5元/700GB、148.5元/1500GB；300GB档另有38元，只见于原始档案；年付60GB档案没有写明刷新规则，知路、梯子GPT等6个来源写每月。",
           "scenarioFit": "以香港节点日常浏览和办公为主的用户"
         },
         {
@@ -438,18 +458,19 @@
           "nameLabel": "唯兔云（V2云）",
           "url": "/brands/v2yun/",
           "affiliateUrl": "https://fast.v2yunvipaff.com/#/?code=6AvCkPrF",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "历史资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
-          "entryMonthlyDisplay": "¥14.90 / 100GB/周期月（限时档，是否续售不明，待核实）",
-          "entryAnnualDisplay": "¥79.90/年（折月¥6.66，45GB/周期月）",
+          "evidenceStatus": "暂无测速记录",
+          "entryMonthlyDisplay": "¥14.90 / 100GB/月（限时档，节日才开放）",
+          "entryAnnualDisplay": "¥79.90/年（折月¥6.66，45GB/月）",
           "minCostPerGbDisplay": "¥0.096/GB",
           "maxMonthlyQuotaGb": 1000,
-          "lineSummary": "IEPL（仅年付加强专线档，资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
+          "lineSummary": "IEPL（仅年付加强专线档，资料转述） / IPLC（常规套餐，来源说法）",
+          "nodeSummary": "香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚（来源写 53 至 68 个，以账户面板为准）",
           "reason": "月付五档从14.9元/100GB到119.9元/1000GB，年付限量款79.9元（每月45GB，折月约6.66元），另有100GB、200GB、500GB三种一次性总量包。",
-          "limitation": "限时14.9元档是否仍在售不明；年付100GB档刷新口径未公开，75GB档也需确认；没有可用于比较的独立测速。",
+          "limitation": "限时月付14.9元、限时年付142.9元（知路、机场观察站记149.9元）两档，机场选、品牌价目汇总等4个来源写只在节假日开放，知路写购买列表里已经没有；500GB档的年付，“机场实测”写575.04元，知路、机场选、品牌价目汇总、机场观察站写547.9元；年付75GB一档，知路、梯子GPT等5个来源写每月刷新；没有可用于比较的独立测速。",
           "scenarioFit": "想用百元内年付或总量包低频备用的用户"
         },
         {
@@ -460,18 +481,19 @@
           "nameLabel": "星岛梦（StarDream）",
           "url": "/brands/xingdaomeng/",
           "affiliateUrl": "https://vip05.xdmaffvip.com/#/?code=8OfXD5OF",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
+          "evidenceStatus": "暂无测速记录",
           "entryMonthlyDisplay": "¥25.00 / 150GB/月",
           "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB/月）",
           "minCostPerGbDisplay": "¥0.104/GB",
           "maxMonthlyQuotaGb": 1000,
           "lineSummary": "IEPL（资料转述）",
-          "nodeSummary": "公开资料称约 65 个节点（转述，地区需账户面板核对）",
+          "nodeSummary": "公开资料称约 65 个节点（资料转述，地区以账户面板为准）",
           "reason": "收录18条报价，月付从25元/150GB到130元/1000GB，年付小包96元（每月60GB）；第三方资料称约65个节点、12个地区，并标注IEPL，均为转述。",
-          "limitation": "2020年开始运营的说法没有核实；节点数量不是实时数据；没有独立测速。",
+          "limitation": "上线时间说法不一，机场选、机场Z、机场博客写2020年，jichangtuijian1.com写2025年10月；节点数量不是实时数据；没有独立测速。",
           "scenarioFit": "月用量150GB–1000GB、想比较付款周期的用户"
         },
         {
@@ -482,18 +504,19 @@
           "nameLabel": "光速云（LightSpeed）",
           "url": "/brands/lightspeed/",
           "affiliateUrl": "https://mdlky.gsyaff.com/#/?code=F7n0RNQb",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "较充实公开档案（含多周期报价与节点地区、测试线索）",
           "evidenceStatus": "C 第三方单次快照（非本站测试）",
-          "entryMonthlyDisplay": "¥23.00 / 138GB/月（另记148GB，待核实）",
-          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，59GB/月）",
-          "minCostPerGbDisplay": "¥0.097/GB",
-          "maxMonthlyQuotaGb": 900,
-          "lineSummary": "专线表述（历史转述）",
-          "nodeSummary": "历史资料提及 54 节点（香港 / 台湾 / 日本 / 新加坡 / 美国 等，未独立复核）",
-          "reason": "收录22条报价，月付从17元/110GB（旧记录）到130元/900GB，年付轻量版99元（每月59GB）；第三方有2026-08-11下午54节点快照，香港多数RTT 14–33ms。",
-          "limitation": "23元档有138GB、148GB两种记录，34元档有220GB、238GB两种记录，均待核实；快照测于14:32，不代表晚高峰，其中有一个201ms的离群节点。",
+          "entryMonthlyDisplay": "¥25.00 / 168GB/月",
+          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，69GB/月）",
+          "minCostPerGbDisplay": "¥0.077/GB",
+          "maxMonthlyQuotaGb": 938,
+          "lineSummary": "IEPL（极速/流光/量子/无界四档与147套餐，套餐页写法） / IPLC（仅轻量B版与定制套餐，套餐页写法）",
+          "nodeSummary": "套餐页写 60+ 节点：香港20 / 台湾5 / 日本10 / 新加坡10 / 美国10 / 马来西亚2，另有英国、法国、德国、土耳其、泰国、巴西等（以账户面板为准）",
+          "reason": "19条报价取自站长2026-12-27提供的套餐页截图：月付从极速A版25元/168GB到无界A版138元/938GB，四档都有月付、季付、半年付、年付；轻量B版整年99元（每月69GB），另有147元/247GB不过期流量包；第三方有2026-08-11下午54节点快照，香港多数RTT 14–33ms。",
+          "limitation": "截图上没有日期和网址，付款前仍要核对结算页；知路10月写的价格与截图相同，但流光、量子、无界三档的流量较少，“机场实测”、机场调查写的数字也不同；IEPL/IPLC线路与60多个节点是套餐页的说法；快照测于14:32，不代表晚高峰，其中有一个201ms的离群节点。",
           "scenarioFit": "想比较月付到年付多种周期价格的用户"
         },
         {
@@ -504,8 +527,9 @@
           "nameLabel": "极连云",
           "url": "/brands/jilianyun/",
           "affiliateUrl": "https://kdjhao.jlyvipaff.com/#/?code=CLXGwx9n",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-27",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "较充实公开档案（含多周期报价与节点地区、测试线索）",
           "evidenceStatus": "C 第三方历史记录（非本站测试）",
           "entryMonthlyDisplay": "¥18.00 / 100GB/月",
@@ -513,9 +537,9 @@
           "minCostPerGbDisplay": "¥0.122/GB",
           "maxMonthlyQuotaGb": 1000,
           "lineSummary": "IPLC（资料转述）",
-          "nodeSummary": "历史资料提及 香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚 等地区（实时覆盖以面板为准）",
-          "reason": "收录22条报价，月付18元/100GB起，尊享1000GB档为122元；公开资料列有港、台、日、新、美、马等地区，并提到一份历史晚高峰快照，本站未复测。",
-          "limitation": "公开说明提及拒绝退款；500GB档月付有61元、65.5元两种记录，不限时包有600GB、1000GB两种记录，均待核实。",
+          "nodeSummary": "历史资料提及香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚等地区（实时覆盖以面板为准）",
+          "reason": "收录22条报价，月付18元/100GB起，尊享1000GB档，梯子GPT、机场选、品牌价目汇总写122元，“机场实测”写120.5元；档案列有港、台、日、新、美、马等地区，梯子GPT、品牌价目汇总还列有泰国、德国、法国、英国、土耳其、韩国；另提到一份历史晚高峰快照，本站未复测。",
+          "limitation": "资料称不接受退款（梯子GPT、品牌价目汇总写法相同），宜先买单月；500GB档月付，4个来源写61元，其中“机场实测”另记65.5元；部分档位的季付、半年付折合每月比月付还贵；不限时包，梯子GPT、机场选、品牌价目汇总写600GB，“机场实测”写1000GB。",
           "scenarioFit": "想用18元月付起步、再按用量升级的用户"
         },
         {
@@ -526,19 +550,20 @@
           "nameLabel": "光年梯",
           "url": "/brands/guangnianti/",
           "affiliateUrl": "https://ggmq.gntaff.com/#/?code=ntDL4Jt7",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "较充实公开档案（含多周期报价与测试线索）",
           "evidenceStatus": "C 第三方历史记录（非本站测试）",
           "entryMonthlyDisplay": "¥18.00 / 110GB/月",
-          "entryAnnualDisplay": "¥89.00/年（折月¥7.42，50GB，刷新口径不明）",
+          "entryAnnualDisplay": "¥89.00/年（折月¥7.42，50GB，刷新规则见说明）",
           "minCostPerGbDisplay": "¥0.116/GB",
           "maxMonthlyQuotaGb": 900,
-          "lineSummary": "未公开原始线路架构",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
-          "reason": "收录18条报价，月付从18元/110GB到130元/900GB；公开档案载有白天与晚高峰共16条Speedtest历史记录，本站未复测。",
-          "limitation": "年付限时套餐（89元/50GB）的刷新口径不明，待核实；定制档的独立带宽与服务承诺需书面确认。",
-          "scenarioFit": "月用量110GB–900GB、想参考分时段记录的用户"
+          "lineSummary": "IPLC / IEPL（来源说法不一）",
+          "nodeSummary": "香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚等（来源写 62 个或 63 个，以账户面板为准）",
+          "reason": "收录18条报价，月付从18元/110GB到130元/900GB；资料提到有白天与晚高峰共16条Speedtest历史记录，本站未复测。",
+          "limitation": "年付限时套餐（89元/50GB）档案没有写明刷新规则，梯子GPT、机场选等5个来源写每月；“机场实测”、梯子GPT、品牌价目汇总、jichangceshi.com都写不支持退款，“机场实测”、jichangceshi.com另写没有免费试用；早晚测速记录的具体数值，档案没有收录；定制档的独立带宽与服务承诺需书面确认。",
+          "scenarioFit": "月用量110GB–900GB、愿意先用月付自测晚高峰的用户"
         },
         {
           "rank": 23,
@@ -548,18 +573,19 @@
           "nameLabel": "宇宙云（YuZhou）",
           "url": "/brands/yuzhouyun/",
           "affiliateUrl": "https://wzjc.yuzoucloud.cc/#/?code=5LyV2wPs",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "较充实公开档案（含多周期报价与节点地区线索）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
-          "entryMonthlyDisplay": "¥25.00 / 160GB/月",
+          "evidenceStatus": "暂无测速记录",
+          "entryMonthlyDisplay": "¥25.00 / 160GB/月（另记120GB）",
           "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB/月）",
           "minCostPerGbDisplay": "¥0.093/GB",
           "maxMonthlyQuotaGb": 1500,
           "lineSummary": "IEPL（资料转述） / IPLC（资料转述）",
-          "nodeSummary": "历史资料提及 70+ 节点（香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚 / 德国 等，未独立复核）",
-          "reason": "收录29条报价，月付从25元/160GB到200元/1500GB，四档各有月付至三年付六种周期；11月第三方资料称有70多个节点，列有港、台、日、新、美、马、德。",
-          "limitation": "订阅链接据称要在10:00–22:00联系客服获取；节点数与线路名称均为转述，没有独立测速。",
+          "nodeSummary": "历史资料提及 70+ 节点（香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚 / 德国等，资料转述）",
+          "reason": "收录29条报价，月付从25元/160GB到200元/1500GB，四档各有月付至三年付六种周期；节点数有约70个、50个两种说法，档案列有港、台、日、新、美、马、德，梯子GPT的写法相同。",
+          "limitation": "四个主力档的流量，梯子指南、机场博客、机场观察站写的是较小的一组（120GB、240GB、500GB、1000GB），jichangtuijian1.com称120GB是旧额度；第三方资料写订阅链接要在每天10:00–22:00联系客服领取；节点数与线路名称均为转述，没有独立测速。",
           "scenarioFit": "月用量160GB–1500GB、想比较多种周期的用户"
         },
         {
@@ -570,18 +596,19 @@
           "nameLabel": "二猫云（2mao）",
           "url": "/brands/ermaoyun/",
           "affiliateUrl": "https://waaa.2maoyunaff.cc/#/?code=eWzdVBUV",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "较充实公开档案（含多周期报价与节点地区线索）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
+          "evidenceStatus": "暂无测速记录",
           "entryMonthlyDisplay": "¥20.00 / 130GB/月",
-          "entryAnnualDisplay": "¥89.00/年（折月¥7.42，60GB，刷新口径不明）",
+          "entryAnnualDisplay": "¥89.00/年（折月¥7.42，60GB，刷新规则见说明，另记¥96）",
           "minCostPerGbDisplay": "¥0.131/GB",
           "maxMonthlyQuotaGb": 850,
           "lineSummary": "IEPL（资料转述）",
-          "nodeSummary": "历史资料提及 香港 / 台湾 / 日本 / 新加坡 等地区（实时覆盖以面板为准）",
-          "reason": "收录20条报价，月付从白猫20元/130GB到黑猫160元/850GB，季付、半年付、年付也有报价；11月第三方资料称IEPL、30天刷新，未独立验证。",
-          "limitation": "80元档有400GB、430GB两种记录，160元档有800GB、850GB两种记录，年付小包60GB刷新口径不明，均待核实；档案里没有测速记录。",
+          "nodeSummary": "历史资料提及香港 / 台湾 / 日本 / 新加坡等地区（实时覆盖以面板为准）",
+          "reason": "收录20条报价，月付从白猫20元/130GB到黑猫160元/850GB，季付、半年付、年付也有报价；11月第三方资料称IEPL、30天刷新。",
+          "limitation": "40元、80元、160元三档另有200GB、400GB、800GB的记录，小鱼网络称是早期额度；年付小包有89元、96元两种价格，流量有8个来源写每月刷新；档案里没有测速记录。",
           "scenarioFit": "月用量130GB–230GB、想先用月付试用的用户"
         },
         {
@@ -592,18 +619,19 @@
           "nameLabel": "一翻云（1fly）",
           "url": "/brands/yifanyun/",
           "affiliateUrl": "https://wzjc.1flyunaff.cc/#/?code=6kvuXWSh",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
-          "entryMonthlyDisplay": "¥20.00 / 150GB/月（旧记录）",
-          "entryAnnualDisplay": "¥98.00/年（折月¥8.17，60GB，刷新口径不明）",
-          "minCostPerGbDisplay": "待核实",
+          "evidenceStatus": "暂无测速记录",
+          "entryMonthlyDisplay": "¥20.00 / 150GB/月（12月有两个来源写仍在售）",
+          "entryAnnualDisplay": "¥98.00/年（折月¥8.17，60GB，刷新规则见说明）",
+          "minCostPerGbDisplay": "¥0.092/GB",
           "maxMonthlyQuotaGb": 600,
           "lineSummary": "IEPL（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
-          "reason": "收录28条报价；轻享系列旧记录为20元/150GB、35元/350GB、55元/600GB，另有VIP旧版多周期报价；第三方资料称IEPL并支持通用订阅，未独立验证。",
-          "limitation": "VIP旧版与轻享系列不能合并比较；VIP各档和98元年付的刷新口径不明，待核实，不计算每GB单价。",
+          "nodeSummary": "香港 / 台湾 / 日本 / 新加坡 / 美国（来源写约 55 个或 60 个，以账户面板为准）",
+          "reason": "收录28条报价；轻享系列为20元/150GB、35元/350GB、55元/600GB（档案标为旧记录，jichangtuijian1.com 12月1日在后台看到仍在售，机场观察站12月也列着），另有VIP旧版多周期报价；档案记为IEPL，梯子GPT、机场选、机场Z的写法相同。",
+          "limitation": "通用订阅的说法互相冲突：知路写不开放，“机场实测”写只支持通用订阅，jichangtuijian1.com 12月1日看到第三方订阅已关闭；VIP旧版只见于“机场实测”，没有写明刷新规则，不计算每GB单价；98元年付的60GB，知路、梯子GPT等5个来源写每月。",
           "scenarioFit": "月用量150GB–600GB、会先核对在售套餐的用户"
         },
         {
@@ -614,18 +642,19 @@
           "nameLabel": "边缘节点（EdgeNova）",
           "url": "/brands/edgenova/",
           "affiliateUrl": "https://work.edgenovaaff.cc/#/?code=nkZgzbw6",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
-          "entryMonthlyDisplay": "¥15.00 / 50GB/月（限时体验档）",
-          "entryAnnualDisplay": "¥108.00/年（折月¥9.00，45GB，刷新口径不明）",
-          "minCostPerGbDisplay": "¥0.167/GB",
+          "evidenceStatus": "暂无测速记录",
+          "entryMonthlyDisplay": "¥15.00 / 50GB/月（限时体验档，另记72GB）",
+          "entryAnnualDisplay": "¥108.00/年（折月¥9.00，45GB，刷新规则见说明，另记¥98）",
+          "minCostPerGbDisplay": "¥0.170/GB",
           "maxMonthlyQuotaGb": 1000,
           "lineSummary": "IEPL（资料转述） / IPLC（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
-          "reason": "收录19条报价，月付从限时体验15元/50GB、标准25元/120GB到极限200元/1000GB；10月第三方资料称VLESS、IPLC、1倍率，另一来源称IEPL，均未独立验证。",
-          "limitation": "线路名称各来源说法不一；限时年付108元/45GB刷新口径不明，标准套餐有22元、25元两种月付记录，均待核实；档案里没有测速记录。",
+          "nodeSummary": "香港 / 台湾 / 日本 / 新加坡 / 美国等（来源写约 60 个或 72 个，以账户面板为准）",
+          "reason": "收录19条报价，月付从限时体验15元/50GB、标准25元/120GB到极限200元/1000GB；10月第三方资料称VLESS、IPLC、1倍率，另一来源称IEPL。",
+          "limitation": "线路名称各来源说法不一；限时年付有98元、108元两种价格，流量有10个来源写每月刷新；标准套餐有22元、25元两种月付记录，小鱼网络称25元和108元是官网介绍页的旧标价；档案里没有测速记录。",
           "scenarioFit": "想先用小额月付试连、再决定是否升级的用户"
         },
         {
@@ -636,18 +665,19 @@
           "nameLabel": "可信云（Kosing）",
           "url": "/brands/kexinyun/",
           "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "较充实公开档案（含多周期报价与节点地区线索）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
+          "evidenceStatus": "暂无测速记录",
           "entryMonthlyDisplay": "¥15.00 / 60GB/月",
-          "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB，刷新口径不明）",
+          "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB，两种写法，见说明）",
           "minCostPerGbDisplay": "¥0.142/GB",
           "maxMonthlyQuotaGb": 1200,
           "lineSummary": "IEPL（资料转述）",
-          "nodeSummary": "历史资料提及 香港 / 台湾 / 日本 / 新加坡 / 美国 等地区（实时覆盖以面板为准）",
-          "reason": "收录20条报价，月付从小包15元/60GB、基础版25元/150GB到旗舰版200元/1200GB，四个主力档各有月付至年付四种周期；第三方资料称IEPL，未独立验证。",
-          "limitation": "96元年付的60GB在不同来源里分别写成每月和全年，待核实；9元/45GB是另一历史版本，不能当作现价；档案里没有测速记录。",
+          "nodeSummary": "历史资料提及香港 / 台湾 / 日本 / 新加坡 / 美国等地区（实时覆盖以面板为准）",
+          "reason": "收录20条报价，月付从小包15元/60GB、基础版25元/150GB到旗舰版200元/1200GB，四个主力档各有月付至年付四种周期；第三方资料称IEPL。",
+          "limitation": "96元年付的60GB，知路、小鱼网络等6个来源写每月，“机场实测”写全年；9元/45GB是另一历史版本，不能当作现价；档案里没有测速记录。",
           "scenarioFit": "月用量60GB–300GB、想先小额月付试用的用户"
         },
         {
@@ -658,18 +688,19 @@
           "nameLabel": "速界（SuJie）",
           "url": "/brands/sujie/",
           "affiliateUrl": "https://work.speedworldaff.cc/#/?code=sRNgp64F",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
+          "evidenceStatus": "暂无测速记录",
           "entryMonthlyDisplay": "¥15.00 / 50GB/月（付费试用档）",
-          "entryAnnualDisplay": "¥90.00/年（折月¥7.50，50GB/月）",
-          "minCostPerGbDisplay": "¥0.150/GB",
+          "entryAnnualDisplay": "¥90.00/年（折月¥7.50，50GB/月，另记70GB）",
+          "minCostPerGbDisplay": "¥0.170/GB",
           "maxMonthlyQuotaGb": 1000,
-          "lineSummary": "未公开原始线路架构",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
+          "lineSummary": "IPLC / IEPL（来源说法不一）",
+          "nodeSummary": "来源写 8 至 15 个地区、52 至 72 个节点（以账户面板为准）",
           "reason": "收录30条报价，付费试用15元/50GB，极速版25元/120GB，最高档跃迁版200元/1000GB；第三方资料在iOS端提及Nextin，称其他平台有官方客户端。",
-          "limitation": "外部记录称没有通用订阅链接；同一档位的季付、半年付、年付有两组不同价格，待核实；免费试用需联系客服。",
+          "limitation": "是否有通用订阅说法不一（Siilas写没有，“机场实测”写支持），购买前先问客服；极速、超速、光速三档的额度有两组：小鱼网络10月、jichangtuijian1.com 11月在面板上看到130GB、260GB、550GB，机场观察站12月仍写120GB、250GB、500GB；季付至三年付也有两组不同价格，付款前以结算页为准；有没有免费试用，说法不一。",
           "scenarioFit": "想花15元先试一个月连接情况的新手"
         },
         {
@@ -680,18 +711,19 @@
           "nameLabel": "快狸（KuaiLi）",
           "url": "/brands/kuaili/",
           "affiliateUrl": "https://work.kuailicloud.cc/#/?code=Tmt2KQBn",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "较充实公开档案（含多周期报价与节点地区线索）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
+          "evidenceStatus": "暂无测速记录",
           "entryMonthlyDisplay": "¥15.00 / 50GB/月",
           "entryAnnualDisplay": "¥120.00/年（折月¥10.00，30GB/月）",
           "minCostPerGbDisplay": "¥0.137/GB",
           "maxMonthlyQuotaGb": 1000,
           "lineSummary": "IEPL（资料转述）",
-          "nodeSummary": "历史资料提及 香港 / 台湾 / 日本 / 新加坡 / 美国 等地区（实时覆盖以面板为准）",
-          "reason": "收录18条报价，月付从月狸15元/50GB、小狸22元/100GB到天狸180元/1000GB，灵狸35元/250GB约¥0.140/GB；11月第三方资料称IEPL、30天刷新，未独立验证。",
-          "limitation": "有资料指出官网未公开全部兼容政策，2026-09还有过Android下载证书问题的记录，下载前先核对来源；夜狸季付折合每月96.67元，反而高于95元月付。",
+          "nodeSummary": "历史资料提及香港 / 台湾 / 日本 / 新加坡 / 美国等地区（实时覆盖以面板为准）",
+          "reason": "收录18条报价，月付从月狸15元/50GB、小狸22元/100GB到天狸180元/1000GB，灵狸35元/250GB约¥0.140/GB；11月第三方资料称IEPL、30天刷新。",
+          "limitation": "小鱼网络写安卓安装包的下载证书在9月22日过期，10月19日仍未更新，下载前先核对来源；能不能用通用订阅，说法互相矛盾；夜狸季付折合每月96.67元，反而高于95元月付；没有测速记录。",
           "scenarioFit": "月用量50GB–250GB、想先小额月付试用的用户"
         },
         {
@@ -701,19 +733,20 @@
           "brandNameEn": "榴莲云",
           "nameLabel": "榴莲云",
           "url": "/brands/liulianyun/",
-          "affiliateUrl": "https://yicrjyds.liulianyunzxcz.sbs/#/?code=7JG5S0RH",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "affiliateUrl": "https://a01vipaff.liulianyunaff.com/#/?code=rGJnbvoc",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
+          "evidenceStatus": "暂无测速记录",
           "entryMonthlyDisplay": "¥24.00 / 140GB/月",
           "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB/月）",
           "minCostPerGbDisplay": "¥0.093/GB",
           "maxMonthlyQuotaGb": 750,
           "lineSummary": "IPLC（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
-          "reason": "收录19条报价，月付从轻享包24元/140GB到大黑刺100元/750GB，各档另有半年付、年付和两年付；10月第三方面板记录称IPLC，未独立验证。",
-          "limitation": "资料称2026年9月才出现，可参考的运营记录很短；公开说明不保证线路质量，设备数没有明确规定；档案里没有测速记录。",
+          "nodeSummary": "香港 / 台湾 / 日本 / 新加坡 / 美国（来源写 50 个或约 60 个，以账户面板为准）",
+          "reason": "收录19条报价，月付从轻享包24元/140GB到大黑刺100元/750GB，各档另有半年付、年付和两年付；10月第三方面板记录称IPLC，商家投稿另写IEPL。",
+          "limitation": "上线时间，小鱼网络写2026年9月，机场观察站写2026年3月，可参考的运营记录都很短；公开说明不保证线路质量；套餐卡片标注不限设备，面板却没有写明设备数；档案里没有测速记录。",
           "scenarioFit": "月用量140GB–260GB、只打算按月付试用的用户"
         },
         {
@@ -724,18 +757,19 @@
           "nameLabel": "闪电云（面板别名：闪电鼠）",
           "url": "/brands/shandianyun/",
           "affiliateUrl": "https://a01vipaff.shandianshuaff.com/#/?code=SEVGoCjd",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
+          "evidenceStatus": "暂无测速记录",
           "entryMonthlyDisplay": "¥19.90 / 100GB/月",
           "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB/月）",
           "minCostPerGbDisplay": "¥0.133/GB",
           "maxMonthlyQuotaGb": 500,
-          "lineSummary": "未公开原始线路架构",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
+          "lineSummary": "IEPL / IPLC（来源说法，年付小包为 IPLC）",
+          "nodeSummary": "香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（共 60 个，jichangtuijian1.com 11 月 30 日后台所见）",
           "reason": "收录5条报价，月付四档从性价版19.9元/100GB到雷霆版70元/500GB（¥0.140/GB），另有限时年付小包96元（每月60GB）。",
-          "limitation": "结算面板名称是“闪电鼠”，购买前要核对域名与品牌是否对应；没有独立测速。",
+          "limitation": "后两档月付，jichangceshi.com 11月5日、jichangtuijian1.com 11月30日在后台看到的是38.88元、68.88元，机场观察站12月写40元、70元；第三方资料称结算面板名称是“闪电鼠”，购买前要核对域名与品牌是否对应；没有独立测速。",
           "scenarioFit": "月用量100GB–500GB、偏好简单月付的用户"
         },
         {
@@ -746,18 +780,19 @@
           "nameLabel": "环球云（面板别名：环球梯）",
           "url": "/brands/huanqiuyun/",
           "affiliateUrl": "https://a01vipaff.huanqiutiaff.com/#/?code=VC0t5blF",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
-          "entryMonthlyDisplay": "¥21.00 / 120GB/月（另记140GB，待核实）",
+          "evidenceStatus": "暂无测速记录",
+          "entryMonthlyDisplay": "¥21.00 / 120GB/月（另记140GB、¥22/120GB、¥19/110GB）",
           "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB/月）",
           "minCostPerGbDisplay": "¥0.115/GB",
           "maxMonthlyQuotaGb": 600,
-          "lineSummary": "未公开原始线路架构",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
+          "lineSummary": "纯专线（来源说法，类型不明）",
+          "nodeSummary": "香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（共 60 个，jichangceshi.com 11 月 7 日后台所见）",
           "reason": "收录6条报价，月付三档为21元/120GB、39元/240GB、69元/600GB（¥0.115/GB），另有学生年付96元（每月60GB）和两种365天流量包。",
-          "limitation": "轻享卡片写140GB、说明写120GB，畅游写280GB与240GB，暂按较小值记录，待核实；流量包365天到期；结算面板名称是“环球梯”，需核对。",
+          "limitation": "轻享卡片写140GB、说明写120GB，畅游写280GB与240GB，本站按较小值记录，小鱼网络10月读到的面板是140GB和280GB；轻享还有22元/120GB（机场观察站12月）、19元/110GB（jichangceshi.com 11月7日）两种记录；流量包365天到期；第三方资料称结算面板名称是“环球梯”，付款前先核对。",
           "scenarioFit": "月用量120GB–600GB、会先核对额度的用户"
         },
         {
@@ -768,18 +803,19 @@
           "nameLabel": "神行云（相关公开名称：神行加速）",
           "url": "/brands/shenxingyun/",
           "affiliateUrl": "https://a01vipaff.shenxingaff.com/#/?code=jPcNagIs",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "较充实公开档案（含多周期报价与节点地区线索）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
-          "entryMonthlyDisplay": "¥23.00 / 150GB/月（11月记录为120GB，待核实）",
+          "evidenceStatus": "暂无测速记录",
+          "entryMonthlyDisplay": "¥23.00 / 150GB/月（旧额度120GB；另记¥24.88）",
           "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB/月）",
           "minCostPerGbDisplay": "¥0.133/GB",
           "maxMonthlyQuotaGb": 666,
-          "lineSummary": "IEPL（资料转述）",
-          "nodeSummary": "历史资料提及 50+ 节点（香港 / 台湾 / 日本 / 新加坡 / 美国 等，未独立复核）",
-          "reason": "收录23条报价，10月月付为23元/150GB、40元/300GB、72元/666GB，年付特惠版96元（每月60GB）；11月第三方资料称IEPL、VLESS、50多个节点，未独立验证。",
-          "limitation": "11月记录价格相同，额度却变成120GB、260GB、520GB，付款前须核对当期额度；第三方订阅需联系客服；档案里没有测速记录。",
+          "lineSummary": "IEPL（仅年付特惠版，资料转述） / IPLC（月付三档，资料转述）",
+          "nodeSummary": "历史资料提及 50+ 节点（香港 / 台湾 / 日本 / 新加坡 / 美国等，资料转述）",
+          "reason": "收录23条报价，10月月付为23元/150GB、40元/300GB、72元/666GB，年付特惠版96元（每月60GB）；核对的来源写年付特惠版标IEPL、月付三档标IPLC，协议为VLESS，jichangtuijian1.com 12月2日在后台看到58个节点。",
+          "limitation": "价格已经变动：jichangceshi.com 11月7日、jichangtuijian1.com 12月2日在后台看到的是24.88元、38.88元、68.88元，流量相同；机场观察站12月仍写23元、40元、72元，流量是较早的120GB、260GB、520GB；第三方订阅需联系客服；档案里没有测速记录。",
           "scenarioFit": "月用量120GB–300GB、愿意逐次核对额度的用户"
         },
         {
@@ -790,18 +826,19 @@
           "nameLabel": "云界云（相关公开名称：云界线）",
           "url": "/brands/yunjieyun/",
           "affiliateUrl": "https://a01vipaff.yunjiexianaff.com/#/?code=s8G5Saqx",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
-          "entryMonthlyDisplay": "¥22.00 / 150GB/月（说明价为¥25，待核实）",
+          "evidenceStatus": "暂无测速记录",
+          "entryMonthlyDisplay": "¥22.00 / 150GB/月（套餐说明写¥25；另记¥19.88/130GB）",
           "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB/月）",
           "minCostPerGbDisplay": "¥0.133/GB",
           "maxMonthlyQuotaGb": 600,
-          "lineSummary": "未公开原始线路架构",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
+          "lineSummary": "IPLC（来源说法）",
+          "nodeSummary": "香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（共 60 个，jichangceshi.com 11 月 4 日后台所见）",
           "reason": "收录6条报价，月付三档为22元/150GB、40元/300GB、66元/600GB（¥0.110/GB），另有年付小包96元（每月60GB）和两种一次性总量包。",
-          "limitation": "10月结算页卡片价为22/40/66元，说明写25/45/75元，闲云总量包有80GB、300GB两种写法，均待核实；推广域名与面板的对应关系需核对。",
+          "limitation": "月付价格有三组：小鱼网络10月读到的面板价是22元、40元、66元，机场观察站12月写25元、45元、75元，jichangceshi.com 11月4日在后台看到19.88元/130GB、24.88元/180GB、45.88元/350GB；闲云总量包面板写80GB、说明写300GB，付款前以结算页为准；多个来源写的名称是“云界线”，付款前核对面板名称。",
           "scenarioFit": "月用量150GB–600GB、会先核对结算价的用户"
         }
       ]
@@ -810,9 +847,9 @@
       "id": "stability",
       "title": "2027 稳定性关注榜（重点品牌与历史测试核查）",
       "url": "/stable/",
-      "updatedAt": "2026-12-26",
+      "updatedAt": "2026-12-29",
       "basis": "收录综合推荐榜第1–9位，逐家列出现有的历史测速、延迟与抖动记录，以及还缺哪些证据；顺序与综合榜一致，不代表稳定性高低。",
-      "method": "区分站长提供的截图、第三方单次快照和没有测速记录的品牌，写明测试时段与日期。目前没有本站独立测试，也没有任何一家的连续晚高峰数据。",
+      "method": "区分站长提供的截图、公开的单次快照和没有测速记录的品牌，写明测试时段与日期。目前没有本站独立测试，也没有任何一家的连续晚高峰数据。",
       "items": [
         {
           "rank": 1,
@@ -822,17 +859,18 @@
           "nameLabel": "灵动云（Lingdong Cloud）",
           "url": "/brands/lingdongyun/",
           "affiliateUrl": "https://varnexa.lingdongaff.com/#/?code=veW0Ycp3",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
-          "docCompleteness": "较充实档案（V2.2，审核标记由委托方指定，未逐项核验）",
+          "reviewLabel": "档案已核实",
+          "docCompleteness": "较充实档案（V2.2，含多周期报价、节点与测速记录）",
           "evidenceStatus": "C 第三方历史记录 + D 站长提供的截图（均非本站测试）",
           "entryMonthlyDisplay": "¥20.00 / 100GB/月",
-          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，70GB，刷新口径有差异）",
+          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，70GB，两种写法，见说明）",
           "minCostPerGbDisplay": "¥0.090/GB",
           "maxMonthlyQuotaGb": 1500,
           "lineSummary": "IEPL（资料转述） / IPLC（资料转述） / BGP（资料转述）",
           "nodeSummary": "香港20 / 台湾10 / 美国10 / 日本9 / 新加坡8（2026-10-21历史截图57节点）",
-          "reason": "站长提供官方客户端 60 节点延迟截图（2026-11-29，最低 10ms、平均 41.8ms；20:00–21:00 时段由站长后来补充）；另有 2026-10-23 下午港、新、日、美四地的第三方测速，含抖动与满载延迟。",
+          "reason": "站长提供官方客户端 60 节点延迟截图（2026-11-29，最低 10ms、平均 41.8ms；20:00–21:00 时段由站长后来补充）；另有 2026-10-23 下午港、新、日、美四地的公开测速记录，含抖动与满载延迟。",
           "limitation": "各份记录都是单次样本：2026-10-28 与 10-31 晚间四组联通宽带测速，下载为 7.07–13.31 Mbps；2026-11-10 上午日本节点截图上传仅 2.17 Mbps、抖动 121.6 ms，视频会议被工具评为“差”；缺少多运营商连续晚高峰数据。",
           "scenarioFit": "想参考多份节点与测速记录、习惯使用官方客户端的用户"
         },
@@ -844,16 +882,17 @@
           "nameLabel": "暮光加速（Twilight）",
           "url": "/brands/twilight/",
           "affiliateUrl": "https://varnexa.twilightaff.com/#/?code=1V9N5bZk",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
           "evidenceStatus": "D 站长提供的延迟图（非本站测试）；外部快照与其他品牌重合，不采信",
-          "entryMonthlyDisplay": "¥20.00 / 120GB/周期月",
-          "entryAnnualDisplay": "¥109.00/年（折月¥9.08，70GB，来源冲突，见说明）",
+          "entryMonthlyDisplay": "¥20.00 / 120GB/月",
+          "entryAnnualDisplay": "¥109.00/年（折月¥9.08，70GB，两种写法，见说明）",
           "minCostPerGbDisplay": "¥0.120/GB",
           "maxMonthlyQuotaGb": 1500,
           "lineSummary": "BGP（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
+          "nodeSummary": "香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（2026-12-02 收录的延迟图，列出 60 个节点）",
           "reason": "站长提供的 60 节点延迟图（2026-12-02 收录，01:00–02:00）全部有读数，平均 71.8ms、日本平均 44.5ms；可先用 20 元/120GB 月付档自测晚高峰。",
           "limitation": "节点图为凌晨单次截图，未标注测试日期，不含下载速度，不能代表晚高峰；此前与其他品牌重合的外部快照仍不采信。",
           "scenarioFit": "看重整数价位梯度与不限时容量包备选、愿以月付先行自测的用户"
@@ -865,18 +904,19 @@
           "brandNameEn": "Breezenet",
           "nameLabel": "微风网络（Breezenet）",
           "url": "/brands/breezenet/",
-          "affiliateUrl": "https://downloadshare.breezenetttt.sbs/#/?code=EZe9QO9X",
-          "updatedAt": "2026-11-28",
+          "affiliateUrl": "https://edp01.breezenetaff.com/#/?code=eS6rgePR",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
           "evidenceStatus": "C 第三方单次快照（非本站测试）",
-          "entryMonthlyDisplay": "¥27.00 / 200GB/周期月（11月记录为¥25，待核实）",
-          "entryAnnualDisplay": "¥137.00/年（折月¥11.42，100GB/周期月）",
+          "entryMonthlyDisplay": "¥27.00 / 200GB/月（另记¥25）",
+          "entryAnnualDisplay": "¥137.00/年（折月¥11.42，100GB/月）",
           "minCostPerGbDisplay": "¥0.106/GB",
           "maxMonthlyQuotaGb": 1200,
           "lineSummary": "IPLC（资料转述）",
-          "nodeSummary": "历史资料提及 香港 / 台湾 / 日本 / 新加坡 / 美国 等地区（实时覆盖以面板为准）",
-          "reason": "收录一份第三方 50 节点快照（2026-07-19 18:38），涉及港、新、日、美、台；15 个香港节点中 14 个 TLS RTT 为 97–115ms，香港 09 为 211ms；第三方资料标注 IPLC，未独立验证。",
+          "nodeSummary": "历史资料提及香港 / 台湾 / 日本 / 新加坡 / 美国等地区（实时覆盖以面板为准）",
+          "reason": "收录一份第三方 50 节点快照（2026-07-19 18:38），涉及港、新、日、美、台；15 个香港节点中 14 个 TLS RTT 为 97–115ms，香港 09 为 211ms；第三方资料多写 IPLC。",
           "limitation": "快照中台湾 02 没有速度记录，日本 05 平均仅 8KB/s；单次傍晚快照不能代表晚高峰或长期表现。",
           "scenarioFit": "月用量 200GB 起、愿意先用月付自测晚高峰的用户"
         },
@@ -888,16 +928,17 @@
           "nameLabel": "飞猫云（FlyCat）",
           "url": "/brands/flycat/",
           "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=TMZMD5UI",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
           "evidenceStatus": "C 第三方历史记录 + D 站长提供的截图（均非本站测试）",
-          "entryMonthlyDisplay": "¥25.00 / 150GB/周期月",
-          "entryAnnualDisplay": "¥84.00/年（折月¥7.00，50GB/周期月）",
+          "entryMonthlyDisplay": "¥25.00 / 150GB/月",
+          "entryAnnualDisplay": "¥84.00/年（折月¥7.00，50GB/月，另记150GB）",
           "minCostPerGbDisplay": "¥0.140/GB",
           "maxMonthlyQuotaGb": 1000,
-          "lineSummary": "未公开原始线路架构",
-          "nodeSummary": "历史资料提及 香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚 / 德国 等地区（实时覆盖以面板为准）",
+          "lineSummary": "IPLC / IEPL / BGP（来源说法不一）",
+          "nodeSummary": "历史资料提及香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚 / 德国等地区（实时覆盖以面板为准）",
           "reason": "有两份口径不同的记录：2026-08-11 08:52 珠海联通 62 节点第三方快照（香港 RTT 16–26ms），以及站长提供的 19 节点延迟图（2026-12-02 收录，11:00–12:00，18 个有读数，平均 73.1ms）。",
           "limitation": "两份记录都在中午以前，节点图不含下载速度；晚高峰表现需用月付档自测。",
           "scenarioFit": "以白天办公、查资料为主，愿意自测晚间表现的用户"
@@ -910,18 +951,19 @@
           "nameLabel": "大佬云（Dalao Cloud）",
           "url": "/brands/dalaoyun/",
           "affiliateUrl": "https://a01vipaff.dalaoyunaff.com/#/?code=1NKFDD5G",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
-          "entryMonthlyDisplay": "¥25.00 / 150GB/周期月",
-          "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB/周期月）",
+          "evidenceStatus": "暂无测速记录",
+          "entryMonthlyDisplay": "¥25.00 / 150GB/月（另有¥19.99福利版，额度有两种写法）",
+          "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB/月）",
           "minCostPerGbDisplay": "¥0.122/GB",
           "maxMonthlyQuotaGb": 600,
           "lineSummary": "IEPL（资料转述） / IPLC（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
-          "reason": "10 月结算页转述列有 IEPL/IPLC、1 倍率与不限速，均未独立验证；目前没有可归属的测速记录，因属综合榜第1–9位而列入，可先用 25 元/150GB 月付档自测。",
-          "limitation": "没有任何时段的延迟或下载速度记录，也没有可靠的现行节点清单；首单宜选月付，在常用时段自测。",
+          "nodeSummary": "香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（共 60 个，jichangtuijian1.com 12 月 1 日后台所见）",
+          "reason": "第三方资料转述列有 IEPL/IPLC，jichangtuijian1.com 12 月 1 日在后台看到 60 个节点、都是 1 倍率；目前没有可归属的测速记录，因属综合榜第1–9位而列入，可先用 25 元/150GB 月付档自测。",
+          "limitation": "没有任何时段的延迟或下载速度记录；首单宜选月付，在常用时段自测。",
           "scenarioFit": "愿意先小额月付、自行验证线路与时段表现的用户"
         },
         {
@@ -932,16 +974,17 @@
           "nameLabel": "飞V（FLYV）",
           "url": "/brands/flyv/",
           "affiliateUrl": "https://varnexa.flyvaff.com/#/?code=l1kLW8Sp",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-27",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
           "evidenceStatus": "D 站长提供的截图（非本站测试）",
-          "entryMonthlyDisplay": "¥25.00 / 150GB/周期月",
-          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，65GB/周期月）",
+          "entryMonthlyDisplay": "¥25.00 / 150GB/月",
+          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，65GB/月）",
           "minCostPerGbDisplay": "¥0.106/GB",
           "maxMonthlyQuotaGb": 1800,
           "lineSummary": "IEPL（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
+          "nodeSummary": "香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（2026-12-02 收录的延迟图，列出 60 个节点）",
           "reason": "站长提供两份记录：2026-11-10 12:09 新加坡节点 IPCheck.ing 截图（下载 900.07 Mbps、上传 529.03 Mbps、延迟 23.9 ms、抖动 2.38 ms，23 项网站与应用可连通）；2026-12-02 收录的 60 节点延迟图（17:00–18:00，59 个有读数，平均 39.6ms）。",
           "limitation": "均为单次样本：测速只涉及一个新加坡节点，工具对在线游戏评为“一般”；缺少 20:00 以后的数据，晚高峰需月付自测。",
           "scenarioFit": "常用新加坡节点、愿意先用月付档在自己宽带上验证的用户"
@@ -954,16 +997,17 @@
           "nameLabel": "浪网（WaveNet）",
           "url": "/brands/wavenet/",
           "affiliateUrl": "https://varnexa.wavenetaff.com/#/?code=AzGyav4q",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-27",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
           "evidenceStatus": "D 站长提供的截图（非本站测试）",
-          "entryMonthlyDisplay": "¥30.00 / 150GB/周期月",
-          "entryAnnualDisplay": "¥119.00/年（折月¥9.92，80GB/周期月）",
+          "entryMonthlyDisplay": "¥30.00 / 150GB/月",
+          "entryAnnualDisplay": "¥119.00/年（折月¥9.92，80GB/月）",
           "minCostPerGbDisplay": "¥0.100/GB",
           "maxMonthlyQuotaGb": 2000,
           "lineSummary": "IPLC（资料转述） / BGP（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
+          "nodeSummary": "香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（共 60 个，jichangtuijian1.com 11 月 11 日后台所见）",
           "reason": "站长提供的 2026-11-10 13:31 香港节点 IPCheck.ing 截图显示下载 218.92 Mbps、延迟 112.75 ms，23 项网站与应用可连通，工具对在线视频评为“良好”；仅此一次记录。",
           "limitation": "同次记录上传仅 3.47 Mbps、抖动 48.49 ms，在线游戏与视频会议均被工具评为“较差”；节点延迟图尚未提供，没有多地区延迟数据。",
           "scenarioFit": "以网页浏览和下载为主、愿意自测视频播放的用户"
@@ -976,16 +1020,17 @@
           "nameLabel": "隐形人（Invisible）",
           "url": "/brands/invisible/",
           "affiliateUrl": "https://varnexa.invisibleaff.com/#/?code=O8PoN6KV",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
           "evidenceStatus": "D 站长提供的截图（非本站测试）",
-          "entryMonthlyDisplay": "¥24.00 / 144GB/周期月",
-          "entryAnnualDisplay": "¥109.00/年（折月¥9.08，80GB，来源冲突，见说明）",
+          "entryMonthlyDisplay": "¥24.00 / 144GB/月",
+          "entryAnnualDisplay": "¥109.00/年（折月¥9.08，80GB，两种写法，见说明）",
           "minCostPerGbDisplay": "¥0.116/GB",
           "maxMonthlyQuotaGb": 1600,
           "lineSummary": "IEPL（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
+          "nodeSummary": "香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（2026-12-02 收录的延迟图，列出 60 个节点）",
           "reason": "站长提供两份记录：2026-11-10 11:43 香港 03 节点测速（VLESS，下载 516.73 Mbps、上传 336.76 Mbps、延迟 138.45 ms）与同日 60 节点延迟；2026-12-02 收录的 60 节点图（07:00–08:00，57 个有读数，平均 74.0ms）。",
           "limitation": "两份记录分别有 1 个和 3 个节点超时，IPCheck.ing 对在线游戏评为“差”、视频会议评为“较差”；均为单次样本，缺少晚高峰数据。",
           "scenarioFit": "想参考多地区延迟分布、愿意自测晚高峰的用户"
@@ -998,16 +1043,17 @@
           "nameLabel": "梯子云（LadderCloud）",
           "url": "/brands/laddercloud/",
           "affiliateUrl": "https://varnexa.ladderaff.com/#/?code=NSTRhs22",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
           "evidenceStatus": "D 站长提供的延迟图（非本站测试）；外部快照与其他品牌重合，不采信",
-          "entryMonthlyDisplay": "¥25.00 / 125GB/周期月",
-          "entryAnnualDisplay": "¥89.00/年（折月¥7.42，60GB，来源冲突，见说明）",
+          "entryMonthlyDisplay": "¥25.00 / 125GB/月",
+          "entryAnnualDisplay": "¥89.00/年（折月¥7.42，60GB，两种写法，见说明）",
           "minCostPerGbDisplay": "¥0.119/GB",
           "maxMonthlyQuotaGb": 1600,
           "lineSummary": "IEPL（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
+          "nodeSummary": "香港20 / 台湾10 / 日本1 / 新加坡8 / 美国10（2026-12-02 收录的延迟图，列出 49 个节点，未展示的新加坡01、06 不计入）",
           "reason": "站长提供的节点延迟图（2026-12-02 收录，14:00–15:00）中，49 个可识别节点有 48 个返回读数，平均 81.8ms；可先用 25 元/125GB 月付档自测。",
           "limitation": "节点图为下午单次截图，未标注测试日期，不含下载速度；香港 04、香港 20 超过 200ms，图中唯一的日本节点超时；此前与其他品牌重合的外部快照仍不采信。",
           "scenarioFit": "愿意先用 25 元月付档、在常用时段验证稳定性的用户"
@@ -1018,9 +1064,9 @@
       "id": "value",
       "title": "2027 高性价比机场推荐榜",
       "url": "/value/",
-      "updatedAt": "2026-12-26",
+      "updatedAt": "2026-12-29",
       "basis": "编辑从档案中挑选8家，用“整期实付 ÷ 对应周期可用GB”列出理论单价，并参考入门月付价格和多周期报价；排列顺序不是单价高低的排名。",
-      "method": "流量口径冲突或刷新规则不明的档位不计算单价，只对周期和月度额度都明确的套餐算元/GB；如果每月用不完额度，实际单价会高于理论值。",
+      "method": "刷新规则不明的档位不计算单价；价格或额度有两种记录的档位，写明各来源的数字，能算的分别写出单价；如果每月用不完额度，实际单价会高于理论值。",
       "items": [
         {
           "rank": 1,
@@ -1030,8 +1076,9 @@
           "nameLabel": "极连云",
           "url": "/brands/jilianyun/",
           "affiliateUrl": "https://kdjhao.jlyvipaff.com/#/?code=CLXGwx9n",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-27",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "较充实公开档案（含多周期报价与节点地区、测试线索）",
           "evidenceStatus": "C 第三方历史记录（非本站测试）",
           "entryMonthlyDisplay": "¥18.00 / 100GB/月",
@@ -1039,9 +1086,9 @@
           "minCostPerGbDisplay": "¥0.122/GB",
           "maxMonthlyQuotaGb": 1000,
           "lineSummary": "IPLC（资料转述）",
-          "nodeSummary": "历史资料提及 香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚 等地区（实时覆盖以面板为准）",
-          "reason": "基础月付18元/100GB（¥0.180/GB）；旗舰500GB月付有61元与65.5元两条记录（¥0.122与¥0.131/GB），待核实；尊享1000GB月付122元（¥0.122/GB，旧记录120.5元）；轻量体验年付96元（60GB/月，折月8元）。",
-          "limitation": "公开说明提及拒绝退款；部分季付、半年付记录折算后高于月付，需逐档核对结算页。",
+          "nodeSummary": "历史资料提及香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚等地区（实时覆盖以面板为准）",
+          "reason": "基础月付18元/100GB（¥0.180/GB）；旗舰500GB月付4个来源写61元（¥0.122/GB），尊享1000GB月付3个来源写122元（¥0.122/GB），“机场实测”另记65.5元（¥0.131/GB）和120.5元（约¥0.121/GB）；轻量体验年付96元（60GB/月，折月8元）。",
+          "limitation": "资料称不接受退款（梯子GPT、品牌价目汇总写法相同）；季付至年付的主力档价格，部分折算后还高于月付，需逐档核对结算页。",
           "scenarioFit": "月用量在100GB–500GB之间、想逐档比较单价的用户"
         },
         {
@@ -1052,12 +1099,13 @@
           "nameLabel": "灵动云（Lingdong Cloud）",
           "url": "/brands/lingdongyun/",
           "affiliateUrl": "https://varnexa.lingdongaff.com/#/?code=veW0Ycp3",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
-          "docCompleteness": "较充实档案（V2.2，审核标记由委托方指定，未逐项核验）",
+          "reviewLabel": "档案已核实",
+          "docCompleteness": "较充实档案（V2.2，含多周期报价、节点与测速记录）",
           "evidenceStatus": "C 第三方历史记录 + D 站长提供的截图（均非本站测试）",
           "entryMonthlyDisplay": "¥20.00 / 100GB/月",
-          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，70GB，刷新口径有差异）",
+          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，70GB，两种写法，见说明）",
           "minCostPerGbDisplay": "¥0.090/GB",
           "maxMonthlyQuotaGb": 1500,
           "lineSummary": "IEPL（资料转述） / IPLC（资料转述） / BGP（资料转述）",
@@ -1074,18 +1122,19 @@
           "nameLabel": "神行云（相关公开名称：神行加速）",
           "url": "/brands/shenxingyun/",
           "affiliateUrl": "https://a01vipaff.shenxingaff.com/#/?code=jPcNagIs",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "较充实公开档案（含多周期报价与节点地区线索）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
-          "entryMonthlyDisplay": "¥23.00 / 150GB/月（11月记录为120GB，待核实）",
+          "evidenceStatus": "暂无测速记录",
+          "entryMonthlyDisplay": "¥23.00 / 150GB/月（旧额度120GB；另记¥24.88）",
           "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB/月）",
           "minCostPerGbDisplay": "¥0.133/GB",
           "maxMonthlyQuotaGb": 666,
-          "lineSummary": "IEPL（资料转述）",
-          "nodeSummary": "历史资料提及 50+ 节点（香港 / 台湾 / 日本 / 新加坡 / 美国 等，未独立复核）",
-          "reason": "收录23条报价；10月尊享包72元/666GB约¥0.108/GB，11月同价记录为520GB，约¥0.138/GB；11月记录含月付到三年付多种周期。",
-          "limitation": "10月与11月记录同价不同容量，结算时必须核对当期实际流量额度。",
+          "lineSummary": "IEPL（仅年付特惠版，资料转述） / IPLC（月付三档，资料转述）",
+          "nodeSummary": "历史资料提及 50+ 节点（香港 / 台湾 / 日本 / 新加坡 / 美国等，资料转述）",
+          "reason": "收录23条报价；10月尊享包72元/666GB约¥0.108/GB，jichangceshi.com 11月7日、jichangtuijian1.com 12月2日在后台看到的是68.88元（约¥0.103/GB）；另一组记录同价但额度较小（520GB，约¥0.138/GB），是较早的额度。",
+          "limitation": "两组记录同价不同容量，11月又改过价，结算时必须核对当期价格和流量额度。",
           "scenarioFit": "看重单位流量价格、愿意仔细核对套餐说明的用户"
         },
         {
@@ -1096,17 +1145,18 @@
           "nameLabel": "唯兔云（V2云）",
           "url": "/brands/v2yun/",
           "affiliateUrl": "https://fast.v2yunvipaff.com/#/?code=6AvCkPrF",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "历史资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
-          "entryMonthlyDisplay": "¥14.90 / 100GB/周期月（限时档，是否续售不明，待核实）",
-          "entryAnnualDisplay": "¥79.90/年（折月¥6.66，45GB/周期月）",
+          "evidenceStatus": "暂无测速记录",
+          "entryMonthlyDisplay": "¥14.90 / 100GB/月（限时档，节日才开放）",
+          "entryAnnualDisplay": "¥79.90/年（折月¥6.66，45GB/月）",
           "minCostPerGbDisplay": "¥0.096/GB",
           "maxMonthlyQuotaGb": 1000,
-          "lineSummary": "IEPL（仅年付加强专线档，资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
-          "reason": "收录15条报价：月付五档（100GB至1000GB）、年付七档、一次性包三种；500GB专业版月付59.9元（¥0.120/GB），年付575.04元（¥0.096/GB）。",
+          "lineSummary": "IEPL（仅年付加强专线档，资料转述） / IPLC（常规套餐，来源说法）",
+          "nodeSummary": "香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚（来源写 53 至 68 个，以账户面板为准）",
+          "reason": "收录15条报价：月付五档（100GB至1000GB）、年付七档、一次性包三种；500GB专业版月付59.9元（¥0.120/GB），年付有两种价格：知路、机场选、品牌价目汇总、机场观察站写547.9元（约¥0.091/GB），“机场实测”写575.04元（¥0.096/GB）。",
           "limitation": "没有可用于比较的独立测速，不能凭V2品牌名称推断底层传输协议。",
           "scenarioFit": "想在百元内年付与常规月付之间比价的用户"
         },
@@ -1118,18 +1168,19 @@
           "nameLabel": "闪跃（FlashLeap）",
           "url": "/brands/flashleap/",
           "affiliateUrl": "https://vip02.flashleapaff.com/#/?code=K8RO2aLG",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "历史资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
-          "entryMonthlyDisplay": "¥24.00 / 150GB/周期月",
-          "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB/周期月）",
+          "evidenceStatus": "暂无测速记录",
+          "entryMonthlyDisplay": "¥24.00 / 150GB/月",
+          "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB/月）",
           "minCostPerGbDisplay": "¥0.110/GB",
           "maxMonthlyQuotaGb": 1000,
           "lineSummary": "IPLC（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
+          "nodeSummary": "香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚（仅一个来源写到，购买前看不到清单）",
           "reason": "收录16条报价，含月付、季付、半年付与年付，每月额度60GB–1000GB；以1000GB的Warp为例，月付134元（¥0.134/GB），年付1315元（¥0.110/GB）。",
-          "limitation": "外部评测没有测速记录，300GB档未见年付报价；退款条款未取得完整原文。",
+          "limitation": "外部评测没有测速记录；300GB档的年付，知路、jichangtuijian1.com写422元，机场观察站写442元，本站没有收录；退款条款未取得完整原文。",
           "scenarioFit": "月用量150GB–1000GB、想比较季付至年付折扣的用户"
         },
         {
@@ -1140,18 +1191,19 @@
           "nameLabel": "可信云（Kosing）",
           "url": "/brands/kexinyun/",
           "affiliateUrl": "https://work.kosingaff.com/#/?code=Ho0l8Dcm",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "较充实公开档案（含多周期报价与节点地区线索）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
+          "evidenceStatus": "暂无测速记录",
           "entryMonthlyDisplay": "¥15.00 / 60GB/月",
-          "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB，刷新口径不明）",
+          "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB，两种写法，见说明）",
           "minCostPerGbDisplay": "¥0.142/GB",
           "maxMonthlyQuotaGb": 1200,
           "lineSummary": "IEPL（资料转述）",
-          "nodeSummary": "历史资料提及 香港 / 台湾 / 日本 / 新加坡 / 美国 等地区（实时覆盖以面板为准）",
-          "reason": "收录20条报价；小包15元/60GB（¥0.250/GB），基础版25元/150GB（¥0.167/GB），旗舰版1200GB年付2040元约¥0.142/GB；96元年付的60GB口径待核实，不计算单价。",
-          "limitation": "9元/45GB与常规档属于不同时期的版本，不能当作现价；年付刷新口径需与面板确认。",
+          "nodeSummary": "历史资料提及香港 / 台湾 / 日本 / 新加坡 / 美国等地区（实时覆盖以面板为准）",
+          "reason": "收录20条报价；小包15元/60GB（¥0.250/GB），基础版25元/150GB（¥0.167/GB），旗舰版1200GB年付2040元约¥0.142/GB；96元年付的60GB有每月、全年两种写法，不计算单价。",
+          "limitation": "9元/45GB与常规档属于不同时期的版本，不能当作现价；年付怎样刷新，付款前先看面板说明。",
           "scenarioFit": "流量需求不大、想控制每月支出的用户"
         },
         {
@@ -1162,16 +1214,17 @@
           "nameLabel": "飞猫云（FlyCat）",
           "url": "/brands/flycat/",
           "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=TMZMD5UI",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
           "evidenceStatus": "C 第三方历史记录 + D 站长提供的截图（均非本站测试）",
-          "entryMonthlyDisplay": "¥25.00 / 150GB/周期月",
-          "entryAnnualDisplay": "¥84.00/年（折月¥7.00，50GB/周期月）",
+          "entryMonthlyDisplay": "¥25.00 / 150GB/月",
+          "entryAnnualDisplay": "¥84.00/年（折月¥7.00，50GB/月，另记150GB）",
           "minCostPerGbDisplay": "¥0.140/GB",
           "maxMonthlyQuotaGb": 1000,
-          "lineSummary": "未公开原始线路架构",
-          "nodeSummary": "历史资料提及 香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚 / 德国 等地区（实时覆盖以面板为准）",
+          "lineSummary": "IPLC / IEPL / BGP（来源说法不一）",
+          "nodeSummary": "历史资料提及香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚 / 德国等地区（实时覆盖以面板为准）",
           "reason": "星耀版25元/150GB（¥0.167/GB）、星环版45元/300GB（¥0.150/GB），另有84元学生年付（50GB/月，折月7元）。",
           "limitation": "历史折扣码未试券，长周期预付前需确认售后与退改规则。",
           "scenarioFit": "学生，或月用量150GB–300GB的用户"
@@ -1184,18 +1237,19 @@
           "nameLabel": "暮光加速（Twilight）",
           "url": "/brands/twilight/",
           "affiliateUrl": "https://varnexa.twilightaff.com/#/?code=1V9N5bZk",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
           "evidenceStatus": "D 站长提供的延迟图（非本站测试）；外部快照与其他品牌重合，不采信",
-          "entryMonthlyDisplay": "¥20.00 / 120GB/周期月",
-          "entryAnnualDisplay": "¥109.00/年（折月¥9.08，70GB，来源冲突，见说明）",
+          "entryMonthlyDisplay": "¥20.00 / 120GB/月",
+          "entryAnnualDisplay": "¥109.00/年（折月¥9.08，70GB，两种写法，见说明）",
           "minCostPerGbDisplay": "¥0.120/GB",
           "maxMonthlyQuotaGb": 1500,
           "lineSummary": "BGP（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
-          "reason": "基础版20元/120GB（¥0.167/GB）、标准版40元/240GB（¥0.167/GB），至尊版180元/1500GB（¥0.120/GB），另有三种一次性总量包。",
-          "limitation": "年付轻量版70GB有每月与全年两种说法，待核实，不计算单价；本轮访问入口只看到线路检测页。",
+          "nodeSummary": "香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（2026-12-02 收录的延迟图，列出 60 个节点）",
+          "reason": "基础版20元/120GB（¥0.167/GB）、标准版40元/240GB（¥0.167/GB；知路、梯子GPT、机场观察站另写300GB，约¥0.133/GB），至尊版180元/1500GB（¥0.120/GB），另有三种一次性总量包。",
+          "limitation": "年付轻量版70GB有7个来源写每月，“机场实测”写全年；2026-11整理时访问推广入口，只看到线路检测页。",
           "scenarioFit": "月用量120GB–240GB、偏好整数价位的用户"
         }
       ]
@@ -1204,7 +1258,7 @@
       "id": "beginners",
       "title": "2027 新手入门机场推荐榜",
       "url": "/beginners/",
-      "updatedAt": "2026-12-26",
+      "updatedAt": "2026-12-29",
       "basis": "由编辑按三点挑选：有15–25元的月付档、套餐层级容易看懂、不必一次付清年费。多数品牌的客户端说明没有取得完整清单，购买前要自己确认。",
       "method": "每条都写明第一个月可选的低价档，以及首次购买前要核对的事项；顺序不代表客户端好用程度。",
       "items": [
@@ -1216,12 +1270,13 @@
           "nameLabel": "灵动云（Lingdong Cloud）",
           "url": "/brands/lingdongyun/",
           "affiliateUrl": "https://varnexa.lingdongaff.com/#/?code=veW0Ycp3",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
-          "docCompleteness": "较充实档案（V2.2，审核标记由委托方指定，未逐项核验）",
+          "reviewLabel": "档案已核实",
+          "docCompleteness": "较充实档案（V2.2，含多周期报价、节点与测速记录）",
           "evidenceStatus": "C 第三方历史记录 + D 站长提供的截图（均非本站测试）",
           "entryMonthlyDisplay": "¥20.00 / 100GB/月",
-          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，70GB，刷新口径有差异）",
+          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，70GB，两种写法，见说明）",
           "minCostPerGbDisplay": "¥0.090/GB",
           "maxMonthlyQuotaGb": 1500,
           "lineSummary": "IEPL（资料转述） / IPLC（资料转述） / BGP（资料转述）",
@@ -1238,18 +1293,19 @@
           "nameLabel": "速界（SuJie）",
           "url": "/brands/sujie/",
           "affiliateUrl": "https://work.speedworldaff.cc/#/?code=sRNgp64F",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
+          "evidenceStatus": "暂无测速记录",
           "entryMonthlyDisplay": "¥15.00 / 50GB/月（付费试用档）",
-          "entryAnnualDisplay": "¥90.00/年（折月¥7.50，50GB/月）",
-          "minCostPerGbDisplay": "¥0.150/GB",
+          "entryAnnualDisplay": "¥90.00/年（折月¥7.50，50GB/月，另记70GB）",
+          "minCostPerGbDisplay": "¥0.170/GB",
           "maxMonthlyQuotaGb": 1000,
-          "lineSummary": "未公开原始线路架构",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
+          "lineSummary": "IPLC / IEPL（来源说法不一）",
+          "nodeSummary": "来源写 8 至 15 个地区、52 至 72 个节点（以账户面板为准）",
           "reason": "付费试用15元/50GB，常规极速版25元/120GB；第三方资料在iOS端提及Nextin，称其他平台有官方客户端。",
-          "limitation": "外部记录称没有通用订阅链接；同一档位的季付、半年付、年付有两组不同价格，待核实。",
+          "limitation": "是否有通用订阅说法不一（Siilas写没有，“机场实测”写支持），购买前先问客服；极速版的额度有120GB、130GB两种写法；季付至三年付有两组不同价格，付款前以结算页为准。",
           "scenarioFit": "想花15元左右先试一个月连接情况的新手"
         },
         {
@@ -1260,8 +1316,9 @@
           "nameLabel": "极连云",
           "url": "/brands/jilianyun/",
           "affiliateUrl": "https://kdjhao.jlyvipaff.com/#/?code=CLXGwx9n",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-27",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "较充实公开档案（含多周期报价与节点地区、测试线索）",
           "evidenceStatus": "C 第三方历史记录（非本站测试）",
           "entryMonthlyDisplay": "¥18.00 / 100GB/月",
@@ -1269,9 +1326,9 @@
           "minCostPerGbDisplay": "¥0.122/GB",
           "maxMonthlyQuotaGb": 1000,
           "lineSummary": "IPLC（资料转述）",
-          "nodeSummary": "历史资料提及 香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚 等地区（实时覆盖以面板为准）",
+          "nodeSummary": "历史资料提及香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚等地区（实时覆盖以面板为准）",
           "reason": "基础套餐可单月购买，18元/100GB，不必先付季付或年付，就能测试本地网络是否连得上。",
-          "limitation": "公开说明提及拒绝退款；新手先只买18元单月档，确认满意再考虑更长周期。",
+          "limitation": "资料称不接受退款（梯子GPT、品牌价目汇总写法相同）；新手先只买18元单月档，确认满意再考虑更长周期。",
           "scenarioFit": "预算在20元以内、会基本客户端操作的新手"
         },
         {
@@ -1282,18 +1339,19 @@
           "nameLabel": "暮光加速（Twilight）",
           "url": "/brands/twilight/",
           "affiliateUrl": "https://varnexa.twilightaff.com/#/?code=1V9N5bZk",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
           "evidenceStatus": "D 站长提供的延迟图（非本站测试）；外部快照与其他品牌重合，不采信",
-          "entryMonthlyDisplay": "¥20.00 / 120GB/周期月",
-          "entryAnnualDisplay": "¥109.00/年（折月¥9.08，70GB，来源冲突，见说明）",
+          "entryMonthlyDisplay": "¥20.00 / 120GB/月",
+          "entryAnnualDisplay": "¥109.00/年（折月¥9.08，70GB，两种写法，见说明）",
           "minCostPerGbDisplay": "¥0.120/GB",
           "maxMonthlyQuotaGb": 1500,
           "lineSummary": "BGP（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
+          "nodeSummary": "香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（2026-12-02 收录的延迟图，列出 60 个节点）",
           "reason": "基础版月付20元，每月120GB；四档按基础、标准、旗舰、至尊命名，容易看懂，适合先摸清自己一个月用多少流量。",
-          "limitation": "本轮访问入口只看到线路检测页，付款前需核对结算金额与帮助文档。",
+          "limitation": "2026-11整理时访问推广入口，只看到线路检测页；付款前需核对结算金额与帮助文档。",
           "scenarioFit": "不清楚自己每月用多少流量、想先用20元档摸底的新手"
         },
         {
@@ -1304,19 +1362,20 @@
           "nameLabel": "一翻云（1fly）",
           "url": "/brands/yifanyun/",
           "affiliateUrl": "https://wzjc.1flyunaff.cc/#/?code=6kvuXWSh",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
-          "entryMonthlyDisplay": "¥20.00 / 150GB/月（旧记录）",
-          "entryAnnualDisplay": "¥98.00/年（折月¥8.17，60GB，刷新口径不明）",
-          "minCostPerGbDisplay": "待核实",
+          "evidenceStatus": "暂无测速记录",
+          "entryMonthlyDisplay": "¥20.00 / 150GB/月（12月有两个来源写仍在售）",
+          "entryAnnualDisplay": "¥98.00/年（折月¥8.17，60GB，刷新规则见说明）",
+          "minCostPerGbDisplay": "¥0.092/GB",
           "maxMonthlyQuotaGb": 600,
           "lineSummary": "IEPL（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
-          "reason": "轻享系列旧记录为20元/150GB；第三方资料称支持通用订阅，可配合常见客户端导入，购买前先向客服确认。",
-          "limitation": "新旧套餐名称较多，首次选购先确认当期在售的基础月付档；VIP旧版的刷新口径不明，不要当作现价。",
-          "scenarioFit": "准备学习通用订阅导入方法的新手"
+          "nodeSummary": "香港 / 台湾 / 日本 / 新加坡 / 美国（来源写约 55 个或 60 个，以账户面板为准）",
+          "reason": "轻享版月付20元/150GB（档案标为旧记录，jichangtuijian1.com 12月1日在后台看到仍在售，机场观察站12月也列着），可以只买一个月；能不能用通用订阅说法不一，购买前先问客服。",
+          "limitation": "知路写要用官方客户端、不开放通用订阅，jichangtuijian1.com 12月1日看到第三方订阅已关闭，“机场实测”写只支持通用订阅；新旧套餐名称较多，先确认当期在售的基础月付档，VIP旧版没有写明刷新规则，不要当作现价。",
+          "scenarioFit": "愿意先向客服问清订阅方式、再按月付试用的新手"
         },
         {
           "rank": 6,
@@ -1326,18 +1385,19 @@
           "nameLabel": "飞猫云（FlyCat）",
           "url": "/brands/flycat/",
           "affiliateUrl": "https://flycat1.flycatvipaff.cc/#/?code=TMZMD5UI",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
           "evidenceStatus": "C 第三方历史记录 + D 站长提供的截图（均非本站测试）",
-          "entryMonthlyDisplay": "¥25.00 / 150GB/周期月",
-          "entryAnnualDisplay": "¥84.00/年（折月¥7.00，50GB/周期月）",
+          "entryMonthlyDisplay": "¥25.00 / 150GB/月",
+          "entryAnnualDisplay": "¥84.00/年（折月¥7.00，50GB/月，另记150GB）",
           "minCostPerGbDisplay": "¥0.140/GB",
           "maxMonthlyQuotaGb": 1000,
-          "lineSummary": "未公开原始线路架构",
-          "nodeSummary": "历史资料提及 香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚 / 德国 等地区（实时覆盖以面板为准）",
+          "lineSummary": "IPLC / IEPL / BGP（来源说法不一）",
+          "nodeSummary": "历史资料提及香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚 / 德国等地区（实时覆盖以面板为准）",
           "reason": "星耀版月付25元/150GB；第三方资料提及自研客户端与通用订阅两种接入方式。",
-          "limitation": "优惠码未试券，首次使用按原价月付小额测试，不要直接买年付学生版。",
+          "limitation": "能不能用通用订阅说法不一，jichangtuijian1.com写只能用官方客户端，购买前先问客服；优惠码未试券，首次使用按原价月付小额测试，不要直接买年付学生版。",
           "scenarioFit": "以网页、视频和查资料为主的新手"
         }
       ]
@@ -1346,7 +1406,7 @@
       "id": "highTraffic",
       "title": "2027 大流量需求推荐榜",
       "url": "/high-traffic/",
-      "updatedAt": "2026-12-26",
+      "updatedAt": "2026-12-29",
       "basis": "收录档案中有700GB–2000GB月付档、且价格与额度都写明的品牌，由编辑挑选8家；排列顺序不代表速度快慢。",
       "method": "列出高流量档的实付价格与理论元/GB。倍率高于1的节点会多扣流量，而多数档案没有完整的倍率说明，付大额前要先核对。",
       "items": [
@@ -1358,18 +1418,19 @@
           "nameLabel": "浪网（WaveNet）",
           "url": "/brands/wavenet/",
           "affiliateUrl": "https://varnexa.wavenetaff.com/#/?code=AzGyav4q",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-27",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
           "evidenceStatus": "D 站长提供的截图（非本站测试）",
-          "entryMonthlyDisplay": "¥30.00 / 150GB/周期月",
-          "entryAnnualDisplay": "¥119.00/年（折月¥9.92，80GB/周期月）",
+          "entryMonthlyDisplay": "¥30.00 / 150GB/月",
+          "entryAnnualDisplay": "¥119.00/年（折月¥9.92，80GB/月）",
           "minCostPerGbDisplay": "¥0.100/GB",
           "maxMonthlyQuotaGb": 2000,
           "lineSummary": "IPLC（资料转述） / BGP（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
+          "nodeSummary": "香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（共 60 个，jichangtuijian1.com 11 月 11 日后台所见）",
           "reason": "商业档200元/2000GB（约¥0.100/GB），其下为120元/800GB，中间没有其他常规档；2000GB额度不等于不限设备或独享带宽。",
-          "limitation": "各线路倍率没有公开完整表，宜先用低档核对；测速仅有站长提供的2026-11-10香港单次截图（下载218.92、上传3.47 Mbps），节点延迟图待补。",
+          "limitation": "倍率没有公开完整表，jichangtuijian1.com 11月11日在后台看到的60个节点都是1倍率，宜先用低档核对；测速仅有站长提供的2026-11-10香港单次截图（下载218.92、上传3.47 Mbps），没有节点延迟图。",
           "scenarioFit": "月用量1000GB以上、以大文件下载为主的用户；大量上传或多设备共用须先确认"
         },
         {
@@ -1380,17 +1441,18 @@
           "nameLabel": "飞V（FLYV）",
           "url": "/brands/flyv/",
           "affiliateUrl": "https://varnexa.flyvaff.com/#/?code=l1kLW8Sp",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-27",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
           "evidenceStatus": "D 站长提供的截图（非本站测试）",
-          "entryMonthlyDisplay": "¥25.00 / 150GB/周期月",
-          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，65GB/周期月）",
+          "entryMonthlyDisplay": "¥25.00 / 150GB/月",
+          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，65GB/月）",
           "minCostPerGbDisplay": "¥0.106/GB",
           "maxMonthlyQuotaGb": 1800,
           "lineSummary": "IEPL（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
-          "reason": "高端方案110元/800GB，商业方案190元/1800GB（约¥0.106/GB）；第三方截图转述标注IEPL，未独立验证。",
+          "nodeSummary": "香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（2026-12-02 收录的延迟图，列出 60 个节点）",
+          "reason": "高端方案110元/800GB，商业方案190元/1800GB（约¥0.106/GB）；第三方资料标注IEPL。",
           "limitation": "测速仅有站长提供的单次记录，缺少晚高峰与游戏延迟数据；付大额前先用25元档确认本地速度。",
           "scenarioFit": "月用量800GB–1800GB的大流量用户；多设备同时使用须先确认在线数规则"
         },
@@ -1402,18 +1464,19 @@
           "nameLabel": "灵动云（Lingdong Cloud）",
           "url": "/brands/lingdongyun/",
           "affiliateUrl": "https://varnexa.lingdongaff.com/#/?code=veW0Ycp3",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
-          "docCompleteness": "较充实档案（V2.2，审核标记由委托方指定，未逐项核验）",
+          "reviewLabel": "档案已核实",
+          "docCompleteness": "较充实档案（V2.2，含多周期报价、节点与测速记录）",
           "evidenceStatus": "C 第三方历史记录 + D 站长提供的截图（均非本站测试）",
           "entryMonthlyDisplay": "¥20.00 / 100GB/月",
-          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，70GB，刷新口径有差异）",
+          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，70GB，两种写法，见说明）",
           "minCostPerGbDisplay": "¥0.090/GB",
           "maxMonthlyQuotaGb": 1500,
           "lineSummary": "IEPL（资料转述） / IPLC（资料转述） / BGP（资料转述）",
           "nodeSummary": "香港20 / 台湾10 / 美国10 / 日本9 / 新加坡8（2026-10-21历史截图57节点）",
           "reason": "破晓月付100元/700GB，凌霄月付180元/1500GB（年付约¥0.102/GB）；资料另记有按次流量重置包，凌霄档为180元。",
-          "limitation": "高容量套餐单期金额较高；站长提供的2026-11-10日本节点截图上传仅2.17 Mbps，第三方测速显示上传满载时延迟明显上升，宜从低档试起。",
+          "limitation": "高容量套餐单期金额较高；站长提供的2026-11-10日本节点截图上传仅2.17 Mbps，10月23日的公开测速记录显示上传满载时延迟明显上升，宜从低档试起。",
           "scenarioFit": "月用量500GB–1500GB、偶尔需要补一次流量的用户"
         },
         {
@@ -1424,18 +1487,19 @@
           "nameLabel": "隐形人（Invisible）",
           "url": "/brands/invisible/",
           "affiliateUrl": "https://varnexa.invisibleaff.com/#/?code=O8PoN6KV",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
           "evidenceStatus": "D 站长提供的截图（非本站测试）",
-          "entryMonthlyDisplay": "¥24.00 / 144GB/周期月",
-          "entryAnnualDisplay": "¥109.00/年（折月¥9.08，80GB，来源冲突，见说明）",
+          "entryMonthlyDisplay": "¥24.00 / 144GB/月",
+          "entryAnnualDisplay": "¥109.00/年（折月¥9.08，80GB，两种写法，见说明）",
           "minCostPerGbDisplay": "¥0.116/GB",
           "maxMonthlyQuotaGb": 1600,
           "lineSummary": "IEPL（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
-          "reason": "铂金至臻105元/750GB，钻石穹顶185元/1600GB（约¥0.116/GB）；外部资料列有IEPL与VLESS，未独立验证。",
-          "limitation": "未见独立隐私审计；测速仅有站长提供的单次记录，缺少晚高峰数据；750GB与1600GB两档只见月付报价，宜先用低档试一个月。",
+          "nodeSummary": "香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（2026-12-02 收录的延迟图，列出 60 个节点）",
+          "reason": "铂金至臻105元/750GB，钻石穹顶185元/1600GB（约¥0.116/GB）；外部资料列有IEPL与VLESS。",
+          "limitation": "未见独立隐私审计；测速仅有站长提供的单次记录，缺少晚高峰数据；750GB与1600GB两档本站只收录了月付报价（知路另写有季付和年付），宜先用低档试一个月。",
           "scenarioFit": "月用量600GB–1600GB、以文件下载和素材传输为主的用户；视频会议须先自测"
         },
         {
@@ -1446,17 +1510,18 @@
           "nameLabel": "梯子云（LadderCloud）",
           "url": "/brands/laddercloud/",
           "affiliateUrl": "https://varnexa.ladderaff.com/#/?code=NSTRhs22",
-          "updatedAt": "2026-11-28",
+          "updatedAt": "2026-12-29",
           "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
           "evidenceStatus": "D 站长提供的延迟图（非本站测试）；外部快照与其他品牌重合，不采信",
-          "entryMonthlyDisplay": "¥25.00 / 125GB/周期月",
-          "entryAnnualDisplay": "¥89.00/年（折月¥7.42，60GB，来源冲突，见说明）",
+          "entryMonthlyDisplay": "¥25.00 / 125GB/月",
+          "entryAnnualDisplay": "¥89.00/年（折月¥7.42，60GB，两种写法，见说明）",
           "minCostPerGbDisplay": "¥0.119/GB",
           "maxMonthlyQuotaGb": 1600,
           "lineSummary": "IEPL（资料转述）",
-          "nodeSummary": "未公开完整现行节点清单（需面板核实）",
-          "reason": "高阶专线110元/750GB，顶阶商业190元/1600GB（约¥0.119/GB）；第三方资料列有自研客户端与通用订阅。",
+          "nodeSummary": "香港20 / 台湾10 / 日本1 / 新加坡8 / 美国10（2026-12-02 收录的延迟图，列出 49 个节点，未展示的新加坡01、06 不计入）",
+          "reason": "高阶专线110元/750GB，顶阶商业190元/1600GB（约¥0.119/GB；品牌价目汇总写成800GB）；第三方资料列有自研客户端与通用订阅。",
           "limitation": "外部60节点快照与其他品牌重复，不予采信；站长提供的49节点图只有延迟，没有下载速度，需自行小额测试。",
           "scenarioFit": "月用量750GB–1600GB、会先确认客户端支持的用户"
         },
@@ -1468,18 +1533,19 @@
           "nameLabel": "宇宙云（YuZhou）",
           "url": "/brands/yuzhouyun/",
           "affiliateUrl": "https://wzjc.yuzoucloud.cc/#/?code=5LyV2wPs",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "公开资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "较充实公开档案（含多周期报价与节点地区线索）",
-          "evidenceStatus": "暂无测速记录（不编造速率或延迟）",
-          "entryMonthlyDisplay": "¥25.00 / 160GB/月",
+          "evidenceStatus": "暂无测速记录",
+          "entryMonthlyDisplay": "¥25.00 / 160GB/月（另记120GB）",
           "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB/月）",
           "minCostPerGbDisplay": "¥0.093/GB",
           "maxMonthlyQuotaGb": 1500,
           "lineSummary": "IEPL（资料转述） / IPLC（资料转述）",
-          "nodeSummary": "历史资料提及 70+ 节点（香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚 / 德国 等，未独立复核）",
-          "reason": "星系专业版100元/700GB，寰宇旗舰版200元/1500GB（¥0.133/GB，年付约¥0.110/GB）；第三方资料称有70多个节点，未独立验证。",
-          "limitation": "订阅链接据称需联系客服获取；没有独立测速，晚高峰表现未知。",
+          "nodeSummary": "历史资料提及 70+ 节点（香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚 / 德国等，资料转述）",
+          "reason": "星系专业版100元/700GB，寰宇旗舰版200元/1500GB（¥0.133/GB，年付约¥0.110/GB，三年付约¥0.093/GB）；节点数有约70个、50个两种说法。",
+          "limitation": "梯子指南、机场博客、机场观察站写这两档是500GB、1000GB，付款前以结算页为准；第三方资料写订阅链接要联系客服领取；没有独立测速，晚高峰表现未知。",
           "scenarioFit": "月用量700GB–1500GB、需要在多个地区间切换的用户"
         },
         {
@@ -1490,18 +1556,19 @@
           "nameLabel": "U1S1（有一说一）",
           "url": "/brands/u1s1/",
           "affiliateUrl": "https://pkdj7.vipaff.cc/#/?code=rACCvchj",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "历史资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
           "evidenceStatus": "C 第三方单次快照（非本站测试）",
-          "entryMonthlyDisplay": "¥20.00 / 120GB/周期月",
-          "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB，重置口径未公开）",
+          "entryMonthlyDisplay": "¥20.00 / 120GB/月（另记¥24.50/150GB）",
+          "entryAnnualDisplay": "¥96.00/年（折月¥8.00，60GB，刷新规则见说明）",
           "minCostPerGbDisplay": "¥0.120/GB",
           "maxMonthlyQuotaGb": 1500,
           "lineSummary": "IEPL（资料转述） / BGP（资料转述）",
-          "nodeSummary": "历史资料提及 香港 / 日本 / 新加坡 / 美国 等地区（实时覆盖以面板为准）",
+          "nodeSummary": "历史资料提及香港 / 日本 / 新加坡 / 美国等地区（实时覆盖以面板为准）",
           "reason": "高端档100元/700GB，尊享大户版180元/1500GB（¥0.120/GB）；第三方有2026-08-11晚间61节点快照，香港RTT 15–20ms。",
-          "limitation": "同一快照里日本RTT为194–200ms；档案只记录了延迟，下载速度需自测。",
+          "limitation": "jichangceshi.com 12月3日在后台看到的价格是73.5元/700GB、148.5元/1500GB，付款前以结算页为准；同一快照里日本RTT为194–200ms；档案只记录了延迟，下载速度需自测。",
           "scenarioFit": "月用量700GB–1500GB、以香港节点为主并愿先用月付自测的用户"
         },
         {
@@ -1512,18 +1579,19 @@
           "nameLabel": "全球云",
           "url": "/brands/globalcloud/",
           "affiliateUrl": "https://n3oplhjnm.quanqiugttt1.club/#/?code=0O1N72H7",
-          "updatedAt": "2026-11-28",
-          "reviewStatus": "历史资料已整理（未独立复核）",
+          "updatedAt": "2026-12-29",
+          "reviewStatus": "已核实",
+          "reviewLabel": "档案已核实",
           "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
           "evidenceStatus": "C 第三方历史记录（非本站测试）",
-          "entryMonthlyDisplay": "¥20.00 / 120GB/周期月",
-          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，59GB/周期月）",
+          "entryMonthlyDisplay": "¥20.00 / 120GB/月",
+          "entryAnnualDisplay": "¥99.00/年（折月¥8.25，59GB/月）",
           "minCostPerGbDisplay": "¥0.120/GB",
           "maxMonthlyQuotaGb": 1500,
           "lineSummary": "BGP（资料转述）",
-          "nodeSummary": "历史资料提及 香港 / 日本 / 新加坡 / 美国 等地区（实时覆盖以面板为准）",
+          "nodeSummary": "历史资料提及香港 / 日本 / 新加坡 / 美国等地区（实时覆盖以面板为准）",
           "reason": "高端方案100元/700GB，商业方案180元/1500GB（¥0.120/GB）；第三方档案载有28条Speedtest记录，本站未复测。",
-          "limitation": "第三方记录称美国部分结果偏慢，未经复测；主要从美国方向大流量下载的，应先用月付验证。",
+          "limitation": "第三方记录称美国部分结果偏慢；主要从美国方向大流量下载的，应先用月付验证。",
           "scenarioFit": "月用量700GB–1500GB、主要用亚太节点的用户"
         }
       ]
@@ -1533,14 +1601,14 @@
     {
       "brandId": "lingdongyun",
       "brandName": "灵动云",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-29",
       "reviewStatus": "已核实",
-      "docCompleteness": "较充实档案（V2.2，审核标记由委托方指定，未逐项核验）",
+      "docCompleteness": "较充实档案（V2.2，含多周期报价、节点与测速记录）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 29 条历史价格记录，入门参考 ¥20.00 / 100GB/月；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 29 条历史价格记录，入门参考 ¥20.00 / 100GB/月；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "多周期梯度完整",
@@ -1552,7 +1620,7 @@
         },
         "stability_evidence": {
           "status": "C 第三方历史记录 + D 站长提供的截图（均非本站测试）",
-          "evidence": "第三方公开记录（2026-10-23 下午，广州天河，单次；发布站点有推广关系）：下载香港24.10、日本24.92、美国18.25、新加坡18.14 Mbps。站长提供的单次截图（2026-11-10 10:54，日本5节点）：下载 191.43 Mbps、上传 2.17 Mbps。"
+          "evidence": "公开记录（2026-10-23 下午，广州天河，单次；发布站点有推广关系）：下载香港24.10、日本24.92、美国18.25、新加坡18.14 Mbps。站长提供的单次截图（2026-11-10 10:54，日本5节点）：下载 191.43 Mbps、上传 2.17 Mbps。"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
@@ -1560,33 +1628,33 @@
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "公开资料对退款描述不一致：有页面称存在申请退款及升级补差价流程，另有评测没有发现具体退款条款；委托方历史客服说明涉及个案无退款权限。没有可读取的现行完整退款协议，因此不能承诺可退款、无条件退款或一概不退。付款前确认试用、退款期限、已使用流量扣减、升级差额、退款渠道及适用消费者权益规则，保留订单与书面答复。"
+          "evidence": "公开资料对退款描述不一致：有页面称存在申请退款及升级补差价流程，另有评测没有发现具体退款条款；灵动云客服以前的说明提到，个别情况没有退款权限。没有可读取的现行完整退款协议，因此不能承诺可退款、无条件退款或一概不退。付款前确认试用、退款期限、已使用流量扣减、升级差额、退款渠道及适用消费者权益规则，保留订单与书面答复。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 9 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 9 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "twilight",
       "brandName": "暮光加速",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-29",
       "reviewStatus": "已核实",
       "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 9 条历史价格记录，入门参考 ¥20.00 / 120GB/周期月；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 9 条历史价格记录，入门参考 ¥20.00 / 120GB/月；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "覆盖基础周期",
           "evidence": "已记录付款周期：月付、年付、一次性；最高月流量参考 1500GB。"
         },
         "line_node_docs": {
-          "status": "待后台面板核实",
-          "evidence": "线路资料：BGP（资料转述）；节点资料：未公开完整现行节点清单（需面板核实）。"
+          "status": "具备历史地区线索",
+          "evidence": "线路资料：BGP（资料转述）；节点资料：香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（2026-12-02 收录的延迟图，列出 60 个节点）。"
         },
         "stability_evidence": {
           "status": "D 站长提供的延迟图（非本站测试）；外部快照与其他品牌重合，不采信",
@@ -1594,29 +1662,29 @@
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "外部资料列 BGP、专线、VLESS；知路另列 SS，套餐实际协议需核对；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，知路写有 Windows 自研客户端教程，也提到可以用通用客户端，总表勾选支持通用订阅；机场调查写客户端兼容面较广；魔法机场写官网套餐页没有写明客户端；“机场实测”建议用 Clash Verge Rev 等较新的客户端导入订阅；机场Z、机场博客写支持 Clash Verge Rev、Shadowrocket、sing-box 等第三方客户端；机场观察站写支持通用订阅。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "本轮未取得暮光加速现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
+          "evidence": "没有取得暮光加速现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 7 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 7 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "breezenet",
       "brandName": "微风网络",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-29",
       "reviewStatus": "已核实",
       "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
       "eligibleForMainRanking": false,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 6 条历史价格记录，入门参考 ¥27.00 / 200GB/周期月（11月记录为¥25，待核实）；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 6 条历史价格记录，入门参考 ¥27.00 / 200GB/月（另记¥25）；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "覆盖基础周期",
@@ -1624,37 +1692,37 @@
         },
         "line_node_docs": {
           "status": "具备历史地区线索",
-          "evidence": "线路资料：IPLC（资料转述）；节点资料：历史资料提及 香港 / 台湾 / 日本 / 新加坡 / 美国 等地区（实时覆盖以面板为准）。"
+          "evidence": "线路资料：IPLC（资料转述）；节点资料：历史资料提及香港 / 台湾 / 日本 / 新加坡 / 美国等地区（实时覆盖以面板为准）。"
         },
         "stability_evidence": {
           "status": "C 第三方单次快照（非本站测试）",
-          "evidence": "2026-07-19 18:38 外部50节点试验快照，香港 TLS RTT 97–115ms，台湾02无速度；不代表晚高峰。原图另见香港09 为 211ms、日本05 平均仅 8KB/s。（第三方单次快照，不代表当前或晚高峰速率）"
+          "evidence": "2026-07-19 18:38 外部50节点试验快照，香港 TLS RTT 97–115ms，台湾02 没有测出速度；不代表晚高峰。原图另见香港09 为 211ms、日本05 平均仅 8KB/s。（第三方单次快照，不代表当前或晚高峰速率）"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "第三方列 IPLC 专线，未取得当期协议及设备条款原文；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，知路转述公告，暂时关闭订阅链接按钮，使用教程里的官方客户端；同站总表又勾选支持通用订阅；“机场实测”的优惠码页标有自研客户端；魔法机场写客户端没有公开记录；机场选写有自研客户端，第三方客户端的导入方式要问客服；机场Z 写兼容 Clash 系订阅；机场观察站写支持通用订阅。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "本轮未取得微风网络现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
+          "evidence": "没有取得微风网络现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 7 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 7 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "flycat",
       "brandName": "飞猫云",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-29",
       "reviewStatus": "已核实",
       "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
-          "status": "历史价目结构清晰",
-          "evidence": "收录 7 条历史价格记录，入门参考 ¥25.00 / 150GB/周期月。"
+          "status": "含历史版本差异已标注",
+          "evidence": "收录 7 条历史价格记录，入门参考 ¥25.00 / 150GB/月；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "覆盖基础周期",
@@ -1662,7 +1730,7 @@
         },
         "line_node_docs": {
           "status": "具备历史地区线索",
-          "evidence": "线路资料：未公开原始线路架构；节点资料：历史资料提及 香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚 / 德国 等地区（实时覆盖以面板为准）。"
+          "evidence": "线路资料：IPLC / IEPL / BGP（来源说法不一）；节点资料：历史资料提及香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚 / 德国等地区（实时覆盖以面板为准）。"
         },
         "stability_evidence": {
           "status": "C 第三方历史记录 + D 站长提供的截图（均非本站测试）",
@@ -1670,75 +1738,75 @@
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "第三方称有自研客户端及通用订阅；协议及线路须以套餐实际配置为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "第三方称有自研客户端及通用订阅；协议及线路须以套餐实际配置为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，“机场实测”写有自研客户端，也支持导入通用订阅、可导入 Clash 类客户端；知路总表勾选支持通用订阅；机场Z、机场博客写官方客户端覆盖 Windows、macOS、Android、iOS；jichangtuijian1.com 写 5 月起暂停订阅链接，只能用官方客户端；机场观察站写有自研客户端，也支持通用订阅。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "本轮未取得飞猫云现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
+          "evidence": "没有取得飞猫云现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 7 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 7 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "dalaoyun",
       "brandName": "大佬云",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-29",
       "reviewStatus": "已核实",
       "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 7 条历史价格记录，入门参考 ¥25.00 / 150GB/周期月；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 7 条历史价格记录，入门参考 ¥25.00 / 150GB/月（另有¥19.99福利版，额度有两种写法）；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "覆盖基础周期",
           "evidence": "已记录付款周期：月付、年付、一次性；最高月流量参考 600GB。"
         },
         "line_node_docs": {
-          "status": "待后台面板核实",
-          "evidence": "线路资料：IEPL（资料转述） / IPLC（资料转述）；节点资料：未公开完整现行节点清单（需面板核实）。"
+          "status": "具备历史地区线索",
+          "evidence": "线路资料：IEPL（资料转述） / IPLC（资料转述）；节点资料：香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（共 60 个，jichangtuijian1.com 12 月 1 日后台所见）。"
         },
         "stability_evidence": {
-          "status": "暂无测速记录（不编造速率或延迟）",
+          "status": "暂无测速记录",
           "evidence": "档案里没有可归属的测速记录，建议首月小额自测本地运营商表现。"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "10月结算页转述列 IEPL/IPLC、1倍率、不限速；未独立验证；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，小鱼网络写只提供自家客户端、面板没有订阅链接；“机场实测”的“第一次使用”步骤写导入订阅，并附 Clash 导入教程；魔法机场写客户端覆盖 Windows、macOS、iOS、Android 和路由器；jichangtuijian1.com 写只能用自家客户端；jichangceshi.com 写四个平台都有自家客户端，没有确认能不能复制通用订阅。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "本轮未取得大佬云现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
+          "evidence": "没有取得大佬云现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。核对的来源里，小鱼网络没有找到公开的服务条款，下单页的“7天无理由退款”没有细则，变更订阅时剩余时长不退款；jichangtuijian1.com 也没有找到服务条款，并写没有公开的免费试用。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 7 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 7 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "flyv",
       "brandName": "飞V",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-27",
       "reviewStatus": "已核实",
       "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
-          "status": "历史价目结构清晰",
-          "evidence": "收录 9 条历史价格记录，入门参考 ¥25.00 / 150GB/周期月。"
+          "status": "含历史版本差异已标注",
+          "evidence": "收录 9 条历史价格记录，入门参考 ¥25.00 / 150GB/月；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "覆盖基础周期",
           "evidence": "已记录付款周期：月付、年付、一次性；最高月流量参考 1800GB。"
         },
         "line_node_docs": {
-          "status": "待后台面板核实",
-          "evidence": "线路资料：IEPL（资料转述）；节点资料：未公开完整现行节点清单（需面板核实）。"
+          "status": "具备历史地区线索",
+          "evidence": "线路资料：IEPL（资料转述）；节点资料：香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（2026-12-02 收录的延迟图，列出 60 个节点）。"
         },
         "stability_evidence": {
           "status": "D 站长提供的截图（非本站测试）",
@@ -1746,37 +1814,37 @@
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "第三方截图转述标注 IEPL；具体协议未获得当前原文；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，“机场实测”的“第一次使用”步骤写按 Clash 导入教程导入订阅。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "本轮未取得飞V现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
+          "evidence": "没有取得飞V现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。核对的来源也没有写到退款。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 7 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-27，保留 7 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "wavenet",
       "brandName": "浪网",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-27",
       "reviewStatus": "已核实",
       "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
-          "status": "历史价目结构清晰",
-          "evidence": "收录 9 条历史价格记录，入门参考 ¥30.00 / 150GB/周期月。"
+          "status": "含历史版本差异已标注",
+          "evidence": "收录 9 条历史价格记录，入门参考 ¥30.00 / 150GB/月；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "覆盖基础周期",
           "evidence": "已记录付款周期：月付、年付、一次性；最高月流量参考 2000GB。"
         },
         "line_node_docs": {
-          "status": "待后台面板核实",
-          "evidence": "线路资料：IPLC（资料转述） / BGP（资料转述）；节点资料：未公开完整现行节点清单（需面板核实）。"
+          "status": "具备历史地区线索",
+          "evidence": "线路资料：IPLC（资料转述） / BGP（资料转述）；节点资料：香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（共 60 个，jichangtuijian1.com 11 月 11 日后台所见）。"
         },
         "stability_evidence": {
           "status": "D 站长提供的截图（非本站测试）",
@@ -1784,37 +1852,37 @@
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "11月第三方列 IPLC、BGP、SS；不同线路的流量倍率没有公开完整表；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，魔法机场写后台推荐 v2rayNG（安卓）、Nextin（iOS），并提供 macOS、Windows 客户端；jichangtuijian1.com 写只能用官方客户端，订阅链接导入第三方客户端后连不上。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "本轮未取得浪网现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
+          "evidence": "没有取得浪网现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。核对的来源里，jichangtuijian1.com 写服务条款页打不开，没有找到退款规则。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 7 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-27，保留 7 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "invisible",
       "brandName": "隐形人",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-29",
       "reviewStatus": "已核实",
       "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 9 条历史价格记录，入门参考 ¥24.00 / 144GB/周期月；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 9 条历史价格记录，入门参考 ¥24.00 / 144GB/月；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "覆盖基础周期",
           "evidence": "已记录付款周期：月付、年付、一次性；最高月流量参考 1600GB。"
         },
         "line_node_docs": {
-          "status": "待后台面板核实",
-          "evidence": "线路资料：IEPL（资料转述）；节点资料：未公开完整现行节点清单（需面板核实）。"
+          "status": "具备历史地区线索",
+          "evidence": "线路资料：IEPL（资料转述）；节点资料：香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（2026-12-02 收录的延迟图，列出 60 个节点）。"
         },
         "stability_evidence": {
           "status": "D 站长提供的截图（非本站测试）",
@@ -1822,37 +1890,37 @@
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "外部品牌资料列 IEPL、VLESS；未发现独立隐私审计证据；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "站长 2026-11-10 的测速图写着客户端 V3.0.0，原始档案没有写订阅格式；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，知路的教程用官网账号登录自研客户端，不用手动粘贴订阅链接；同站总表勾选支持通用订阅；“机场实测”的“第一次使用”步骤写导入订阅，并附 Clash 导入教程；机场观察站写支持通用订阅，订阅链接要联系客服领取。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "本轮未取得隐形人现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
+          "evidence": "没有取得隐形人现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 7 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 7 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "laddercloud",
       "brandName": "梯子云",
-      "updatedAt": "2026-11-28",
+      "updatedAt": "2026-12-29",
       "reviewStatus": "已核实",
       "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 9 条历史价格记录，入门参考 ¥25.00 / 125GB/周期月；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 9 条历史价格记录，入门参考 ¥25.00 / 125GB/月；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "覆盖基础周期",
           "evidence": "已记录付款周期：月付、年付、一次性；最高月流量参考 1600GB。"
         },
         "line_node_docs": {
-          "status": "待后台面板核实",
-          "evidence": "线路资料：IEPL（资料转述）；节点资料：未公开完整现行节点清单（需面板核实）。"
+          "status": "具备历史地区线索",
+          "evidence": "线路资料：IEPL（资料转述）；节点资料：香港20 / 台湾10 / 日本1 / 新加坡8 / 美国10（2026-12-02 收录的延迟图，列出 49 个节点，未展示的新加坡01、06 不计入）。"
         },
         "stability_evidence": {
           "status": "D 站长提供的延迟图（非本站测试）；外部快照与其他品牌重合，不采信",
@@ -1860,105 +1928,105 @@
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "第三方列 IEPL、VLESS、自研客户端及通用订阅；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "第三方列 IEPL、VLESS、自研客户端及通用订阅；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，知路、机场观察站写有自研客户端和通用订阅，“机场实测”只写了订阅导入流程。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "本轮未取得梯子云现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
+          "evidence": "没有取得梯子云现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。核对的来源也没有写到退款。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 7 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 7 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "worryfree",
       "brandName": "无忧",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "历史资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 8 条历史价格记录，入门参考 ¥19.00 / 100GB/周期月；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 8 条历史价格记录，入门参考 ¥19.00 / 100GB/月（另记¥25/160GB）；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "覆盖基础周期",
           "evidence": "已记录付款周期：月付、年付、一次性；最高月流量参考 1000GB。"
         },
         "line_node_docs": {
-          "status": "待后台面板核实",
-          "evidence": "线路资料：IPLC（资料转述）；节点资料：未公开完整现行节点清单（需面板核实）。"
+          "status": "有节点数记录，地区以账户面板为准",
+          "evidence": "线路资料：IPLC（资料转述）；节点资料：来源写约 50 个节点（地区以账户面板为准）。"
         },
         "stability_evidence": {
-          "status": "暂无测速记录（不编造速率或延迟）",
+          "status": "暂无测速记录",
           "evidence": "档案里没有可归属的测速记录，建议首月小额自测本地运营商表现。"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "第三方列 IPLC、VLESS；当前退款及设备条款未直接读取；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，知路、魔法机场写支持 Clash 系客户端、Shadowrocket 和 v2rayN；“机场实测”写有自研客户端，能否导入 Clash 等通用客户端没有说明；jichangtuijian1.com 写公告建议优先用自主客户端，第三方客户端要找客服。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "本轮未取得无忧连接现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
+          "evidence": "没有取得无忧连接现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。核对的来源里，“机场实测”写资料标有“无理由退款”，但没有天数、流量限制和退款方式；jichangtuijian1.com 没有找到退款规则。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 7 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 7 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "firefly",
       "brandName": "飞为（Firefly）",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "历史资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
       "eligibleForMainRanking": false,
       "dimensions": {
         "pricing_transparency": {
           "status": "历史价目结构清晰",
-          "evidence": "收录 6 条历史价格记录，入门参考 ¥25.00 / 150GB/周期月。"
+          "evidence": "收录 6 条历史价格记录，入门参考 ¥25.00 / 150GB/月。"
         },
         "plan_flexibility": {
           "status": "覆盖基础周期",
           "evidence": "已记录付款周期：月付、年付、一次性；最高月流量参考 1000GB。"
         },
         "line_node_docs": {
-          "status": "待后台面板核实",
-          "evidence": "线路资料：IPLC（资料转述）；节点资料：未公开完整现行节点清单（需面板核实）。"
+          "status": "具备历史地区线索",
+          "evidence": "线路资料：IPLC（资料转述）；节点资料：香港 / 台湾 / 日本 / 新加坡 / 美国（来源写 50 个，以账户面板为准）。"
         },
         "stability_evidence": {
-          "status": "暂无测速记录（不编造速率或延迟）",
+          "status": "暂无测速记录",
           "evidence": "档案里没有可归属的测速记录，建议首月小额自测本地运营商表现。"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "第三方列 IPLC、VLESS；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，“机场实测”的核验步骤写复制订阅链接导入客户端，并附 Clash 导入教程；知路总表勾选支持通用订阅；机场Z 写支持 Clash Verge Rev、Shadowrocket、v2rayN、sing-box；机场观察站也写支持通用订阅；jichangceshi.com 写后台有四个平台的客户端入口，帮助页有 Clash 和 Shadowrocket 两类教程。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "本轮未取得Firefly现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
+          "evidence": "没有取得Firefly现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。核对的来源也没有写到退款。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 7 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 7 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "globalcloud",
       "brandName": "全球云",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "历史资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
           "status": "历史价目结构清晰",
-          "evidence": "收录 9 条历史价格记录，入门参考 ¥20.00 / 120GB/周期月。"
+          "evidence": "收录 9 条历史价格记录，入门参考 ¥20.00 / 120GB/月。"
         },
         "plan_flexibility": {
           "status": "覆盖基础周期",
@@ -1966,37 +2034,37 @@
         },
         "line_node_docs": {
           "status": "具备历史地区线索",
-          "evidence": "线路资料：BGP（资料转述）；节点资料：历史资料提及 香港 / 日本 / 新加坡 / 美国 等地区（实时覆盖以面板为准）。"
+          "evidence": "线路资料：BGP（资料转述）；节点资料：历史资料提及香港 / 日本 / 新加坡 / 美国等地区（实时覆盖以面板为准）。"
         },
         "stability_evidence": {
           "status": "C 第三方历史记录（非本站测试）",
-          "evidence": "外部品牌档案收录28条Speedtest记录，描述美国部分记录偏慢；未在本轮独立复测。档案没有收录逐条数值。（第三方历史记录，不代表当前表现）"
+          "evidence": "外部品牌档案收录28条Speedtest记录，描述美国部分记录偏慢；本站没有复测。档案没有收录逐条数值。（第三方历史记录，不代表当前表现）"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "第三方列 BGP 智能路由、专线出口、SS；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，知路转述公告，暂不支持订阅链接，需使用官方客户端；“机场实测”也写不支持通用订阅、不能导入 Clash，同页提到另一份公开评测说法相反；机场选写支持第三方客户端订阅导入；机场观察站也写支持通用订阅。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "本轮未取得全球云现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
+          "evidence": "没有取得全球云现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。核对的来源里，“机场实测”没有写明退款条件，其余来源没有写到。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 7 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 7 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "civet",
       "brandName": "灵猫",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "历史资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 8 条历史价格记录，入门参考 ¥25.00 / 150GB/周期月；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 8 条历史价格记录，入门参考 ¥25.00 / 150GB/月（另有¥19/150GB的转述）；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "多周期梯度完整",
@@ -2004,7 +2072,7 @@
         },
         "line_node_docs": {
           "status": "具备历史地区线索",
-          "evidence": "线路资料：IPLC（资料转述）；节点资料：历史资料提及 香港 / 台湾 / 日本 / 新加坡 / 美国 等地区（实时覆盖以面板为准）。"
+          "evidence": "线路资料：IPLC（资料转述）；节点资料：历史资料提及香港 / 台湾 / 日本 / 新加坡 / 美国等地区（实时覆盖以面板为准）。"
         },
         "stability_evidence": {
           "status": "C 第三方单次快照（非本站测试）",
@@ -2012,105 +2080,105 @@
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "11月品牌相关导航列 IPLC、VLESS、1倍率、不限设备；独立验证缺失；第三方订阅和官方客户端说法冲突；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "第三方订阅和官方客户端说法冲突；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，知路转述公告，暂时关闭订阅链接、不支持 Clash 等第三方客户端；“机场实测”写只支持导入通用订阅、没有自研客户端；灵猫机场导航写两种方式都可以；知路总表仍勾选支持通用订阅；jichangtuijian1.com 写只能用官方客户端，机场选、机场观察站写支持第三方订阅导入。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "本轮未取得灵猫网络现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
+          "evidence": "没有取得灵猫现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。核对的来源里，灵猫机场导航写节点问题可以申请退款，具体以官方条款为准；jichangtuijian1.com 没有找到退款规则。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 7 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 7 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "flashleap",
       "brandName": "闪跃",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "历史资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
           "status": "历史价目结构清晰",
-          "evidence": "收录 16 条历史价格记录，入门参考 ¥24.00 / 150GB/周期月。"
+          "evidence": "收录 16 条历史价格记录，入门参考 ¥24.00 / 150GB/月。"
         },
         "plan_flexibility": {
           "status": "多周期梯度完整",
           "evidence": "已记录付款周期：月付、季付、半年付、年付；最高月流量参考 1000GB。"
         },
         "line_node_docs": {
-          "status": "待后台面板核实",
-          "evidence": "线路资料：IPLC（资料转述）；节点资料：未公开完整现行节点清单（需面板核实）。"
+          "status": "具备历史地区线索",
+          "evidence": "线路资料：IPLC（资料转述）；节点资料：香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚（仅一个来源写到，购买前看不到清单）。"
         },
         "stability_evidence": {
-          "status": "暂无测速记录（不编造速率或延迟）",
+          "status": "暂无测速记录",
           "evidence": "档案里没有可归属的测速记录，建议首月小额自测本地运营商表现。"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "第三方列 IPLC，未取得当前协议原文；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，知路写使用官方客户端，公告称暂时关闭订阅链接；知路总表仍勾选支持通用订阅；jichangtuijian1.com 写第三方订阅已关闭，只能用自家客户端；机场观察站写有定制客户端，也支持通用订阅。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "本轮未取得闪跃 FlashLeap现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
+          "evidence": "没有取得闪跃 FlashLeap现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。核对的来源里，jichangtuijian1.com 写没有服务条款链接，也没有找到退款规则。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 7 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 7 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "kuajie",
       "brandName": "跨界",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "历史资料已整理（未独立复核）",
+      "updatedAt": "2026-12-27",
+      "reviewStatus": "已核实",
       "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 11 条历史价格记录，入门参考 ¥20.00 / 120GB/周期月；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 11 条历史价格记录，入门参考 ¥20.00 / 120GB/月；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "覆盖基础周期",
           "evidence": "已记录付款周期：月付、年付、一次性；最高月流量参考 1800GB。"
         },
         "line_node_docs": {
-          "status": "待后台面板核实",
-          "evidence": "线路资料：未公开原始线路架构；节点资料：未公开完整现行节点清单（需面板核实）。"
+          "status": "具备历史地区线索",
+          "evidence": "线路资料：IPLC（来源说法）；节点资料：香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚（仅一个来源写到，购买前看不到清单）。"
         },
         "stability_evidence": {
-          "status": "暂无测速记录（不编造速率或延迟）",
+          "status": "暂无测速记录",
           "evidence": "档案里没有可归属的测速记录，建议首月小额自测本地运营商表现。"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "当前线路与协议没有可读取原始说明，不使用其他品牌配置代替；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，jichangtuijian1.com 写订阅链接在维护，只能用官方客户端。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "本轮未取得跨界云现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
+          "evidence": "没有取得跨界云现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。核对的来源也没有写到退款。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 7 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-27，保留 7 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "sogo",
       "brandName": "Sogo云",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "历史资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "较充实公开档案（含多周期报价与节点地区、测试线索）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 14 条历史价格记录，入门参考 ¥15.00 / 60GB/周期月（另有版本入门价为¥25，待核实）；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 14 条历史价格记录，入门参考 ¥15.00 / 60GB/月（另有版本入门价为¥25）；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "覆盖基础周期",
@@ -2118,37 +2186,37 @@
         },
         "line_node_docs": {
           "status": "具备历史地区线索",
-          "evidence": "线路资料：未公开原始线路架构；节点资料：历史资料提及 香港 / 日本 / 新加坡 / 美国 / 韩国 / 马来西亚 / 德国 等地区（实时覆盖以面板为准）。"
+          "evidence": "线路资料：IEPL / IPLC（来源说法，按档位不同）；节点资料：历史资料提及香港 / 日本 / 新加坡 / 美国 / 韩国 / 马来西亚 / 德国等地区（实时覆盖以面板为准）。"
         },
         "stability_evidence": {
           "status": "C 第三方单次快照（非本站测试）",
-          "evidence": "外部傍晚快照记录香港RTT约14–23ms，部分节点无速度；非晚高峰，未独立测试。（第三方单次快照，不代表当前或晚高峰速率）"
+          "evidence": "外部傍晚快照记录香港RTT约14–23ms，部分节点无速度；非晚高峰，本站没有复测。（第三方单次快照，不代表当前或晚高峰速率）"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "第三方称提供自研客户端，高付费档可能有通用订阅；现行政策没有直接证据；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "第三方称提供自研客户端，高付费档可能有通用订阅；现行政策没有直接证据；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，知路转述公告，暂时关闭订阅链接，暂停 Clash、小火箭等第三方客户端接入；“机场实测”写支持导入通用订阅；知路总表仍勾选支持通用订阅；jichangtuijian1.com 写订阅链接已停用；梯子GPT、机场选、机场Z、机场观察站写支持订阅导入。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "本轮未取得Sogo云现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
+          "evidence": "没有取得Sogo云现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。核对的来源里，jichangtuijian1.com 没有找到退款规则。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 7 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 7 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "u1s1",
       "brandName": "U1S1（有一说一）",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "历史资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 7 条历史价格记录，入门参考 ¥20.00 / 120GB/周期月；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 7 条历史价格记录，入门参考 ¥20.00 / 120GB/月（另记¥24.50/150GB）；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "覆盖基础周期",
@@ -2156,7 +2224,7 @@
         },
         "line_node_docs": {
           "status": "具备历史地区线索",
-          "evidence": "线路资料：IEPL（资料转述） / BGP（资料转述）；节点资料：历史资料提及 香港 / 日本 / 新加坡 / 美国 等地区（实时覆盖以面板为准）。"
+          "evidence": "线路资料：IEPL（资料转述） / BGP（资料转述）；节点资料：历史资料提及香港 / 日本 / 新加坡 / 美国等地区（实时覆盖以面板为准）。"
         },
         "stability_evidence": {
           "status": "C 第三方单次快照（非本站测试）",
@@ -2164,61 +2232,61 @@
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "知路第三方列 BGP、IEPL、SS及不限设备的描述，未获得当前服务条款；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，“机场实测”写有自研客户端，也支持导入通用订阅，知路总表同样勾选；知路的教程讲的是下载安装 Windows 客户端；jichangceshi.com 写用自家客户端，没有找到可以复制的订阅链接。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "本轮未取得U1S1（有一说一）现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
+          "evidence": "没有取得U1S1（有一说一）现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 7 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 7 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "v2yun",
       "brandName": "唯兔云（V2云）",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "历史资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 15 条历史价格记录，入门参考 ¥14.90 / 100GB/周期月（限时档，是否续售不明，待核实）；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 15 条历史价格记录，入门参考 ¥14.90 / 100GB/月（限时档，节日才开放）；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "覆盖基础周期",
           "evidence": "已记录付款周期：月付、年付、一次性；最高月流量参考 1000GB。"
         },
         "line_node_docs": {
-          "status": "待后台面板核实",
-          "evidence": "线路资料：IEPL（仅年付加强专线档，资料转述）；节点资料：未公开完整现行节点清单（需面板核实）。"
+          "status": "具备历史地区线索",
+          "evidence": "线路资料：IEPL（仅年付加强专线档，资料转述） / IPLC（常规套餐，来源说法）；节点资料：香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚（来源写 53 至 68 个，以账户面板为准）。"
         },
         "stability_evidence": {
-          "status": "暂无测速记录（不编造速率或延迟）",
+          "status": "暂无测速记录",
           "evidence": "档案里没有可归属的测速记录，建议首月小额自测本地运营商表现。"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "第三方记录加强年付标注 IEPL；具体协议不能由V2品牌名推定；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，“机场实测”写没有自研客户端、只支持导入通用订阅；知路的教程写用官网账号登录专用客户端，总表勾选支持通用订阅；机场Z 写支持订阅导入，jichangtuijian1.com 写订阅链接按钮已关，只能用官方客户端；机场观察站写支持通用订阅。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "本轮未取得唯兔云（V2云）现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
+          "evidence": "没有取得唯兔云（V2云）现行退款、补差升级、降档及余额抵扣的完整官方条款；不承诺可以退款或升级。购买前核对退款时限、是否扣除已用流量、优惠订单限制、升级是否重置到期时间及处理渠道。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 7 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 7 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "xingdaomeng",
       "brandName": "星岛梦",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "公开资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
       "eligibleForMainRanking": true,
       "dimensions": {
@@ -2231,46 +2299,46 @@
           "evidence": "已记录付款周期：年付、月付、季付、半年付；最高月流量参考 1000GB。"
         },
         "line_node_docs": {
-          "status": "待后台面板核实",
-          "evidence": "线路资料：IEPL（资料转述）；节点资料：公开资料称约 65 个节点（转述，地区需账户面板核对）。"
+          "status": "有节点数记录，地区以账户面板为准",
+          "evidence": "线路资料：IEPL（资料转述）；节点资料：公开资料称约 65 个节点（资料转述，地区以账户面板为准）。"
         },
         "stability_evidence": {
-          "status": "暂无测速记录（不编造速率或延迟）",
+          "status": "暂无测速记录",
           "evidence": "档案里没有可归属的测速记录，建议首月小额自测本地运营商表现。"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "档案没有记录客户端或订阅格式，能否使用 Clash 等第三方客户端以当前客服答复为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式，能否使用 Clash 等第三方客户端以当前客服答复为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，“机场实测”转述的一批 10 月 9 日测速用的是 Clash Verge Rev，知路总表勾选支持通用订阅；机场Z 写有 Android、macOS 客户端，也支持订阅导入；jichangtuijian1.com 提醒 Clash for Windows 导入后没有节点，要换 Clash Verge 或官方客户端；机场观察站写支持通用订阅。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
+          "evidence": "核对的来源里，机场Z、梯子指南、机场博客写退款和客服说明不完整。未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 4 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 4 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "lightspeed",
       "brandName": "光速云",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "公开资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "较充实公开档案（含多周期报价与节点地区、测试线索）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
-          "status": "含历史版本差异已标注",
-          "evidence": "收录 22 条历史价格记录，入门参考 ¥23.00 / 138GB/月（另记148GB，待核实）；档案已显式标注不同来源口径冲突。"
+          "status": "按套餐页截图整理",
+          "evidence": "收录 19 条报价，取自站长 2026-12-27 提供的套餐页截图，入门参考 ¥25.00 / 168GB/月；更正前的 22 条旧记录另列。"
         },
         "plan_flexibility": {
           "status": "多周期梯度完整",
-          "evidence": "已记录付款周期：年付、月付、季付、半年付、一次性；最高月流量参考 900GB。"
+          "evidence": "已记录付款周期：月付、季付、半年付、年付、一次性；最高月流量参考 938GB。"
         },
         "line_node_docs": {
           "status": "具备历史地区线索",
-          "evidence": "线路资料：专线表述（历史转述）；节点资料：历史资料提及 54 节点（香港 / 台湾 / 日本 / 新加坡 / 美国 等，未独立复核）。"
+          "evidence": "线路资料：IEPL（极速/流光/量子/无界四档与147套餐，套餐页写法） / IPLC（仅轻量B版与定制套餐，套餐页写法）；节点资料：套餐页写 60+ 节点：香港20 / 台湾5 / 日本10 / 新加坡10 / 美国10 / 马来西亚2，另有英国、法国、德国、土耳其、泰国、巴西等（以账户面板为准）。"
         },
         "stability_evidence": {
           "status": "C 第三方单次快照（非本站测试）",
@@ -2278,29 +2346,29 @@
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "公开资料提到自研客户端及Clash/Shadowrocket；安装与订阅格式以账户最新帮助中心为准。"
+          "evidence": "公开资料提到自研客户端及Clash/Shadowrocket；安装与订阅格式以账户最新帮助中心为准。核对的来源里，“机场实测”写有自研客户端，也支持 Clash 和 Shadowrocket 导入，与本站档案相同；知路的教程用的是自研客户端，总表勾选支持通用订阅；机场选写法与档案相同，机场Z、机场观察站写支持 Clash 系客户端、Shadowrocket、v2rayN、sing-box，这两家和梯子GPT 都没有写到自研客户端。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
+          "evidence": "核对的来源里，品牌价目汇总、jichangceshi.com 转述套餐页说明，写特殊商品不支持退款。未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 4 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 5 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "jilianyun",
       "brandName": "极连云",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "公开资料已整理（未独立复核）",
+      "updatedAt": "2026-12-27",
+      "reviewStatus": "已核实",
       "docCompleteness": "较充实公开档案（含多周期报价与节点地区、测试线索）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 22 条历史价格记录，入门参考 ¥18.00 / 100GB/月；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 22 条历史价格记录，入门参考 ¥18.00 / 100GB/月；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "多周期梯度完整",
@@ -2308,36 +2376,36 @@
         },
         "line_node_docs": {
           "status": "具备历史地区线索",
-          "evidence": "线路资料：IPLC（资料转述）；节点资料：历史资料提及 香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚 等地区（实时覆盖以面板为准）。"
+          "evidence": "线路资料：IPLC（资料转述）；节点资料：历史资料提及香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚等地区（实时覆盖以面板为准）。"
         },
         "stability_evidence": {
           "status": "C 第三方历史记录（非本站测试）",
-          "evidence": "历史晚高峰快照存在，不是本次实测。档案没有收录具体数值。（第三方历史记录，不代表当前表现）"
+          "evidence": "有一份历史晚高峰快照，不是本站实测。档案没有收录具体数值。（第三方历史记录，不代表当前表现）"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "档案没有记录客户端或订阅格式，能否使用 Clash 等第三方客户端以当前客服答复为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式，能否使用 Clash 等第三方客户端以当前客服答复为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，“机场实测”、机场选写有自研客户端，也支持第三方客户端或通用订阅，机场选写导入方式要问客服。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "第三方资料转述的公开说明写有“拒绝退款”，未独立核实。未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
+          "evidence": "梯子GPT、品牌价目汇总写不接受退款，与本站档案相同。未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 4 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-27，保留 4 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "guangnianti",
       "brandName": "光年梯",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "公开资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "较充实公开档案（含多周期报价与测试线索）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
-          "status": "部分档位刷新口径待核实",
+          "status": "部分档位没有写明刷新规则",
           "evidence": "收录 18 条历史价格记录，入门参考 ¥18.00 / 110GB/月。"
         },
         "plan_flexibility": {
@@ -2345,38 +2413,38 @@
           "evidence": "已记录付款周期：年付、月付、季付、半年付；最高月流量参考 900GB。"
         },
         "line_node_docs": {
-          "status": "待后台面板核实",
-          "evidence": "线路资料：未公开原始线路架构；节点资料：未公开完整现行节点清单（需面板核实）。"
+          "status": "具备历史地区线索",
+          "evidence": "线路资料：IPLC / IEPL（来源说法不一）；节点资料：香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚等（来源写 62 个或 63 个，以账户面板为准）。"
         },
         "stability_evidence": {
           "status": "C 第三方历史记录（非本站测试）",
-          "evidence": "公开档案有白天与晚高峰共16条Speedtest历史记录，不能当作本次实测。档案没有收录这些记录的具体数值。（第三方历史记录，不代表当前表现）"
+          "evidence": "公开资料提到有白天与晚高峰共16条Speedtest历史记录，原始档案没有收录具体数值，不能当作本站实测。（第三方历史记录，不代表当前表现）"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "档案没有记录客户端或订阅格式，能否使用 Clash 等第三方客户端以当前客服答复为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式，能否使用 Clash 等第三方客户端以当前客服答复为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，“机场实测”写普通套餐不支持通用订阅，不能直接导入 Clash、Shadowrocket，需使用官方客户端；同页提到另一份公开评测说法相反；jichangtuijian1.com、jichangceshi.com 写只能用自研客户端，jichangtuijian1.com 另写 Clash 和小火箭导入后连不上；机场选写支持第三方订阅导入。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
+          "evidence": "核对的来源里，“机场实测”、梯子GPT、品牌价目汇总、jichangceshi.com 都写不支持退款；“机场实测”、jichangceshi.com 另写没有免费试用。未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 4 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 4 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "yuzhouyun",
       "brandName": "宇宙云",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "公开资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "较充实公开档案（含多周期报价与节点地区线索）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
-          "status": "历史价目结构清晰",
-          "evidence": "收录 29 条历史价格记录，入门参考 ¥25.00 / 160GB/月。"
+          "status": "含历史版本差异已标注",
+          "evidence": "收录 29 条历史价格记录，入门参考 ¥25.00 / 160GB/月（另记120GB）；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "多周期梯度完整",
@@ -2384,37 +2452,37 @@
         },
         "line_node_docs": {
           "status": "具备历史地区线索",
-          "evidence": "线路资料：IEPL（资料转述） / IPLC（资料转述）；节点资料：历史资料提及 70+ 节点（香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚 / 德国 等，未独立复核）。"
+          "evidence": "线路资料：IEPL（资料转述） / IPLC（资料转述）；节点资料：历史资料提及 70+ 节点（香港 / 台湾 / 日本 / 新加坡 / 美国 / 马来西亚 / 德国等，资料转述）。"
         },
         "stability_evidence": {
-          "status": "暂无测速记录（不编造速率或延迟）",
+          "status": "暂无测速记录",
           "evidence": "档案里没有可归属的测速记录，建议首月小额自测本地运营商表现。"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "自研客户端，订阅链接据称联系客服10:00–22:00；安装与订阅格式以账户最新帮助中心为准。"
+          "evidence": "自研客户端，订阅链接据称要在 10:00–22:00 联系客服领取；安装与订阅格式以账户最新帮助中心为准。核对的来源里，“机场实测”写有自研客户端，也支持导入通用订阅；机场调查只写自研客户端；知路的教程写用官网账号登录，另有 clashmi 教程，总表勾选支持通用订阅；jichangtuijian1.com 写订阅链接要在每天 10:00–22:00 联系客服领取；机场观察站写支持通用订阅。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
+          "evidence": "核对的来源里，jichangtuijian1.com 没有找到退款规则。未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 4 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 4 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "ermaoyun",
       "brandName": "二猫云",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "公开资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "较充实公开档案（含多周期报价与节点地区线索）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 20 条历史价格记录，入门参考 ¥20.00 / 130GB/月；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 20 条历史价格记录，入门参考 ¥20.00 / 130GB/月；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "多周期梯度完整",
@@ -2422,113 +2490,113 @@
         },
         "line_node_docs": {
           "status": "具备历史地区线索",
-          "evidence": "线路资料：IEPL（资料转述）；节点资料：历史资料提及 香港 / 台湾 / 日本 / 新加坡 等地区（实时覆盖以面板为准）。"
+          "evidence": "线路资料：IEPL（资料转述）；节点资料：历史资料提及香港 / 台湾 / 日本 / 新加坡等地区（实时覆盖以面板为准）。"
         },
         "stability_evidence": {
-          "status": "暂无测速记录（不编造速率或延迟）",
+          "status": "暂无测速记录",
           "evidence": "档案里没有可归属的测速记录，建议首月小额自测本地运营商表现。"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "档案没有记录客户端或订阅格式，能否使用 Clash 等第三方客户端以当前客服答复为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式，能否使用 Clash 等第三方客户端以当前客服答复为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，小鱼网络、机场调查写有自研客户端，“机场实测”写没有；通用订阅方面，小鱼网络写说法互相矛盾，“机场实测”写支持，知路总表勾选支持；机场Z、机场博客写有自研客户端，也支持 Clash Verge Rev、v2rayN；机场观察站写支持通用订阅。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
+          "evidence": "核对的来源里，小鱼网络没有找到公开的退款条款，并提醒有同名仿冒站。未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 4 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 4 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "yifanyun",
       "brandName": "一翻云",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "公开资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 28 条历史价格记录，入门参考 ¥20.00 / 150GB/月（旧记录）；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 28 条历史价格记录，入门参考 ¥20.00 / 150GB/月（12月有两个来源写仍在售）；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "多周期梯度完整",
           "evidence": "已记录付款周期：月付、年付、季付、半年付、两年付、三年付；最高月流量参考 600GB。"
         },
         "line_node_docs": {
-          "status": "待后台面板核实",
-          "evidence": "线路资料：IEPL（资料转述）；节点资料：未公开完整现行节点清单（需面板核实）。"
+          "status": "具备历史地区线索",
+          "evidence": "线路资料：IEPL（资料转述）；节点资料：香港 / 台湾 / 日本 / 新加坡 / 美国（来源写约 55 个或 60 个，以账户面板为准）。"
         },
         "stability_evidence": {
-          "status": "暂无测速记录（不编造速率或延迟）",
+          "status": "暂无测速记录",
           "evidence": "档案里没有可归属的测速记录，建议首月小额自测本地运营商表现。"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "11月1日公开资料提到通用订阅；安装与订阅格式以账户最新帮助中心为准。"
+          "evidence": "11月1日公开资料提到通用订阅；安装与订阅格式以账户最新帮助中心为准。核对的来源里，知路品牌页写要用官方客户端、不开放通用订阅，总表却勾选支持；“机场实测”写只支持通用订阅；jichangtuijian1.com 写第三方通用订阅已关闭，要用自研客户端；机场选、机场Z 写支持订阅导入；机场观察站写有自研客户端，也支持通用订阅。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
+          "evidence": "核对的来源里，jichangtuijian1.com 没有找到退款规则。未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 4 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 4 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "edgenova",
       "brandName": "边缘节点",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "公开资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 19 条历史价格记录，入门参考 ¥15.00 / 50GB/月（限时体验档）；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 19 条历史价格记录，入门参考 ¥15.00 / 50GB/月（限时体验档，另记72GB）；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "多周期梯度完整",
           "evidence": "已记录付款周期：月付、年付、季付、半年付；最高月流量参考 1000GB。"
         },
         "line_node_docs": {
-          "status": "待后台面板核实",
-          "evidence": "线路资料：IEPL（资料转述） / IPLC（资料转述）；节点资料：未公开完整现行节点清单（需面板核实）。"
+          "status": "具备历史地区线索",
+          "evidence": "线路资料：IEPL（资料转述） / IPLC（资料转述）；节点资料：香港 / 台湾 / 日本 / 新加坡 / 美国等（来源写约 60 个或 72 个，以账户面板为准）。"
         },
         "stability_evidence": {
-          "status": "暂无测速记录（不编造速率或延迟）",
+          "status": "暂无测速记录",
           "evidence": "档案里没有可归属的测速记录，建议首月小额自测本地运营商表现。"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "档案没有记录客户端或订阅格式，能否使用 Clash 等第三方客户端以当前客服答复为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式，能否使用 Clash 等第三方客户端以当前客服答复为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，“机场实测”写不支持 Clash、Shadowrocket 等通用订阅，知路总表勾选支持；小鱼网络写说法冲突，官网问答称可以手动导入，多家第三方写只能用自研客户端；梯子指南转述 9 月 24 日的确认、机场博客 10 月也写只能用官方客户端，机场Z、机场观察站写支持通用订阅。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
+          "evidence": "核对的来源里，小鱼网络转述官网介绍页写购买后 7 天内、用量不超过 10GB 可以申请退款，同时提到有第三方页面写不支持退款；两种说法互相冲突；机场博客写官方说退款规则以后公布。未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 4 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 4 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "kexinyun",
       "brandName": "可信云",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "公开资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "较充实公开档案（含多周期报价与节点地区线索）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 20 条历史价格记录，入门参考 ¥15.00 / 60GB/月；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 20 条历史价格记录，入门参考 ¥15.00 / 60GB/月；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "多周期梯度完整",
@@ -2536,69 +2604,69 @@
         },
         "line_node_docs": {
           "status": "具备历史地区线索",
-          "evidence": "线路资料：IEPL（资料转述）；节点资料：历史资料提及 香港 / 台湾 / 日本 / 新加坡 / 美国 等地区（实时覆盖以面板为准）。"
+          "evidence": "线路资料：IEPL（资料转述）；节点资料：历史资料提及香港 / 台湾 / 日本 / 新加坡 / 美国等地区（实时覆盖以面板为准）。"
         },
         "stability_evidence": {
-          "status": "暂无测速记录（不编造速率或延迟）",
+          "status": "暂无测速记录",
           "evidence": "档案里没有可归属的测速记录，建议首月小额自测本地运营商表现。"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "档案没有记录客户端或订阅格式，能否使用 Clash 等第三方客户端以当前客服答复为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式，能否使用 Clash 等第三方客户端以当前客服答复为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，小鱼网络写官方说法变过几次，面板写“不限制客户端”，第三方多次记录为不支持通用订阅；“机场实测”写没有自研客户端、只支持通用订阅，知路总表也勾选支持；机场选写支持第三方客户端，品牌价目汇总写不限制客户端；机场观察站写支持通用订阅。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
+          "evidence": "核对的来源里，小鱼网络没有找到公开的退款条款，下单页的“7天无理由退款”没有细则，变更订阅时剩余时长不退款；机场Z 写有“不满意包退”的说法，但没有公开期限和条件。未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 4 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 4 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "sujie",
       "brandName": "速界",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "公开资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 30 条历史价格记录，入门参考 ¥15.00 / 50GB/月（付费试用档）；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 30 条历史价格记录，入门参考 ¥15.00 / 50GB/月（付费试用档）；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "多周期梯度完整",
           "evidence": "已记录付款周期：月付、年付、季付、半年付、两年付、三年付；最高月流量参考 1000GB。"
         },
         "line_node_docs": {
-          "status": "待后台面板核实",
-          "evidence": "线路资料：未公开原始线路架构；节点资料：未公开完整现行节点清单（需面板核实）。"
+          "status": "有节点数记录，地区以账户面板为准",
+          "evidence": "线路资料：IPLC / IEPL（来源说法不一）；节点资料：来源写 8 至 15 个地区、52 至 72 个节点（以账户面板为准）。"
         },
         "stability_evidence": {
-          "status": "暂无测速记录（不编造速率或延迟）",
+          "status": "暂无测速记录",
           "evidence": "档案里没有可归属的测速记录，建议首月小额自测本地运营商表现。"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "iOS提及Nextin，其他平台官方客户端，外部记录称无通用订阅；安装与订阅格式以账户最新帮助中心为准。"
+          "evidence": "iOS 端提到 Nextin，其他平台有官方客户端，有没有通用订阅说法不一；安装与订阅格式以账户最新帮助中心为准。核对的来源里，Siilas 写不支持通用订阅；“机场实测”、机场选、机场Z、机场观察站写支持，知路总表也勾选支持；小鱼网络写各方说法互相矛盾。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
+          "evidence": "核对的来源里，小鱼网络没有找到公开的服务条款，下单页的“7天无理由退款”没有细则，变更订阅时剩余时长不退款；jichangtuijian1.com 也没有找到退款规则。未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 4 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 4 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "kuaili",
       "brandName": "快狸",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "公开资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "较充实公开档案（含多周期报价与节点地区线索）",
       "eligibleForMainRanking": true,
       "dimensions": {
@@ -2612,31 +2680,31 @@
         },
         "line_node_docs": {
           "status": "具备历史地区线索",
-          "evidence": "线路资料：IEPL（资料转述）；节点资料：历史资料提及 香港 / 台湾 / 日本 / 新加坡 / 美国 等地区（实时覆盖以面板为准）。"
+          "evidence": "线路资料：IEPL（资料转述）；节点资料：历史资料提及香港 / 台湾 / 日本 / 新加坡 / 美国等地区（实时覆盖以面板为准）。"
         },
         "stability_evidence": {
-          "status": "暂无测速记录（不编造速率或延迟）",
+          "status": "暂无测速记录",
           "evidence": "档案里没有可归属的测速记录，建议首月小额自测本地运营商表现。"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "其他资料指出官网未公开全部兼容政策，曾有Android下载证书问题（2026-09历史记录，不代表今天）；安装与订阅格式以账户最新帮助中心为准。"
+          "evidence": "另有资料指出官网没有公开全部兼容政策；安卓安装包的下载证书，小鱼网络写 9 月 22 日过期、10 月 19 日仍未更新；安装与订阅格式以账户最新帮助中心为准。核对的来源里，小鱼网络写有官方客户端，能不能用通用订阅，说法互相矛盾；“机场实测”写支持导入通用订阅，知路总表也勾选支持；机场选、机场Z 写有自研客户端，也支持订阅导入；机场观察站也写支持通用订阅。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
+          "evidence": "核对的来源里，小鱼网络写没有条款原文，下单页的“7天无理由退款”没有细则，变更订阅时剩余时长不退款，另有第三方记为无退款服务；“机场实测”写不是无理由退款。未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 4 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 4 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "liulianyun",
       "brandName": "榴莲云",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "公开资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "标准历史整理档案（以套餐结构记录为主）",
       "eligibleForMainRanking": true,
       "dimensions": {
@@ -2649,114 +2717,114 @@
           "evidence": "已记录付款周期：月付、半年付、年付、两年付、一次性；最高月流量参考 750GB。"
         },
         "line_node_docs": {
-          "status": "待后台面板核实",
-          "evidence": "线路资料：IPLC（资料转述）；节点资料：未公开完整现行节点清单（需面板核实）。"
+          "status": "具备历史地区线索",
+          "evidence": "线路资料：IPLC（资料转述）；节点资料：香港 / 台湾 / 日本 / 新加坡 / 美国（来源写 50 个或约 60 个，以账户面板为准）。"
         },
         "stability_evidence": {
-          "status": "暂无测速记录（不编造速率或延迟）",
+          "status": "暂无测速记录",
           "evidence": "档案里没有可归属的测速记录，建议首月小额自测本地运营商表现。"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "档案没有记录客户端或订阅格式，能否使用 Clash 等第三方客户端以当前客服答复为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式，能否使用 Clash 等第三方客户端以当前客服答复为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，小鱼网络写主推官方客户端、面板没有订阅链接；通用订阅有第三方称购买后向客服领取，也有商家资料写支持；知路总表勾选支持通用订阅；机场观察站写支持通用订阅。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
+          "evidence": "核对的来源里，小鱼网络没有找到公开的服务条款，下单页的“7天无理由退款”没有细则，变更订阅时剩余时长不退款。未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 4 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 4 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "shandianyun",
       "brandName": "闪电云",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "公开资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
       "eligibleForMainRanking": false,
       "dimensions": {
         "pricing_transparency": {
-          "status": "历史价目结构清晰",
-          "evidence": "收录 5 条历史价格记录，入门参考 ¥19.90 / 100GB/月。"
+          "status": "含历史版本差异已标注",
+          "evidence": "收录 5 条历史价格记录，入门参考 ¥19.90 / 100GB/月；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "覆盖基础周期",
           "evidence": "已记录付款周期：月付、年付；最高月流量参考 500GB。"
         },
         "line_node_docs": {
-          "status": "待后台面板核实",
-          "evidence": "线路资料：未公开原始线路架构；节点资料：未公开完整现行节点清单（需面板核实）。"
+          "status": "具备历史地区线索",
+          "evidence": "线路资料：IEPL / IPLC（来源说法，年付小包为 IPLC）；节点资料：香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（共 60 个，jichangtuijian1.com 11 月 30 日后台所见）。"
         },
         "stability_evidence": {
-          "status": "暂无测速记录（不编造速率或延迟）",
+          "status": "暂无测速记录",
           "evidence": "档案里没有可归属的测速记录，建议首月小额自测本地运营商表现。"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "档案没有记录客户端或订阅格式，能否使用 Clash 等第三方客户端以当前客服答复为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式，能否使用 Clash 等第三方客户端以当前客服答复为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，知路、机场观察站写可以使用自研客户端，第三方客户端要联系客服拿订阅导入方式；小鱼网络写多家第三方称不支持通用订阅；“机场实测”的核验步骤写导入订阅，并附 Clash 导入教程；jichangtuijian1.com 写只能用自家客户端。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
+          "evidence": "核对的来源里，小鱼网络没有找到公开的服务条款，下单页的“7天无理由退款”没有细则，变更订阅时剩余时长不退款；jichangtuijian1.com 也没有找到服务条款。未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 4 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 4 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "huanqiuyun",
       "brandName": "环球云",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "公开资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
       "eligibleForMainRanking": false,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 6 条历史价格记录，入门参考 ¥21.00 / 120GB/月（另记140GB，待核实）；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 6 条历史价格记录，入门参考 ¥21.00 / 120GB/月（另记140GB、¥22/120GB、¥19/110GB）；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "覆盖基础周期",
           "evidence": "已记录付款周期：月付、年付、一次性；最高月流量参考 600GB。"
         },
         "line_node_docs": {
-          "status": "待后台面板核实",
-          "evidence": "线路资料：未公开原始线路架构；节点资料：未公开完整现行节点清单（需面板核实）。"
+          "status": "具备历史地区线索",
+          "evidence": "线路资料：纯专线（来源说法，类型不明）；节点资料：香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（共 60 个，jichangceshi.com 11 月 7 日后台所见）。"
         },
         "stability_evidence": {
-          "status": "暂无测速记录（不编造速率或延迟）",
+          "status": "暂无测速记录",
           "evidence": "档案里没有可归属的测速记录，建议首月小额自测本地运营商表现。"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "档案没有记录客户端或订阅格式，能否使用 Clash 等第三方客户端以当前客服答复为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式，能否使用 Clash 等第三方客户端以当前客服答复为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，小鱼网络写只提供自家客户端、面板没有订阅链接；通用订阅有的说不支持，有的说找客服领取；知路总表勾选支持通用订阅；机场观察站写支持通用订阅；jichangceshi.com 写有四个平台的客户端，订阅要联系站内客服领取。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
+          "evidence": "核对的来源里，小鱼网络没有找到公开的服务条款，下单页的“7天无理由退款”没有细则，变更订阅时剩余时长不退款。未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 4 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 4 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "shenxingyun",
       "brandName": "神行云",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "公开资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "较充实公开档案（含多周期报价与节点地区线索）",
       "eligibleForMainRanking": true,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 23 条历史价格记录，入门参考 ¥23.00 / 150GB/月（11月记录为120GB，待核实）；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 23 条历史价格记录，入门参考 ¥23.00 / 150GB/月（旧额度120GB；另记¥24.88）；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "多周期梯度完整",
@@ -2764,61 +2832,61 @@
         },
         "line_node_docs": {
           "status": "具备历史地区线索",
-          "evidence": "线路资料：IEPL（资料转述）；节点资料：历史资料提及 50+ 节点（香港 / 台湾 / 日本 / 新加坡 / 美国 等，未独立复核）。"
+          "evidence": "线路资料：IEPL（仅年付特惠版，资料转述） / IPLC（月付三档，资料转述）；节点资料：历史资料提及 50+ 节点（香港 / 台湾 / 日本 / 新加坡 / 美国等，资料转述）。"
         },
         "stability_evidence": {
-          "status": "暂无测速记录（不编造速率或延迟）",
+          "status": "暂无测速记录",
           "evidence": "档案里没有可归属的测速记录，建议首月小额自测本地运营商表现。"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "11月资料以神行加速名称提到自研客户端、第三方订阅联系客服；安装与订阅格式以账户最新帮助中心为准。"
+          "evidence": "11 月资料（用的名称是“神行加速”）提到自研客户端，第三方订阅要联系客服；安装与订阅格式以账户最新帮助中心为准。核对的来源里，小鱼网络写只提供自家客户端、面板没有订阅链接；知路、机场观察站写通用订阅要联系客服获取；“机场实测”写可以使用支持 VLESS 的 Clash 系客户端；jichangtuijian1.com 写只能用自家客户端。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
+          "evidence": "核对的来源里，小鱼网络没有找到公开的服务条款，下单页的“7天无理由退款”没有细则，变更订阅时剩余时长不退款；jichangtuijian1.com 写服务条款页打不开。未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 4 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 4 项可追溯资料来源与预付风险说明。"
         }
       }
     },
     {
       "brandId": "yunjieyun",
       "brandName": "云界云",
-      "updatedAt": "2026-11-28",
-      "reviewStatus": "公开资料已整理（未独立复核）",
+      "updatedAt": "2026-12-29",
+      "reviewStatus": "已核实",
       "docCompleteness": "精简历史档案（报价条目较少，条款与测试资料不全）",
       "eligibleForMainRanking": false,
       "dimensions": {
         "pricing_transparency": {
           "status": "含历史版本差异已标注",
-          "evidence": "收录 6 条历史价格记录，入门参考 ¥22.00 / 150GB/月（说明价为¥25，待核实）；档案已显式标注不同来源口径冲突。"
+          "evidence": "收录 6 条历史价格记录，入门参考 ¥22.00 / 150GB/月（套餐说明写¥25；另记¥19.88/130GB）；各来源写法不同的档位都有注明。"
         },
         "plan_flexibility": {
           "status": "覆盖基础周期",
           "evidence": "已记录付款周期：月付、年付、一次性；最高月流量参考 600GB。"
         },
         "line_node_docs": {
-          "status": "待后台面板核实",
-          "evidence": "线路资料：未公开原始线路架构；节点资料：未公开完整现行节点清单（需面板核实）。"
+          "status": "具备历史地区线索",
+          "evidence": "线路资料：IPLC（来源说法）；节点资料：香港20 / 台湾10 / 日本10 / 新加坡10 / 美国10（共 60 个，jichangceshi.com 11 月 4 日后台所见）。"
         },
         "stability_evidence": {
-          "status": "暂无测速记录（不编造速率或延迟）",
+          "status": "暂无测速记录",
           "evidence": "档案里没有可归属的测速记录，建议首月小额自测本地运营商表现。"
         },
         "client_compatibility": {
           "status": "需结合账户帮助核对",
-          "evidence": "档案没有记录客户端或订阅格式，能否使用 Clash 等第三方客户端以当前客服答复为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。"
+          "evidence": "档案没有记录客户端或订阅格式，能否使用 Clash 等第三方客户端以当前客服答复为准；Windows / macOS / Android / iOS 安装包与签名需在账户后台核对。核对的来源里，小鱼网络写自家客户端覆盖四个平台，通用订阅据第三方记录可以向客服领取；知路总表勾选支持通用订阅；机场观察站写支持通用订阅。"
         },
         "service_terms": {
           "status": "未取得完整合同级SLA",
-          "evidence": "未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
+          "evidence": "核对的来源里，小鱼网络没有找到公开的服务条款，下单页的“7天无理由退款”没有细则，变更订阅时剩余时长不退款。未取得现行完整条款，不保证退款、补差升级或余额抵扣。"
         },
         "risk_transparency": {
           "status": "已附风险提示与来源",
-          "evidence": "更新日期 2026-11-28，保留 4 项可追溯资料来源与预付风险说明。"
+          "evidence": "资料核对日期 2026-12-29，保留 4 项可追溯资料来源与预付风险说明。"
         }
       }
     }

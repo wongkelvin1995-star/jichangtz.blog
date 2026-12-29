@@ -2,8 +2,24 @@
 import GazetteLayout from '../../layouts/GazetteLayout.astro';
 import AffiliateLink from '../../components/AffiliateLink.astro';
 import airports from '../../data/airports.json';
+import evaluation from '../../data/evaluation.json';
 import ldyTests from '../../data/lingdongyun-tests.json';
 import { canonicalUrl } from '../../lib/site';
+import { ARCHIVE_ONLY, lineOthersNote, namedSitesNote, planPageNames } from '../../lib/archive';
+
+// 卡片上的套餐概况取综合榜“推荐理由”的第一段（括号里的分号不算分段），太短时连同下一段
+const firstPart = (text: string) => {
+  const parts = text.replace(/。$/, '').split(/；(?![^（]*）)/);
+  let out = parts[0];
+  for (const part of parts.slice(1)) {
+    if (out.length >= 30) break;
+    out += `；${part}`;
+  }
+  return `${out}。`;
+};
+const overviews = new Map(evaluation.rankings.overall.items.map((item) => [item.brandId, firstPart(item.reason)]));
+const lineText = (b: (typeof airports)[number]) => [b.lineInfo.summary, lineOthersNote(b.lineInfo)].filter(Boolean).join('；');
+const cardText = airports.map((b) => `${b.entryMonthlyDisplay} ${b.lineInfo.summary} ${overviews.get(b.brandId)}`).join(' ');
 
 const itemListSchema = {
   '@context': 'https://schema.org',
@@ -37,7 +53,7 @@ const itemListSchema = {
       本目录收录 34 家机场的资料档案。目录序号（01–34）沿用资料库管理编号，不代表性能高低。每家都有独立详情页，列出历史报价表、流量重置口径、线路节点线索、优缺点与 20 条 FAQ。
     </p>
     <div class="gazette-disclosure-bar" style="margin-bottom:0;">
-      <strong>信息透明声明：</strong>综合榜按同一编号列出全部 34 家，专项榜只选入部分品牌。资料较少或存在价格冲突的品牌也完整列在这里，缺少的部分会注明，本站不打分。各品牌的注册入口均为<a href="/disclosure/">推广链接</a>。
+      <strong>信息透明声明：</strong>综合榜按同一编号列出全部 34 家，专项榜只选入部分品牌。资料较少或存在价格冲突的品牌也完整列在这里，缺少的部分会注明，本站不打分。“档案已核实”指这一家的每条报价都与公开来源逐条对照过{planPageNames && `（${planPageNames}对照的是站长提供的套餐页截图）`}，逐条的结果写在品牌页的套餐表里，没有找到相同记录的单独标“{ARCHIVE_ONLY}”；它不代表服务商确认，详见<a href="/editorial-policy/">编辑原则</a>。{namedSitesNote(cardText, '卡片里写到的')}各品牌的注册入口均为<a href="/disclosure/">推广链接</a>。
     </div>
   </section>
 
@@ -48,7 +64,7 @@ const itemListSchema = {
           <div>
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; margin-bottom:6px;">
               <span class="gazette-badge gazette-badge--primary">档案 #{b.orderCode}</span>
-              <span class="gazette-badge">{b.reviewStatus === '已核实' ? '档案已核实' : b.reviewStatus}</span>
+              <span class="gazette-badge">{b.reviewLabel}</span>
             </div>
             <h2 style="font-size:21px; margin-bottom:6px;">
               <a href={b.url} style="text-decoration:none; color:var(--text-main);">
@@ -56,17 +72,17 @@ const itemListSchema = {
               </a>
             </h2>
             <p class="gazette-meta" style="margin-bottom:8px;">
-              入门参考：{b.entryMonthlyDisplay} · 报价记录：{b.planCount} 条 · 线路：{b.lineInfo.summary}
+              入门参考：{b.entryMonthlyDisplay} · 报价记录：{b.planCount} 条 · 线路：{lineText(b)}
             </p>
             <p style="font-size:14px; line-height:1.7; margin-bottom:10px;">
-              {b.intro.slice(0, 110)}{b.intro.length > 110 ? '…' : ''}
+              {overviews.get(b.brandId)}
             </p>
             {b.brandId === 'lingdongyun' && (
               <div style="background: rgba(132, 44, 59, 0.05); border: 1px solid rgba(132, 44, 59, 0.2); padding: 8px 12px; margin-bottom: 10px; font-size: 0.85rem; border-radius: 2px;">
                 <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
                   <span>
                     <strong style="color:var(--primary);">延迟摘要（{ldyTests.testDate} 客户端截图，站长提供）：</strong>
-                    {ldyTests.kpis.totalNodes} 个有读数的节点 · {ldyTests.kpis.totalRegions} 个地区 · 最低 {ldyTests.kpis.minLatency} · 平均 {ldyTests.kpis.avgLatency}
+                    {ldyTests.kpis.totalNodes} 个有读数的节点 · {ldyTests.kpis.totalRegions} 个地区 · 最低 {ldyTests.kpis.minLatency} · 平均 {ldyTests.kpis.avgLatency}（新加坡读数偏低，见记录说明）
                   </span>
                   <a href="/brands/lingdongyun/#network-performance" style="color: var(--primary); font-weight: bold; text-decoration: underline;">
                     查看完整节点延迟记录 →

@@ -3,7 +3,7 @@ order: 8
 slug: "airport-review-method"
 title: "机场测评标准：七个维度如何评估"
 seo_title: "机场测评标准：七个维度如何评估 - 机场推荐"
-description: "详述机场测评七大核心指标的权重分配、资料采样规范、证据分级方法，以及长周期预付风险与推广关系的披露要求。"
+description: "详述机场测评七大核心指标的权重分配、资料采样规范、测速证据要求，以及长周期预付风险与推广关系的披露要求。"
 category: "测评方法"
 published_at: "2026-11-30"
 updated_at: "2026-12-26"

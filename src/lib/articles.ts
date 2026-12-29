@@ -24,7 +24,7 @@ export interface ArticleMeta {
 const ARTICLES_DIR = path.join(process.cwd(), 'content', 'articles', 'published');
 
 const DEFAULT_BASIS_NOTE =
-  '本文依据 34 家机场 2026-11-28 归档资料撰写，价格与测速均为历史记录，不代表当期结算价或实时表现，也不含虚构的用户口碑。';
+  '本文依据 34 家机场 2026-11-28 归档资料撰写，引用的报价在 2026 年 12 月与公开来源逐条对照过；价格与测速均为历史记录，不代表当期结算价或实时表现，也不含虚构的用户口碑。';
 
 function parseArticleFile(filename: string): ArticleMeta {
   const fullPath = path.join(ARTICLES_DIR, filename);

@@ -7,6 +7,11 @@ const airports = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'data', '
 const articlesDir = path.join(ROOT, 'content', 'articles', 'published');
 
 const errors = [];
+const notices = [];
+
+// 报价后来按套餐页截图更正的品牌（planPage）：plans 是截图里的报价，previousPlans 是更正前的旧记录。
+// 全站总数和全站核对那天的条数，都按原始档案的报价计算
+const archiveRows = (b) => (b.planPage ? b.previousPlans : b.plans);
 
 if (airports.length !== 34) {
   errors.push(`Expected 34 airports, got ${airports.length}`);
@@ -25,6 +30,11 @@ for (const b of airports) {
   if (shownPrices !== b.plans.length * 2) {
     errors.push(`Brand page ${b.brandId} shows ${shownPrices / 2} price records, data has ${b.plans.length}`);
   }
+  // 更正过的品牌必须同时列出旧记录，不能悄悄换掉
+  const shownOld = (html.match(/class="bp-old-row"/g) || []).length;
+  if (shownOld !== b.previousPlans.length || Boolean(b.planPage) !== shownOld > 0) {
+    errors.push(`Brand page ${b.brandId} shows ${shownOld} replaced price records, data has ${b.previousPlans.length}`);
+  }
   if (!html.includes(b.brandName)) {
     errors.push(`Brand page missing brandName: ${b.brandId}`);
   }
@@ -37,15 +47,134 @@ for (const b of airports) {
   if (/Lorem ipsum|TODO|TBD|待补充占位/i.test(html)) {
     errors.push(`Brand page contains placeholder text: ${b.brandId}`);
   }
+  if (!html.includes('id="check-record"')) {
+    errors.push(`Brand page does not show its check record: ${b.brandId}`);
+  }
+  if (html.includes('[object Object]')) {
+    errors.push(`Brand page prints a raw object instead of text: ${b.brandId}`);
+  }
+}
+
+// “已核实”与更新日期只能来自核对台账 content/data/verification.json：
+// 有来源写着相同价格和额度的报价才能标“已核实”，没有的只能标“仅见原始档案”，而且要列进品牌页的核对记录；
+// 更新日期必须等于该品牌最近一次核对的日期（单独复核过的品牌在台账里另有 date，取较晚的一天）
+const ARCHIVE_ONLY = '仅见原始档案';
+const ledger = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'data', 'verification.json'), 'utf8'));
+const checkedOn = (brandId) => [ledger.brands[brandId]?.date, ledger.date].filter(Boolean).sort().at(-1);
+const lastChecked = Object.keys(ledger.brands).map(checkedOn).sort().at(-1);
+if (lastChecked > new Date().toLocaleDateString('sv-SE')) {
+  errors.push(`verification.json is dated in the future: ${lastChecked}`);
+}
+for (const b of airports) {
+  // 更正前的旧记录（previousPlans）对照台账的 previous，它们也算进全站的条数
+  const checkOf = (p, old) => ledger.brands[b.brandId]?.[old ? 'previous' : 'plans']?.[`${p.name}|${p.cycle}`];
+  const pagePath = path.join(DIST, 'brands', b.brandId, 'index.html');
+  const page = fs.existsSync(pagePath) ? fs.readFileSync(pagePath, 'utf8').replace(/<[^>]+>/g, '') : '';
+  for (const p of [...b.plans, ...b.previousPlans]) {
+    const old = !b.plans.includes(p);
+    const check = checkOf(p, old);
+    const sourced = Boolean(check && check.price === p.price && check.quota === p.quotaRaw && check.same.length > 0);
+    if (sourced !== p.priceStatusLabel.startsWith('已核实 · ')) {
+      errors.push(`${b.brandId} / ${p.name}（${p.cycle}）is labelled "${p.priceStatusLabel}", but it has ${sourced ? 'a' : 'no'} matching source`);
+    }
+    if (!old && p.sourceCount === 0 && (p.priceStatusLabel !== ARCHIVE_ONLY || !page.includes(`${ARCHIVE_ONLY}的档位：`))) {
+      errors.push(`${b.brandId} / ${p.name}（${p.cycle}）has no source, but the page does not say so`);
+    }
+  }
+  if (b.reviewStatus === '已核实' && b.plans.some((p) => p.sourceCount === null)) {
+    errors.push(`${b.brandId} is marked 已核实, but some price records were not checked after the last change`);
+  }
+  // 标签后半段的意思写在 src/lib/archive.ts 的 CHECK_NOTES；build-data.mjs 增改了标签而那边没有跟上时，图例会漏掉
+  for (const note of new Set(b.plans.map((p) => p.checkNote).filter(Boolean))) {
+    if (!b.planPage && !page.includes(`“${note}”，`)) errors.push(`Brand page ${b.brandId} does not explain the label "已核实 · ${note}"`);
+  }
+  if (!ledger.brands[b.brandId]) {
+    errors.push(`${b.brandId} has no entry in verification.json`);
+  } else if (b.updatedAt !== checkedOn(b.brandId)) {
+    errors.push(`${b.brandId}: updatedAt ${b.updatedAt} is not the date of the last check (${checkedOn(b.brandId)})`);
+  }
+  // 核对之后又改过的报价会显示“尚未核对”，不算错误，但要提醒重新核对
+  const changed = b.plans.filter((p) => p.sourceCount === null);
+  if (changed.length > 0) {
+    notices.push(`${b.brandId}: ${changed.length} price records changed after the last check, e.g. ${changed[0].name}（${changed[0].cycle}）`);
+  }
 }
 
 // 新增文章时同步修改此数；用于发现文章被误删或漏建
 const EXPECTED_ARTICLES = 17;
 const EXPECTED_PLANS = 491;
 
-const planTotal = airports.reduce((sum, b) => sum + b.plans.length, 0);
+const planTotal = airports.reduce((sum, b) => sum + archiveRows(b).length, 0);
 if (planTotal !== EXPECTED_PLANS) {
   errors.push(`Expected ${EXPECTED_PLANS} historical plan records, got ${planTotal}`);
+}
+
+// 更新日志里要有每一次核对的条目。只有最近一次的条数能和现在的数据比对，条数按原始档案的报价计算；更早的条目写的是当天的结果，不再改动
+const updatesPage = path.join(DIST, 'updates', 'index.html');
+if (fs.existsSync(updatesPage)) {
+  const updatesHtml = fs.readFileSync(updatesPage, 'utf8');
+  const entryOn = (date) => updatesHtml.split(`<strong>${date} · `).slice(1).map((part) => part.split(/<strong>20\d\d-/)[0].replace(/<[^>]+>/g, '')).join('\n');
+  // required：全站核对的条目必须写出这些条数；只重新核对个别品牌的条目可以不写，写了就要对
+  const compare = (date, stated, required = false) => {
+    const text = entryOn(date);
+    if (!text) errors.push(`/updates/ has no entry for the check on ${date}`);
+    for (const [pattern, actual] of stated) {
+      const found = text.match(pattern);
+      if (!found) {
+        if (required) errors.push(`/updates/ (${date}) does not state the count ${pattern}, the data has ${actual}`);
+      } else if (Number(found[1]) !== actual) errors.push(`/updates/ (${date}) says "${found[0]}", the data has ${actual}`);
+    }
+  };
+  for (const date of new Set([ledger.date, ...Object.keys(ledger.brands).map(checkedOn)])) compare(date, []);
+  if (notices.length === 0) {
+    const rows = airports.flatMap(archiveRows);
+    // 以后再做全站核对时，之前已按截图更正的品牌，对照的是更正后的报价；只重新核对个别品牌的条目不比这个总数
+    const compared = airports.flatMap((b) => (b.planPage && b.planPage.date < lastChecked ? b.plans : archiveRows(b)));
+    compare(lastChecked, [
+      ...(ledger.date === lastChecked ? [[/把 (\d+) 条报价/, compared.length]] : []),
+      [/(\d+) 条原始报价/, rows.length],
+      [/现在有 (\d+) 条找到相同记录/, rows.filter((p) => p.sourceCount > 0).length],
+      [/另外 (\d+) 条仅见于原始档案/, rows.filter((p) => p.sourceCount === 0).length],
+      [/(\d+) 家都标为“档案已核实”/, airports.filter((b) => b.reviewStatus === '已核实').length],
+    ], ledger.dateTo === lastChecked);
+  }
+  // 报价按套餐页截图更正过的品牌：那一天的条目要写到这一家和它现在的报价条数
+  for (const b of airports.filter((x) => x.planPage)) {
+    const text = entryOn(b.planPage.date);
+    if (!text.includes(b.brandName) || !text.includes(`${b.plans.length} 条报价`)) {
+      errors.push(`/updates/ entry for ${b.planPage.date} does not mention ${b.brandName} with its ${b.plans.length} price records`);
+    }
+  }
+}
+
+// 核对结果统一写成“已核实 · 某某”“仅见原始档案”或“尚未核对”；只有一个来源、数字有出入的，由后半段的说明和品牌页的“资料核对记录”写明。这里只检查改版前的旧写法有没有漏改
+const OLD_MARKS = /待核实|部分已核实|尚未核实|未核实|未独立核实|未独立验证|没有独立核实|找不到来源|没有找到来源|未找到来源|来源冲突/;
+for (const entry of fs.readdirSync(DIST, { recursive: true }).map(String).filter((name) => name.endsWith('.html'))) {
+  const mark = fs.readFileSync(path.join(DIST, entry), 'utf8').match(OLD_MARKS);
+  if (mark) errors.push(`${entry.replace(/\\/g, '/')} still shows the old label "${mark[0]}"`);
+}
+
+// 这些页面的正文写有核对日期或核对结果；重新核对之后，它们在 page-updates.json 里的日期也要更新，否则 sitemap 仍是旧日期
+const pageDates = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'data', 'page-updates.json'), 'utf8')).pages;
+// 每一页至少要登记到哪一天：
+// 列出全部 34 家价格或更新日期的几页，要跟到最近一次核对，只核对了个别品牌也一样
+const listsAllBrands = ['/', '/best-airports/', '/brands/', '/compare/', '/ranking/', '/updates/'];
+// 说明“哪些品牌取自套餐页截图”的几页，要跟到最近一次收到截图的那天（之后只是重新核对、价格没有变，就不用再改）
+const { rankings } = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'data', 'evaluation.json'), 'utf8'));
+const lastPlanPage = airports.map((b) => b.planPage?.date || '').sort().at(-1);
+const corrected = airports.filter((b) => lastPlanPage && b.planPage?.date === lastPlanPage).map((b) => b.brandId);
+const namesPlanPages = corrected.length
+  ? ['/about/', '/ai-tools/', '/budget/', '/disclosure/', '/editorial-policy/', '/high-speed/', '/streaming/', '/value/', ...Object.values(rankings).filter((list) => list.items.some((i) => corrected.includes(i.brandId))).map((list) => list.url)]
+  : [];
+// 关于页和编辑原则页写着“某日至某日逐条对照过”，要跟到补查完的那一天
+const printsCheckDates = ['/about/', '/editorial-policy/'];
+const neededSince = (route) =>
+  [ledger.date, listsAllBrands.includes(route) && lastChecked, namesPlanPages.includes(route) && lastPlanPage, printsCheckDates.includes(route) && ledger.dateTo].filter(Boolean).sort().at(-1);
+const latePages = [
+  ...new Set([...printsCheckDates, '/beginners/', '/budget/', '/disclosure/', '/high-traffic/', '/stable/', '/value/', ...listsAllBrands, ...namesPlanPages]),
+].filter((route) => (pageDates[route]?.date || '') < neededSince(route));
+if (latePages.length > 0) {
+  notices.push(`page-updates.json is older than the last check: ${latePages.join(' ')}`);
 }
 
 // 刷新口径不明或来源有冲突的报价不能算每 GB 单价
@@ -57,19 +186,35 @@ for (const b of airports) {
   }
 }
 
-// 榜单文字里写到的“N元/NGB”必须能在该品牌的报价里找到，防止写出不存在的套餐
-const { rankings } = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'data', 'evaluation.json'), 'utf8'));
+// 榜单文字里写到的“N元/NGB”必须能在该品牌的报价里找到，防止写出不存在的套餐；只有不足说明可以另写其他来源的数字，而且要在台账里登记过。报价条数和截图日期也要和数据一致
 for (const list of Object.values(rankings)) {
   for (const item of list.items) {
-    const { plans } = airports.find((b) => b.brandId === item.brandId);
+    const { plans, planPage } = airports.find((b) => b.brandId === item.brandId);
     const text = `${item.reason} ${item.limitation} ${item.scenarioFit}`.replace(/\s/g, '');
-    for (const [pair, price, gb] of text.matchAll(/(\d+(?:\.\d+)?)元\/(\d+)GB/g)) {
-      if (!plans.some((p) => p.price === Number(price) && p.quotaDisplay.startsWith(`${gb}GB`))) {
-        errors.push(`${list.url} ${item.brandId}: "${pair}" is not in the price records`);
+    const count = item.reason.match(/(?:^|收录)\s*(\d+)\s*条报价/);
+    if (count && Number(count[1]) !== plans.length) errors.push(`${list.url} ${item.brandId}: says "${count[0].trim()}", the data has ${plans.length}`);
+    const shotOn = text.match(/站长(20\d\d-\d\d-\d\d)提供的套餐页截图/);
+    if (shotOn && shotOn[1] !== planPage?.date) errors.push(`${list.url} ${item.brandId}: says "${shotOn[0]}", the screenshots are dated ${planPage?.date}`);
+    // 榜单上方印着更新日期；榜内品牌按截图更正之后，这个日期也要跟着改
+    if (planPage && list.updatedAt < planPage.date) errors.push(`${list.url} is dated ${list.updatedAt}, but ${item.brandId} was corrected on ${planPage.date}`);
+    const noted = Object.values(ledger.brands[item.brandId]?.plans || {}).flatMap((check) => check.other || []);
+    for (const key of ['reason', 'limitation', 'scenarioFit']) {
+      for (const [pair, price, gb] of item[key].replace(/\s/g, '').matchAll(/(\d+(?:\.\d+)?)元\/(\d+)GB/g)) {
+        const listed = plans.some((p) => p.price === Number(price) && p.quotaDisplay.startsWith(`${gb}GB`));
+        const quoted = key === 'limitation' && noted.some((o) => o.price === Number(price) && o.gb === Number(gb));
+        if (!listed && !quoted) errors.push(`${list.url} ${item.brandId}: "${pair}" is not in the price records`);
       }
     }
   }
 }
+
+// 手写的“品牌（¥18/110GB）”要能在该品牌现在的报价里找到
+const assertListed = (where, id, price, gb) => {
+  const b = airports.find((x) => x.brandId === id);
+  if (!b?.plans.some((p) => p.price === Number(price) && p.quotaDisplay.startsWith(`${gb}GB`))) {
+    errors.push(`${where} says ${id} ¥${price}/${gb}GB, which is not in the price records`);
+  }
+};
 
 // Check all articles exist, built, and meet 1100+ Chinese character depth
 const articleFiles = fs.readdirSync(articlesDir).filter((f) => f.endsWith('.md')).sort();
@@ -89,6 +234,11 @@ for (const file of articleFiles) {
   if (cjkCount < 1100) {
     errors.push(`Article ${file} too short (${cjkCount} CJK chars)`);
   }
+  // 文章里手写的全站报价总数（“491 条历史报价”）要跟着数据改
+  for (const [phrase, total] of raw.matchAll(/(\d{3,}) ?条(?:历史)?(?:公开)?报价/g)) {
+    if (Number(total) !== planTotal) errors.push(`Article ${file} says "${phrase}", the data has ${planTotal} price records`);
+  }
+  for (const [, id, price, gb] of raw.matchAll(/\]\(\/brands\/([a-z0-9]+)\/\)（(?:[^（）]*，)?¥(\d+(?:\.\d+)?)\/(\d+)GB/g)) assertListed(`Article ${file}`, id, price, gb);
   const builtArticle = path.join(DIST, 'articles', slug, 'index.html');
   if (!fs.existsSync(builtArticle)) {
     errors.push(`Missing built HTML for article ${slug}`);
@@ -133,8 +283,13 @@ for (const r of requiredRoutes) {
   if (!fs.existsSync(file)) {
     errors.push(`Missing required route: ${r}`);
   } else {
+    const html = fs.readFileSync(file, 'utf8');
+    // 页面模板里手写的价格同样要对得上；更新日志会写到旧价格，不查
+    if (r !== '/updates/') {
+      for (const [, id, price, gb] of html.matchAll(/href="\/brands\/([a-z0-9]+)\/"[^>]*>[^<]*<\/a>（(?:[^（）]*，)?¥(\d+(?:\.\d+)?)\/(\d+)GB/g)) assertListed(`Page ${r}`, id, price, gb);
+    }
     // 空白页面也有 1 万字节以上的页眉和页脚，按文件大小判断不会触发；改看 <main> 到页脚之间的可见文字
-    const text = (fs.readFileSync(file, 'utf8').match(/<main[\s\S]*?(?=<footer class="gazette-footer")/i) || [''])[0]
+    const text = (html.match(/<main[\s\S]*?(?=<footer class="gazette-footer")/i) || [''])[0]
       .replace(/<aside class="gazette-sidebar"[\s\S]*?<\/aside>/gi, '')
       .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '')
       .replace(/<[^>]+>|\s+/g, '');
@@ -142,6 +297,7 @@ for (const r of requiredRoutes) {
   }
 }
 
+if (notices.length > 0) console.warn('NOTICE:\n - ' + notices.join('\n - '));
 if (errors.length > 0) {
   console.error('CONTENT AUDIT FAILED:\n - ' + errors.join('\n - '));
   process.exit(1);

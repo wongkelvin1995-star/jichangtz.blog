@@ -1,6 +1,15 @@
 ---
 import GazetteLayout from '../layouts/GazetteLayout.astro';
 import airports from '../data/airports.json';
+import { planPageBrands } from '../lib/archive';
+
+// sourceCount 把截图也算作一个来源，大于 1 才表示公开来源里也有相同记录
+const planPageNote = planPageBrands
+  .map((b) => {
+    const inPublic = b.plans.filter((p) => (p.sourceCount ?? 0) > 1).length;
+    return `${b.brandName}的 ${b.planCount} 条对照的是站长提供的套餐页截图，${inPublic ? `其中 ${inPublic} 条在公开来源也有相同记录` : '公开来源里没有相同记录'}`;
+  })
+  .join('；');
 ---
 
 <GazetteLayout
@@ -12,21 +21,50 @@ import airports from '../data/airports.json';
   <section class="gazette-card" style="border-top:4px solid var(--primary);">
     <span class="gazette-section-header__kicker">变更台账 · 真实日期记录</span>
     <h1>全站档案与内容更新日志</h1>
-    <p>本页记录主要改动及其日期。下表的“档案更新日期”是品牌资料本身的日期，网页文字的修订日期可能更晚。</p>
+    <p>本页记录主要改动及其日期。下表的“更新日期”是最近一次核对或更正报价的日期；原始资料整理于 2026-11-28，日期没有改动。</p>
   </section>
 
   <section class="gazette-card">
     <h2>重要里程碑记录</h2>
     <ul>
       <li>
-        <strong>2026-12-26 · 新文章与资料一致性修订：</strong>
+        <strong>2026-12-29 · 第三轮资料核对与全站逐页检查：</strong>
         <ul>
-          <li><strong>新文章：</strong>发布第 16 篇<a href="/articles/airport-data-usage-budget/">《机场流量为什么不够用？》</a>与第 17 篇<a href="/articles/airport-connection-troubleshooting/">《机场突然无法连接怎么办？》</a>。首页、文章目录与文章页的篇数和“上一篇 / 下一篇”改为按文章数据计算。</li>
+          <li><strong>第三轮核对：</strong>新增机场观察站和 jichangceshi.com 两个来源（都是别的网站，不是本站的测试），并重读之前对照过的来源，补上漏记的说法。34 家都标为“档案已核实”；491 条原始报价现在有 489 条找到相同记录，另外 2 条仅见于原始档案，还是 12-27 写到的那两条。这一轮没有改动任何一条报价的数字，优惠码、推广入口和推荐顺序也都没有改动。</li>
+          <li><strong>年底看到的另一组价格：</strong><a href="/brands/u1s1/#check-record">U1S1</a>、<a href="/brands/shenxingyun/#check-record">神行云</a>、<a href="/brands/shandianyun/#check-record">闪电云</a>、<a href="/brands/huanqiuyun/#check-record">环球云</a>、<a href="/brands/yunjieyun/#check-record">云界云</a>、<a href="/brands/dalaoyun/#check-record">大佬云</a>、<a href="/brands/edgenova/#check-record">边缘节点</a>、<a href="/brands/sujie/#check-record">速界</a>、<a href="/brands/sogo/#check-record">Sogo云</a>等品牌，有来源在 11、12 月写了另一组价格，列在各自的“资料核对记录”里。例如 U1S1 的 700GB 一档，本站档案和多数来源写 ¥100，jichangceshi.com 12 月 3 日看到的是 ¥73.50。付款前以结算页为准。</li>
+          <li><strong>核对结果的标签：</strong>宇宙云、U1S1、跨界等 13 家的 36 条报价改标“见备注”，因为有来源写了别的数字，或在售情况有变。这 13 家里，跨界、浪网没有找到新的来源，只补上品牌价目汇总存档里漏记的数字，更新日期仍是 2026-12-27。一翻云的 24 条旧版套餐由“刷新见说明”改标“历史版本”。同时符合几种情况的档位标哪一个，写在<a href="/editorial-policy/">编辑原则</a>里。</li>
+          <li><strong>最低单价：</strong>有来源写了别的数字的档位，写本站数字的来源至少是它们的两倍时，也计入最低理论单价。<a href="/brands/breezenet/">微风网络</a>因此由 ¥0.114/GB 改回 12-26 核对以前的 ¥0.106/GB。<a href="/brands/yifanyun/">一翻云</a>档案里标作旧记录的三档，多个来源写着相同的现价，由“不计算”改为 ¥0.092/GB。</li>
+          <li><strong>线路、协议、节点与倍率：</strong>来源说法不同的，写成“来源说法不一”，或在档案的说法后面注明“来源另写”。原来写“没有公开完整的现行节点清单”的环球云和云界云，补上来源 11 月在后台看到的 60 个节点。34 家里有 27 家有来源写到 1 倍率，写进各自的核对记录。</li>
+          <li><strong>优惠码：</strong>来源写明不能用优惠码的档位，在套餐表里标“不参与”，新增 13 家的 27 条。</li>
+          <li><strong>逐页检查：</strong>逐页看了全部 76 个页面（含 404 页）。改正的主要是首页卡片、榜单、比较表与各专题页里和档案不一致，或说得过满的句子；第 19–34 号品牌的简介、优势与不足改为按档案里的价格和流量写，32 家的“年付划算吗”一题写出折合每月的价格，也指出哪些长周期反而更贵；十篇文章的正文也有更正。手机上较宽的表格改为左右滑动，品牌名称固定在左边；灵动云页的大图可以用键盘打开和关闭。</li>
+          <li><strong>新文章：</strong>发布第 16 篇<a href="/articles/airport-data-usage-budget/">《机场流量为什么不够用？》</a>与第 17 篇<a href="/articles/airport-connection-troubleshooting/">《机场突然无法连接怎么办？》</a>，两篇都在 12-26 写成。</li>
+        </ul>
+      </li>
+      <li>
+        <strong>2026-12-27 · 第二轮资料核对，更换四个推广入口，更正光速云价格：</strong>
+        <ul>
+          <li><strong>第二轮核对：</strong>前一天还没有对上来源的 84 条报价，用新找到的 9 个来源（梯子GPT、机场选、机场Z、梯子指南、机场博客、马哥机场、二毛翻墙机场严选、YouYou VPN推荐，以及品牌价目汇总 2026-10-04 的网页存档）和 jichangtuijian1.com 的更多页面补查，82 条找到了价格、周期和流量都相同的记录；原来已有来源的报价也补上了新来源。491 条原始报价现在有 489 条找到相同记录，另外 2 条仅见于原始档案：<a href="/brands/u1s1/#check-record">U1S1</a> 的进阶B（月付 ¥38/300GB，其他来源都写 ¥40）和<a href="/brands/shenxingyun/#check-record">神行云</a>的尝鲜包半年付（¥124，每月 120GB，另有来源写 ¥135）。</li>
+          <li><strong>核对结果的写法：</strong>34 家都标为“档案已核实”，意思是每条报价都与公开来源逐条对照过，不代表服务商确认。品牌页套餐表的“来源等级”一栏改名“核对结果”：找到相同记录的标“已核实”，后半段写这一档要留意什么，例如“来源一致”“见备注”“历史版本”；没有找到的标“仅见原始档案”，来源等级的 F 一级也改用这个名称。各标签的意思见<a href="/editorial-policy/">编辑原则</a>。价格、优惠码和推荐顺序没有因此改动。</li>
+          <li><strong>最低单价：</strong>补到来源的档位重新计入后，三家的最低理论单价改回前一天核对以前的数字：<a href="/brands/jilianyun/">极连云</a>由 ¥0.133/GB 改回 ¥0.122/GB，<a href="/brands/guangnianti/">光年梯</a>由 ¥0.144/GB 改回 ¥0.116/GB，<a href="/brands/yuzhouyun/">宇宙云</a>由 ¥0.110/GB 改回 ¥0.093/GB。</li>
+          <li><strong>其他资料：</strong>线路、节点、客户端、设备数、退款与优惠码几栏补上新来源的说法。原始档案没有写线路（8 家）、协议（19 家）或节点（13 家）的，这几栏和相关榜单、表格改写来源的说法，并注明是来源说法；暮光加速、隐形人、梯子云和飞V 的节点地区改用本站收录的延迟图。jichangtuijian1.com 写有它在后台查验优惠码的结果，列在 11 家的优惠码说明里，其中无忧、速界的两个码已经过了它写的截止日期；本站没有试用。</li>
+          <li><strong>推广入口：</strong><a href="/brands/breezenet/">微风网络</a>、<a href="/brands/firefly/">飞为（Firefly）</a>、<a href="/brands/sogo/">Sogo云</a>与<a href="/brands/liulianyun/">榴莲云</a>的旧注册入口最近检查时打不开，已换成站长提供的新入口。其余 30 家的入口、全部优惠码和推荐顺序都没有改动。</li>
+          <li><strong>光速云价格：</strong>档案里的季付、半年付、年付共 12 个价格与光年梯完全相同。站长随后提供了 11 张套餐页截图，<a href="/brands/lightspeed/#pricing-plans">光速云的套餐表</a>改为截图里的 19 条报价；原来的 22 条旧记录另列一张表，不再用来计算入门价和最低单价。第二轮核对时，在机场选和品牌价目汇总的光速云资料里都看到了这 12 个价格，它们是换成新套餐以前的标价，不是整理时混入的。截图里的 19 条有 6 条在公开来源也有相同记录。资料网站知路写的价格与截图相同，但流光、量子、无界三档的流量较少。截图上没有日期和网址，本站也没有登录结算页，付款前仍要核对。</li>
+          <li><strong>光速云其他资料：</strong>线路、节点、刷新规则、设备数、流媒体、AI 平台、付款与客服几栏补上套餐页的说法，并写明这是服务商的说法，不是本站的测试。</li>
+          <li><strong>纠错规则：</strong><a href="/corrections/">内容纠错</a>页改了一条：证据上没有日期的，页面写明收到日期，不当作当期价格。</li>
+
+        </ul>
+      </li>
+      <li>
+        <strong>2026-12-26 · 资料核对、新文章与一致性修订：</strong>
+        <ul>
+          <li><strong>资料核对：</strong>把 491 条报价与仍能打开的公开来源逐条对照，当天有 407 条找到价格、周期和额度都相同的记录，其余 84 条留到第二天补查。来源写了不同数字的档位，在旁边写出另一个数字；数字有出入、没有写明刷新规则或当天还没有对上来源的档位不参与最低单价计算，7 家品牌的最低单价随之改变。每个品牌页新增“资料核对记录”，列出数字差异、刷新规则、优惠码、线路与协议的对照结果和所用来源（例如<a href="/brands/lingdongyun/#check-record">灵动云的记录</a>），其中 27 家还列出来源写有、本站没有收录的报价；客户端和设备两栏大多附上各来源的说法，线路和退款两栏只有部分品牌附上。对照过的网站可能互相引用，也可能与品牌或本站有关联，找到相同记录不等于独立验证。核对时没有登录结算页，没有试用优惠码，也没有测速；价格、优惠码和推荐顺序都没有改动。</li>
+          <li><strong>审核标记与更新日期：</strong>34 家改用同一条规则，按核对结果给出，不再沿用站长或委托方给出的标记。品牌档案的更新日期改为核对当天。</li>
+          <li><strong>新文章：</strong>写成第 16、17 篇，12-29 发布。首页、文章目录与文章页的篇数和“上一篇 / 下一篇”改为按文章数据计算。</li>
           <li><strong>评选标准：</strong>关于本站页改为与<a href="/methodology/">评选方法</a>页相同的七个维度和权重，并写明权重不换算总分、不决定名次。推荐顺序没有改动。</li>
-          <li><strong>价格与流量口径：</strong>刷新规则不明的套餐不再计算每 GB 单价，改标“待核实”。13 家品牌共 24 条报价在档案里另有不同记录，现在写在该档位的备注里；例如微风网络 200GB 档 10 月记 27 元、11 月记 25 元。大佬云、光速云与可信云的最低月付是旧记录或来源冲突的档位，常见问题里同时写出它和本页的入门参考档。宇宙云、飞猫云与无忧的优惠码不再标在档案所写适用范围以外的档位上；性价比页给 11 家品牌的优惠码补上适用范围或来源出入。491 条历史报价全部保留。</li>
+          <li><strong>价格与流量口径：</strong>刷新规则不明的套餐不再计算每 GB 单价。同一档位在档案里另有不同记录的，现在写在该档位的备注里；例如微风网络 200GB 档有 27 元、25 元两种记录。大佬云、光速云与可信云的最低月付是旧记录或额度有两种写法的档位，常见问题里同时写出它和本页的入门参考档。宇宙云、飞猫云与无忧的优惠码不再标在档案所写适用范围以外的档位上；性价比页给 12 家品牌补上优惠码的适用范围或来源出入。491 条历史报价全部保留。</li>
           <li><strong>榜单文字：</strong>五个榜单与首页推荐卡片的推荐理由、不足和适用需求按原始档案重写，删去档案里没有的套餐名称、价格与功能说法。</li>
           <li><strong>测速资料：</strong>站长提供的截图不再称作“实测报告”。灵动云补充 2026-11-10 日本节点截图中的上传 2.17 Mbps、抖动 121.6 ms；飞猫云两份来源不同的旧快照分开说明。灵动云与 FLYV 的节点图加注：新加坡节点的读数低于从中国大陆测试的理论值。</li>
-          <li><strong>品牌档案：</strong>品牌页的“证据状态”改按 A–F 来源等级标注，并写入站长截图的数值；常见问题与正文里原先指向内部章号的句子，改为本页栏目名或直接作答；推广入口一题不再显示原始链接代码。第 19–34 号品牌的客户端、设备、付款、客服与退款说明改写为档案里实际记到的内容，没有记录的直接写明；第 02–18 号的设备与订阅说明去掉混入的价格备注；同一页里重复的整段文字也已删减。灵动云的报价来源改标 C（原标“A + C”），因为档案里的价格只来自第三方资料站。页面分开显示“档案更新”和“页面修订”两个日期，档案日期没有改动。</li>
+          <li><strong>品牌档案：</strong>品牌页的“证据状态”改按 A–F 来源等级标注，并写入站长截图的数值；常见问题与正文里原先指向内部章号的句子，改为本页栏目名或直接作答；推广入口一题不再显示原始链接代码。第 19–34 号品牌的客户端、设备、付款、客服与退款说明改写为档案里实际记到的内容，没有记录的直接写明；第 02–18 号的设备与订阅说明去掉混入的价格备注；“本轮”“本次”等没有写明日期的说法，改为写出整理月份或直接说明；同一页里重复的整段文字也已删减。灵动云的报价来源改标 C（原标“A + C”），因为档案里的价格来自公开资料站，不是品牌方提供的。页面分开写明更新日期、原始资料整理日期和页面修订日期。</li>
           <li><strong>旧文章：</strong>15 篇旧文章中有 14 篇改正了没有依据的说法，例如“避开 90% 以上”之类的效果承诺，以及把“没有查到退款条款”写成“不退款”；改过正文的文章，更新日期改为当天。</li>
           <li><strong>推广披露：</strong><a href="/disclosure/">披露页</a>写明 34 家注册入口都是推广链接、综合榜顺序的由来，以及灵动云档案的委托方为品牌客服。</li>
           <li><strong>页面错误：</strong>新增 404 页面，找不到的网址会显示“没有找到这个页面”和常用入口。</li>
@@ -36,7 +74,7 @@ import airports from '../data/airports.json';
         <strong>2026-12-06 · 资料修补与 SEO 定向优化：</strong>
         <ul>
           <li><strong>首页：</strong>年度推荐区整合为一个“编辑推荐顺序前 9 家”主区，每家补充推荐理由、证据等级、主要不足与适用需求；移除与之重复的精选品牌模块；FAQ 扩充为 15 问。</li>
-          <li><strong>来源等级：</strong>全站统一为 A 品牌方提供资料 / B 官方公开页面 / C 第三方公开历史记录 / D 站长提供的测试截图 / E 本站独立测试 / F 尚未核实。品牌页 491 条历史报价全部保留，口径冲突档位改标“待核实”，不再使用“第三方资料已核实”等易误解标签。</li>
+          <li><strong>来源等级：</strong>全站按 A–F 六级标注：A 品牌方提供资料 / B 官方公开页面 / C 第三方公开历史记录 / D 站长提供的测试截图 / E 本站独立测试，F 一级留给只有线索的资料。品牌页 491 条历史报价全部保留，口径冲突的档位单独标出，不再使用“第三方资料已核实”等易误解标签。</li>
           <li><strong>灵动云：</strong>品牌页“档案版本”改为显示档案修订版 V2.2（此前误显示资料结构 schema 2.0）；2026-10-21 的 57 节点面板截图与 2026-11-29 的 60 节点延迟记录分别标注日期与来源。</li>
           <li><strong>文章：</strong>第 01 篇改为“机场选购方法”、第 02 篇改为“机场推荐榜单评选标准”、第 15 篇改为“机场购买避坑指南”，URL 不变。</li>
           <li><strong>性价比页：</strong>优惠码状态改为“档案记录 · 未在结算页试券”。</li>
@@ -49,38 +87,39 @@ import airports from '../data/airports.json';
           <li><strong>首次收录：</strong><a href="/brands/twilight/#node-latency-report">暮光加速</a>（01:00–02:00，60 节点都有读数，均延 71.8ms）、<a href="/brands/laddercloud/#node-latency-report">梯子云</a>（14:00–15:00，49 节点响应 48，均延 81.8ms）。两家此前与其他品牌重合的外部快照仍不采信。</li>
           <li><strong>替换旧图：</strong><a href="/brands/lingdongyun/#node-latency-report">灵动云</a> 新版节点图与 2026-11-29 全节点延迟报告为同一组 60 节点数据，已替换旧图；原档案只记日期，20:00–21:00 这个时段按站长提供的资料补充。</li>
           <li><strong>更新资讯（旧记录保留）：</strong><a href="/brands/invisible/#node-latency-report">隐形人</a>（07:00–08:00，60 节点响应 57，均延 74.0ms）、<a href="/brands/flycat/#node-latency-report">飞猫云</a>（11:00–12:00，19 节点响应 18，均延 73.1ms）、<a href="/brands/flyv/#node-latency-report">FLYV</a>（17:00–18:00，60 节点响应 59，均延 39.6ms）。与此前收录的测试图在测试类型或数值上差异较大，作为新时段数据发布，旧测试图保留为历史记录。</li>
-          <li><strong>待补：</strong>浪网（22:00–23:00）原图尚未提供，暂不引用任何延迟数值。</li>
+          <li><strong>没有收录：</strong>浪网（22:00–23:00）的原图没有提供，没有引用任何延迟数值。</li>
         </ul>
       </li>
       <li><strong>2026-11-30：</strong>正式发布 <code>jichangtz.blog</code> Classic Recommendation Gazette PRO 门户；上线 34 家品牌页面、五个排行榜、横向比较表与第一阶段 15 篇原创文章。</li>
       <li><strong>2026-11-28：</strong>完成灵动云档案 V2.2 归档（审核标记由委托方指定，委托方为品牌客服），完成 02–18 号历史档案迁移与 19–34 号公开资料建档，并校对 34 家指定推广链接。</li>
-      <li><strong>2026-10 至 2026-11：</strong>整理第三方资料站等来源的公开套餐价格（共 491 条历史报价记录）与部分历史测速快照线索。</li>
+      <li><strong>2026-10 至 2026-11：</strong>整理各公开资料站的套餐价格（共 491 条历史报价记录）与部分历史测速快照线索。</li>
     </ul>
   </section>
 
   <section class="gazette-card">
     <h2>34 家品牌档案当前版本与审核状态表</h2>
+    <p class="gazette-meta">“找到来源”一栏对照的是公开来源{planPageNote && `，只有${planPageNote}`}。</p>
     <div class="gazette-table-wrap">
       <table class="gazette-table">
         <thead>
           <tr>
-            <th>编号</th>
-            <th>品牌名称</th>
-            <th>档案版本</th>
-            <th>报价记录数</th>
-            <th>审核状态</th>
-            <th>档案更新日期</th>
+            <th class="col-short">编号</th>
+            <th class="col-name">品牌名称</th>
+            <th class="col-short">档案版本</th>
+            <th>找到来源 / 报价记录</th>
+            <th class="col-short">审核状态</th>
+            <th class="col-short">更新日期</th>
           </tr>
         </thead>
         <tbody>
           {airports.map((b) => (
             <tr>
               <td>{b.orderCode}</td>
-              <td><a href={b.url}><strong>{b.brandName}</strong></a></td>
+              <td class="col-name"><a href={b.url}><strong>{b.brandName}</strong></a></td>
               <td>V{b.revision}</td>
-              <td>{b.planCount} 条</td>
-              <td>{b.reviewStatus}</td>
-              <td>{b.updatedAt}</td>
+              <td class="col-short">{b.verification ? `${b.verification.found} / ${b.planCount} 条` : `尚未核对 / ${b.planCount} 条`}</td>
+              <td class="col-short">{b.reviewLabel}</td>
+              <td class="col-short">{b.updatedAt}</td>
             </tr>
           ))}
         </tbody>

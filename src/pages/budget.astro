@@ -2,15 +2,20 @@
 import GazetteLayout from '../layouts/GazetteLayout.astro';
 import AffiliateLink from '../components/AffiliateLink.astro';
 import airports from '../data/airports.json';
+import evaluation from '../data/evaluation.json';
+import { lineOthersNote, namedSitesNote } from '../lib/archive';
 
 const budgetBrands = airports
   .filter((b) => (b.entryMonthlyPrice !== null && b.entryMonthlyPrice <= 20) || (b.entryAnnualPrice !== null && b.entryAnnualPrice <= 109))
   .sort((a, b) => (a.entryMonthlyPrice ?? 999) - (b.entryMonthlyPrice ?? 999));
+// “核对提示”与综合榜的“不足之处”是同一段文字
+const limits = new Map(evaluation.rankings.overall.items.map((item) => [item.brandId, item.limitation]));
+const tableText = budgetBrands.map((b) => [b.entryMonthlyDisplay, b.entryAnnualDisplay, b.lineInfo.summary, limits.get(b.brandId)].join(' ')).join(' ');
 ---
 
 <GazetteLayout
   title="2027便宜机场推荐｜20元内月付及轻量年付档案对比 - 机场推荐"
-  description="筛选34家机场档案中入门月付20元及以下、或年付109元及以下的历史参考方案，剖析低价套餐流量口径冲突、设备限制与学生预算选择要点。"
+  description="筛选34家机场档案中入门月付20元及以下、或年付109元及以下的历史参考方案，逐家列出年付折月、流量刷新的不同写法和付款前要核对的限制。"
   canonicalPath="/budget/"
   breadcrumbs={[{ name: '便宜机场', href: '/budget/' }]}
 >
@@ -18,9 +23,9 @@ const budgetBrands = airports
     <span class="gazette-section-header__kicker">低预算与轻量年付专题</span>
     <h1>2027 便宜机场推荐：低门槛月付与轻量年付对照</h1>
     <p>
-      预算控制在每月 15–20 元或每年百元上下的学生党、轻量检索用户，在挑选低价套餐时最容易遇到两类陷阱：一是“年付折月”误以为可以按月单买，二是轻量年付档在“每月刷新”与“全年总量”之间存在来源口径冲突。以下整理档案中符合低门槛条件（月付 ≤20 元或年付 ≤109 元）的品牌清单。
+      预算控制在每月 15–20 元或每年百元上下的学生党、轻量检索用户，在挑选低价套餐时最容易遇到两类陷阱：一是把“年付折月”误以为可以按月单买，二是轻量年付档的流量，来源有“每月刷新”和“全年总量”两种写法。以下整理档案中符合低门槛条件（月付 ≤20 元或年付 ≤109 元）的品牌清单。
     </p>
-    <p class="gazette-meta">延伸阅读：<a href="/articles/budget-airport-guide/">《便宜机场推荐：低价套餐是否值得选择》</a></p>
+    <p class="gazette-meta">{namedSitesNote(tableText, '表里写到的')}同一档有两种数字或两种写法的，都写在旁边，付款前以结算页为准。延伸阅读：<a href="/articles/budget-airport-guide/">《便宜机场推荐：低价套餐是否值得选择》</a></p>
   </section>
 
   <section class="gazette-card">
@@ -30,26 +35,29 @@ const budgetBrands = airports
         <h2>低门槛月付与轻量年付品牌历史报价表</h2>
       </div>
     </div>
+    <p class="gazette-meta">
+      这些品牌的后台价目和完整服务条款本站都没有取得，也没有可以互相比较的独立测速，不能保证低延迟或晚高峰稳定；“核对提示”只写各家特有的问题。
+    </p>
     <div class="gazette-table-wrap">
-      <table class="gazette-table">
+      <table class="gazette-table gazette-table--wide">
         <thead>
           <tr>
-            <th>品牌</th>
-            <th>入门月付（历史）</th>
-            <th>年付参考（历史）</th>
-            <th>线路资料描述</th>
-            <th>核对提示</th>
+            <th class="col-name">品牌</th>
+            <th style="width: 112px; min-width: 112px;">入门月付（历史）</th>
+            <th style="width: 118px; min-width: 118px;">年付参考（历史）</th>
+            <th style="width: 112px; min-width: 112px;">线路资料描述</th>
+            <th class="col-long">核对提示</th>
             <th>操作</th>
           </tr>
         </thead>
         <tbody>
           {budgetBrands.map((b) => (
             <tr>
-              <td><strong><a href={b.url}>{b.brandName}</a></strong></td>
+              <td class="col-name"><strong><a href={b.url}>{b.brandName}</a></strong></td>
               <td>{b.entryMonthlyDisplay}</td>
               <td>{b.entryAnnualDisplay.replace('见说明', '见品牌档案')}</td>
-              <td>{b.lineInfo.summary}</td>
-              <td>{b.cons[0] || '确认退款与流量刷新口径'}</td>
+              <td>{[b.lineInfo.summary, lineOthersNote(b.lineInfo)].filter(Boolean).join('；')}</td>
+              <td>{limits.get(b.brandId)}</td>
               <td>
                 <div style="display:flex; flex-direction:column; gap:6px;">
                   <a href={b.url} class="gazette-btn gazette-btn--outline gazette-btn--sm">详情</a>

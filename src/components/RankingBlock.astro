@@ -1,6 +1,8 @@
 ---
 import AffiliateLink from './AffiliateLink.astro';
+import airports from '../data/airports.json';
 import ldyTests from '../data/lingdongyun-tests.json';
+import { lineOthersNote, namedSitesNote } from '../lib/archive';
 
 interface RankItem {
   rank: number;
@@ -12,6 +14,7 @@ interface RankItem {
   affiliateUrl: string;
   updatedAt: string;
   reviewStatus: string;
+  reviewLabel: string;
   docCompleteness: string;
   evidenceStatus: string;
   entryMonthlyDisplay: string;
@@ -42,6 +45,17 @@ interface Props {
 
 const { ranking, limit } = Astro.props;
 const displayItems = limit ? ranking.items.slice(0, limit) : ranking.items;
+
+// 审核标记和来源网站的说明。年度排行榜一页有五个榜单，只在第一个（综合榜）写一次
+const explainsLabels = ranking.id === 'overall' || ranking.url === Astro.url.pathname;
+const itemText = displayItems.map((i) => [i.entryMonthlyDisplay, i.entryAnnualDisplay, i.lineSummary, i.nodeSummary, i.reason, i.limitation].join(' ')).join(' ');
+// 线路资料：档案的写法，加上核对时来源另写的名称
+const lineText = (item: RankItem) => {
+  const others = lineOthersNote(airports.find((b) => b.brandId === item.brandId)!.lineInfo);
+  return others ? `${item.lineSummary}；${others}` : item.lineSummary;
+};
+// 报价取自套餐页截图、不是公开来源的品牌
+const planPageNames = displayItems.filter((i) => airports.find((b) => b.brandId === i.brandId)?.planPage).map((i) => i.brandName).join('、');
 ---
 
 <section class="gazette-card" aria-labelledby={`heading-${ranking.id}`}>
@@ -61,6 +75,11 @@ const displayItems = limit ? ranking.items.slice(0, limit) : ranking.items;
   <div class="gazette-disclosure-bar">
     <p style="margin-bottom:6px;"><strong>评选依据：</strong>{ranking.basis}</p>
     <p style="margin-bottom:0;"><strong>收录方法：</strong>{ranking.method}</p>
+    {explainsLabels && (
+      <p style="margin:6px 0 0;">
+        <strong>标记说明：</strong>“档案已核实”指这一家的每条报价都与公开来源逐条对照过，不代表服务商确认，也不代表本站测过速（<a href="/editorial-policy/">标记的含义</a>）。{planPageNames && `${planPageNames}的报价取自站长提供的套餐页截图，对照的是截图。`}{namedSitesNote(itemText, '文中的')}
+      </p>
+    )}
   </div>
 
   <div style="display:flex; flex-direction:column; gap:16px;">
@@ -69,7 +88,7 @@ const displayItems = limit ? ranking.items.slice(0, limit) : ranking.items;
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:10px;">
           <div>
             <span class="gazette-badge gazette-badge--primary">第 {String(item.rank).padStart(2, '0')} 位</span>
-            <span class="gazette-badge" style="margin-left:6px;">{item.reviewStatus === '已核实' ? '档案已核实' : item.reviewStatus}</span>
+            <span class="gazette-badge" style="margin-left:6px;">{item.reviewLabel}</span>
             <h3 style="margin-top:8px; margin-bottom:4px;">
               <a href={item.url} style="text-decoration:none; color:var(--text-main);">
                 {item.nameLabel}
@@ -88,7 +107,7 @@ const displayItems = limit ? ranking.items.slice(0, limit) : ranking.items;
         <div class="gazette-grid-2" style="gap:10px; background:var(--surface); border:1px solid var(--border); padding:12px 14px; font-size:14px;">
           <div><strong>历史入门月付：</strong>{item.entryMonthlyDisplay}</div>
           <div><strong>年付参考（总价与折月）：</strong>{item.entryAnnualDisplay.replace('见说明', '见品牌档案')}</div>
-          <div><strong>线路资料：</strong>{item.lineSummary}</div>
+          <div><strong>线路资料：</strong>{lineText(item)}</div>
           <div><strong>节点覆盖线索：</strong>{item.nodeSummary}</div>
         </div>
 
@@ -97,7 +116,7 @@ const displayItems = limit ? ranking.items.slice(0, limit) : ranking.items;
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
               <span>
                 <strong style="color:var(--primary);">延迟摘要（{ldyTests.testDate} 客户端截图，站长提供）：</strong>
-                <span>{ldyTests.kpis.totalNodes} 个有读数的节点</span> · <span>{ldyTests.kpis.totalRegions} 个地区</span> · <span>最低 {ldyTests.kpis.minLatency}</span> · <span>平均 {ldyTests.kpis.avgLatency}</span>
+                <span>{ldyTests.kpis.totalNodes} 个有读数的节点</span> · <span>{ldyTests.kpis.totalRegions} 个地区</span> · <span>最低 {ldyTests.kpis.minLatency}</span> · <span>平均 {ldyTests.kpis.avgLatency}（新加坡读数偏低，见记录说明）</span>
               </span>
               <a href="/brands/lingdongyun/#network-performance" style="color: var(--primary); font-weight: bold; text-decoration: underline;">
                 查看完整节点延迟记录 →
@@ -109,7 +128,7 @@ const displayItems = limit ? ranking.items.slice(0, limit) : ranking.items;
         <div style="font-size:15px; line-height:1.75;">
           <p style="margin-bottom:6px;"><strong>推荐理由：</strong>{item.reason}</p>
           <p style="margin-bottom:6px;"><strong>不足之处与核对提示：</strong>{item.limitation}</p>
-          <p style="margin-bottom:0;" class="gazette-meta"><strong>主要适用需求：</strong>{item.scenarioFit} · 档案更新：{item.updatedAt}</p>
+          <p style="margin-bottom:0;" class="gazette-meta"><strong>主要适用需求：</strong>{item.scenarioFit} · 更新日期：{item.updatedAt}</p>
         </div>
       </article>
     ))}
