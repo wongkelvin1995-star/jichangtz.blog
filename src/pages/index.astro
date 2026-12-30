@@ -3,10 +3,12 @@ import GazetteLayout from '../layouts/GazetteLayout.astro';
 import CompareTable from '../components/CompareTable.astro';
 import airports from '../data/airports.json';
 import evaluation from '../data/evaluation.json';
-import { getAllArticles, getLatestArticles } from '../lib/articles';
+import { articleDate, getAllArticles, getLatestArticles } from '../lib/articles';
+import { pageDateOf } from '../lib/page-date';
 import { canonicalUrl, SITE } from '../lib/site';
 import { ARCHIVE_ONLY, archiveOnlyPlans, archivePlans, lineOthersNote, namedSitesNote, planPageNames } from '../lib/archive';
 
+const pageDate = pageDateOf('/');
 const articles = getAllArticles();
 const latestArticles = getLatestArticles(2);
 const overallTop = evaluation.rankings.overall;
@@ -281,6 +283,7 @@ const core9Text = CORE9.map((row) => Object.values(row).join(' ')).join(' ');
       <div>
         <span class="gazette-section-header__kicker">2027 年度专题刊 · 机场品牌资料与选购指南</span>
         <h1 id="home-h1">机场推荐 2027：年度机场品牌推荐与选购指南</h1>
+        <p class="gazette-meta" style="margin-bottom:10px;">本页最近更新：<time datetime={pageDate}>{pageDate}</time></p>
         <p class="gazette-hero__lead">
           <strong>34 家机场品牌档案、2027 机场推荐排行榜、机场品牌比较与选购方法，一页找到入口。</strong>
         </p>
@@ -536,7 +539,7 @@ const core9Text = CORE9.map((row) => Object.values(row).join(' ')).join(' ');
     <div class="gazette-grid-2">
       {articles.filter((a) => [2, 6, 7, 8, 12, 13].includes(a.order)).slice(0, 4).map((art) => (
         <article class="gazette-cover">
-          <div class="gazette-cover__issue">专题第 {String(art.order).padStart(2, '0')} 篇 · {art.category} · {art.publishedAt}</div>
+          <div class="gazette-cover__issue">专题第 {String(art.order).padStart(2, '0')} 篇 · {art.category} · <span>{articleDate(art)}</span></div>
           <h3 class="gazette-cover__title"><a href={art.url}>{art.title}</a></h3>
           <p style="font-size:14px; line-height:1.7; margin-bottom:8px;">{art.summary}</p>
           <div class="gazette-meta"><strong>资料/测试条件：</strong>{art.testCondition}</div>
@@ -571,7 +574,7 @@ const core9Text = CORE9.map((row) => Object.values(row).join(' ')).join(' ');
         <li>
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px;">
             <strong>{String(art.order).padStart(2, '0')}. <a href={art.url}>{art.title}</a></strong>
-            <span class="gazette-meta">{art.category} · {art.publishedAt}</span>
+            <span class="gazette-meta">{art.category} · {articleDate(art)}</span>
           </div>
           <div class="gazette-meta" style="margin-top:4px;">{art.summary}</div>
         </li>

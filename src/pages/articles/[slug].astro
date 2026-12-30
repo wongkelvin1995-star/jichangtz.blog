@@ -1,7 +1,7 @@
 ---
 import GazetteLayout from '../../layouts/GazetteLayout.astro';
 import AuthorByline from '../../components/AuthorByline.astro';
-import { getAdjacentArticles, getAllArticles, getRelatedArticles } from '../../lib/articles';
+import { articleDate, getAdjacentArticles, getAllArticles, getRelatedArticles } from '../../lib/articles';
 import { canonicalUrl, SITE } from '../../lib/site';
 
 export function getStaticPaths() {
@@ -112,7 +112,7 @@ const articleSchema = {
       {related.map((r) => (
         <div class="gazette-brand-box">
           <div>
-            <div class="gazette-meta">{r.category} · {r.publishedAt}</div>
+            <div class="gazette-meta">{r.category} · {articleDate(r)}</div>
             <h3 style="font-size:18px; margin-top:4px; margin-bottom:6px;"><a href={r.url}>{r.title}</a></h3>
             <p class="gazette-meta" style="margin-bottom:0;">{r.summary}</p>
           </div>

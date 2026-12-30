@@ -4,7 +4,7 @@ import AffiliateLink from '../components/AffiliateLink.astro';
 import airports from '../data/airports.json';
 import evaluation from '../data/evaluation.json';
 import nodeTests from '../data/node-tests.json';
-import { getAllArticles } from '../lib/articles';
+import { articleDate, getAllArticles } from '../lib/articles';
 import { canonicalUrl, SITE } from '../lib/site';
 import { ARCHIVE_ONLY, archiveBrandCount, archiveOnlyPlans, archivePlans, lineOthersNote, planPageNames } from '../lib/archive';
 
@@ -1025,7 +1025,7 @@ const aboutPageSchema = {
         {featuredArticles.map((art) => (
           <div class="gazette-brand-box">
             <div>
-              <div class="gazette-meta">{art.category} · {art.publishedAt}</div>
+              <div class="gazette-meta">{art.category} · {articleDate(art)}</div>
               <h3 style="font-size: 1.05rem; margin: 4px 0 6px 0;">
                 <a href={art.url}>{art.title}</a>
               </h3>

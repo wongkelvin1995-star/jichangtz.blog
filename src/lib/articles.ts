@@ -90,6 +90,11 @@ export function getArticleBySlug(slug: string): ArticleMeta | undefined {
   return getAllArticles().find((a) => a.slug === slug);
 }
 
+/** 文章卡片上的日期：更新过的写更新日期，没有更新过的写发布日期；两个日期都印在文章页文首 */
+export function articleDate(a: ArticleMeta): string {
+  return a.updatedAt > a.publishedAt ? `更新 ${a.updatedAt}` : `发布 ${a.publishedAt}`;
+}
+
 /** 按发布日期取最新文章；同一天发布的按篇次倒序 */
 export function getLatestArticles(count: number): ArticleMeta[] {
   return [...getAllArticles()]

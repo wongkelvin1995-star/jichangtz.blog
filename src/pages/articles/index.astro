@@ -158,7 +158,7 @@ const collectionSchema = {
       {articles.map((art) => (
         <article class="gazette-cover" style="margin-bottom:0;">
           <div class="gazette-cover__issue">
-            第 {String(art.order).padStart(2, '0')} 篇 · {art.category} · 发布日期：{art.publishedAt} · 约 {art.charCount} 字
+            第 {String(art.order).padStart(2, '0')} 篇 · {art.category} · <span>发布 {art.publishedAt}</span>{art.updatedAt > art.publishedAt && <> · <span>更新 {art.updatedAt}</span></>} · <span>约 {art.charCount} 字</span>
           </div>
           <h3 class="gazette-cover__title" style="font-size:21px; margin-bottom:8px;">
             <a href={art.url}>{art.title}</a>

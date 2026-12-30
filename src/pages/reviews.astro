@@ -2,7 +2,7 @@
 import GazetteLayout from '../layouts/GazetteLayout.astro';
 import airports from '../data/airports.json';
 import nodeTests from '../data/node-tests.json';
-import { getAllArticles } from '../lib/articles';
+import { articleDate, getAllArticles } from '../lib/articles';
 
 const articles = getAllArticles().filter((a) => [2, 3, 7, 8, 12, 13].includes(a.order));
 
@@ -315,7 +315,7 @@ const overlapSuspectedCount = airports.filter(
     <div class="gazette-grid-2">
       {articles.map((art) => (
         <article class="gazette-cover">
-          <div class="gazette-cover__issue">{art.category} · {art.publishedAt}</div>
+          <div class="gazette-cover__issue">{art.category} · {articleDate(art)}</div>
           <h3 class="gazette-cover__title"><a href={art.url}>{art.title}</a></h3>
           <p style="font-size:14px; margin-bottom:8px;">{art.summary}</p>
           <div class="gazette-meta">{art.testCondition}</div>

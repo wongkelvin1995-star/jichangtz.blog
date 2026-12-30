@@ -7,5 +7,17 @@
     "submitted": false,
     "httpStatus": null,
     "note": "Dry run ready: 73 new/changed URLs queued for IndexNow after deployment."
+  },
+  {
+    "timestamp": "2026-12-29T13:47:03.091Z",
+    "mode": "live-submit",
+    "totalSitemapUrls": 75,
+    "since": "2026-12-01",
+    "changedUrlsCount": 74,
+    "notDeployedCount": 0,
+    "submitted": true,
+    "httpStatus": 202,
+    "note": "IndexNow submission only notifies search engines of URL changes; it does not guarantee indexing or ranking.",
+    "responseText": ""
   }
 ]

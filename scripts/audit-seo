@@ -22,6 +22,8 @@ function findHtml(dir, base = '') {
 const pages = findHtml(DIST);
 const titles = new Map();
 const descs = new Map();
+const modified = new Map(); // 网址 → 结构化数据里这一页的 dateModified
+const printed = new Map(); // 网址 → 页面上印出来的日期
 const errors = [];
 
 for (const p of pages) {
@@ -73,6 +75,13 @@ for (const p of pages) {
     errors.push(`${p.route}: missing OG tags`);
   }
 
+  // own 是本页自己的更新日期（栏目页“本页最近更新”、文章“最近更新”、品牌页“页面最近修订”），
+  // 只认单独印出的标签，句子里引用别处的日期不算；checked 是榜单和档案的“更新日期”，指核对资料的日期
+  const body = html.slice(html.indexOf('<body'));
+  const datesAfter = (label) =>
+    Array.from(body.matchAll(new RegExp(`${label}[：\\s]*(?:<[^>]+>)*(\\d{4}-\\d{2}-\\d{2})`, 'g'))).map((m) => m[1]);
+  printed.set(p.route, { own: datesAfter('>(?: · )?(?:(?:本页)?最近更新|页面最近修订)'), checked: datesAfter('更新日期') });
+
   const ldScripts = Array.from(html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi));
   if (ldScripts.length === 0) {
     errors.push(`${p.route}: missing JSON-LD structured data`);
@@ -90,11 +99,17 @@ for (const p of pages) {
     if (/"(?:AggregateRating|Review|Rating)"/.test(JSON.stringify(nodes))) {
       errors.push(`${p.route}: JSON-LD must not contain ratings or reviews`);
     }
+    modified.set(
+      p.route,
+      nodes.filter((n) => ['WebPage', 'CollectionPage', 'AboutPage', 'Article', 'BlogPosting'].includes(n['@type'])).map((n) => n.dateModified)
+    );
     if (/^\/articles\/[^/]+\/$/.test(p.route)) {
       const article = nodes.find((n) => n['@type'] === 'Article' || n['@type'] === 'BlogPosting');
       const isDate = (v) => /^\d{4}-\d{2}-\d{2}/.test(v || '');
       if (!article || !article.author?.name || !isDate(article.datePublished) || !isDate(article.dateModified)) {
         errors.push(`${p.route}: Article JSON-LD needs author, datePublished and dateModified`);
+      } else if (article.dateModified < article.datePublished) {
+        errors.push(`${p.route}: dateModified (${article.dateModified}) is earlier than datePublished (${article.datePublished})`);
       }
       if (!nodes.some((n) => n['@type'] === 'BreadcrumbList')) errors.push(`${p.route}: missing BreadcrumbList JSON-LD`);
     }
@@ -143,6 +158,23 @@ if (fs.existsSync(sitemapPath)) {
   for (const d of new Set(lastmods)) {
     const day = new Date(`${d}T00:00:00Z`); // 2026-02-31 这类不存在的日期也算错
     if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || Number.isNaN(day.getTime()) || day.toISOString().slice(0, 10) !== d || d > today) errors.push(`Invalid or future lastmod in sitemap: ${d}`);
+    // 首批文章在 2026-11-30 上线，更早的日期多半是跨年时写错了年份
+    else if (d < '2026-11-30') errors.push(`Lastmod in sitemap is earlier than the first articles (2026-11-30), check the year: ${d}`);
+  }
+  // 每一页都要写明自己的更新日期，读者看到的、结构化数据里的都与 lastmod 相同；没有写的话，搜索引擎只能从正文里的许多日期中去猜
+  for (const [, loc, lastmod] of xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]*)<\/lastmod>/g)) {
+    const route = loc.replace(DOMAIN, '');
+    const dates = modified.get(route);
+    if (dates && (dates.length !== 1 || dates[0] !== lastmod)) {
+      errors.push(`${route}: JSON-LD dateModified (${dates.map((d) => d ?? 'none').join(', ') || 'no page entry'}) must equal the sitemap lastmod (${lastmod})`);
+    }
+    const shown = printed.get(route);
+    if (!shown) continue; // 没有构建出来的页面在下面另外报错
+    if (shown.own.length === 0 || shown.own.some((d) => d !== lastmod)) {
+      errors.push(`${route}: update date printed on the page (${shown.own.join(', ') || 'none'}) must equal the sitemap lastmod (${lastmod})`);
+    }
+    const late = shown.checked.find((d) => d > lastmod);
+    if (late) errors.push(`${route}: prints a 更新日期 (${late}) later than the sitemap lastmod (${lastmod})`);
   }
   // 品牌页和文章的日期取自各自的源文件，其他页面都要登记，否则 lastmod 只是默认值
   const ledger = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'data', 'page-updates.json'), 'utf8')).pages || {};

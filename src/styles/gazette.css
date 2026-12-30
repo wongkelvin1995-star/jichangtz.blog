@@ -443,11 +443,19 @@ img {
   }
 }
 
-/* Breadcrumb */
-.gazette-breadcrumb {
-  padding: 12px 0 0;
+/* Breadcrumb：右边是本页的更新日期，放不下时换到下一行 */
+.gazette-pagebar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding-top: 12px;
   font-size: 14px;
   color: var(--text-secondary);
+}
+
+.gazette-pagebar p {
+  margin: 0;
 }
 
 .gazette-breadcrumb ol {
@@ -807,6 +815,11 @@ img {
   color: var(--primary);
   font-weight: 600;
   margin-bottom: 6px;
+}
+
+/* 日期、字数不拆成两行，放不下时整段换行 */
+.gazette-cover__issue span {
+  white-space: nowrap;
 }
 
 .gazette-cover__title {
@@ -1184,7 +1197,7 @@ img {
     border-bottom: 2px solid var(--primary);
   }
 
-  .gazette-breadcrumb {
+  .gazette-pagebar {
     font-size: 13px;
     padding-top: 10px;
   }

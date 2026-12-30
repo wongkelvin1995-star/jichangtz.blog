@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import Sidebar from '../components/Sidebar.astro';
 import Footer from '../components/Footer.astro';
 import JsonLd from '../components/JsonLd.astro';
+import { pageDateOf } from '../lib/page-date';
 import { SITE, canonicalUrl } from '../lib/site';
 
 interface BreadcrumbItem {
@@ -89,11 +90,33 @@ const breadcrumbSchema =
       }
     : null;
 
+// 同一个日期写两处：给读者看的一行（面包屑右边，首页在主标题下面）和给搜索引擎读的结构化数据
+const pageDate = pageDateOf(canonicalPath);
+
+// 页面自己写了 CollectionPage 或 AboutPage 的，日期补在那里；没有写的，补一条 WebPage
+const isPageSchema = (s: Record<string, unknown>) => ['CollectionPage', 'AboutPage'].includes(String(s['@type']));
+const datedSchemas = !pageDate
+  ? jsonLd
+  : jsonLd.some(isPageSchema)
+    ? jsonLd.map((s) => (isPageSchema(s) ? { ...s, dateModified: pageDate } : s))
+    : [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          name: title,
+          description,
+          url: canonical,
+          dateModified: pageDate,
+          inLanguage: 'zh-CN',
+        },
+        ...jsonLd,
+      ];
+
 const allSchemas = [
   websiteSchema,
   organizationSchema,
   ...(breadcrumbSchema ? [breadcrumbSchema] : []),
-  ...jsonLd,
+  ...datedSchemas,
 ];
 ---
 
@@ -138,23 +161,26 @@ const allSchemas = [
 
     {breadcrumbs.length > 0 && (
       <div class="gazette-container">
-        <nav class="gazette-breadcrumb" aria-label="面包屑导航">
-          <ol>
-            <li><a href="/">首页</a></li>
-            {breadcrumbs.map((b, i) => (
-              <>
-                <li aria-hidden="true">/</li>
-                <li>
-                  {i === breadcrumbs.length - 1 ? (
-                    <span aria-current="page">{b.name}</span>
-                  ) : (
-                    <a href={b.href}>{b.name}</a>
-                  )}
-                </li>
-              </>
-            ))}
-          </ol>
-        </nav>
+        <div class="gazette-pagebar">
+          <nav class="gazette-breadcrumb" aria-label="面包屑导航">
+            <ol>
+              <li><a href="/">首页</a></li>
+              {breadcrumbs.map((b, i) => (
+                <>
+                  <li aria-hidden="true">/</li>
+                  <li>
+                    {i === breadcrumbs.length - 1 ? (
+                      <span aria-current="page">{b.name}</span>
+                    ) : (
+                      <a href={b.href}>{b.name}</a>
+                    )}
+                  </li>
+                </>
+              ))}
+            </ol>
+          </nav>
+          {pageDate && <p>本页最近更新：<time datetime={pageDate}>{pageDate}</time></p>}
+        </div>
       </div>
     )}
 

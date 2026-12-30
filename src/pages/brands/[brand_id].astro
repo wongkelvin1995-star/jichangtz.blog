@@ -110,6 +110,7 @@ const lowerMonthly = airport.plans.find(
         <span class={`gazette-badge${airport.reviewStatus === '已核实' ? ' gazette-badge--verified' : ''}`}>{airport.reviewLabel}</span>
         <span class="gazette-badge">版本 V{airport.revision}</span>
         <span class="gazette-badge">更新日期：{airport.updatedAt}</span>
+        {pageRevisedAt !== airport.updatedAt && <span class="gazette-badge">页面最近修订：{pageRevisedAt}</span>}
         <span class="gazette-badge">原始资料整理：{airport.archivedAt}</span>
       </div>
 
